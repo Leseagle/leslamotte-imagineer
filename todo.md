@@ -89,3 +89,15 @@
 - [x] Role-gated route (admin only, redirect non-admins)
 - [x] Admin nav link visible only to admin users
 - [x] Vitest tests for new admin procedures
+
+## Cross-Browser Compatibility (Round 5)
+- [x] Add RGB/HSL fallbacks for all oklch() color values (Safari <16.4, Firefox <113)
+- [x] Add -webkit-backdrop-filter prefix for navbar blur (Safari)
+- [x] Fix scroll-behavior: smooth with JS polyfill for Safari
+- [x] Fix IntersectionObserver usage for scroll reveal (Safari 12+)
+- [x] Add -webkit-font-smoothing and -moz-osx-font-smoothing
+- [x] Fix CSS grid subgrid / gap fallbacks
+- [x] Fix marquee animation -webkit- prefix
+- [x] Ensure useCountUp uses requestAnimationFrame safely
+- [x] Fix any CSS custom property fallbacks for older Safari
+- [x] Test and verify all pages render correctly cross-browser

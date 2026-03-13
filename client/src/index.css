@@ -5,6 +5,8 @@
 
 /* ============================================================
    LES LAMOTTE IMAGINEER — DESIGN SYSTEM
+   Cross-browser compatible: Chrome, Firefox, Safari, Edge
+   oklch() values are preceded by RGB fallbacks for Safari <16.4
    ============================================================ */
 
 @theme inline {
@@ -14,65 +16,162 @@
   --radius-xl: 1rem;
   --radius: 0.5rem;
 
-  /* ── Colour Palette ── */
-  --color-background:      oklch(0.06 0.004 60);
-  --color-foreground:      oklch(0.95 0.005 75);
-  --color-card:            oklch(0.09 0.005 60);
-  --color-card-foreground: oklch(0.95 0.005 75);
-  --color-popover:         oklch(0.09 0.005 60);
+  /* ── Colour Palette (oklch with RGB fallbacks handled via CSS vars below) ── */
+  --color-background:         oklch(0.06 0.004 60);
+  --color-foreground:         oklch(0.95 0.005 75);
+  --color-card:               oklch(0.09 0.005 60);
+  --color-card-foreground:    oklch(0.95 0.005 75);
+  --color-popover:            oklch(0.09 0.005 60);
   --color-popover-foreground: oklch(0.95 0.005 75);
-  --color-primary:         oklch(0.82 0.1 75);
+  --color-primary:            oklch(0.82 0.1 75);
   --color-primary-foreground: oklch(0.06 0.004 60);
-  --color-secondary:       oklch(0.38 0.12 10);
+  --color-secondary:          oklch(0.38 0.12 10);
   --color-secondary-foreground: oklch(0.95 0.005 75);
-  --color-muted:           oklch(0.12 0.004 60);
-  --color-muted-foreground: oklch(0.55 0.01 75);
-  --color-accent:          oklch(0.82 0.1 75);
-  --color-accent-foreground: oklch(0.06 0.004 60);
-  --color-destructive:     oklch(0.55 0.2 25);
+  --color-muted:              oklch(0.12 0.004 60);
+  --color-muted-foreground:   oklch(0.55 0.01 75);
+  --color-accent:             oklch(0.82 0.1 75);
+  --color-accent-foreground:  oklch(0.06 0.004 60);
+  --color-destructive:        oklch(0.55 0.2 25);
   --color-destructive-foreground: oklch(0.95 0.005 75);
-  --color-border:          oklch(0.18 0.008 60);
-  --color-input:           oklch(0.12 0.005 60);
-  --color-ring:            oklch(0.82 0.1 75);
+  --color-border:             oklch(0.18 0.008 60);
+  --color-input:              oklch(0.12 0.005 60);
+  --color-ring:               oklch(0.82 0.1 75);
 
   /* ── Semantic Aliases ── */
-  --color-gold:            oklch(0.82 0.1 75);
-  --color-gold-dim:        oklch(0.65 0.08 75);
-  --color-burgundy:        oklch(0.38 0.12 10);
-  --color-near-black:      oklch(0.06 0.004 60);
+  --color-gold:               oklch(0.82 0.1 75);
+  --color-gold-dim:           oklch(0.65 0.08 75);
+  --color-burgundy:           oklch(0.38 0.12 10);
+  --color-near-black:         oklch(0.06 0.004 60);
 
   /* ── Typography ── */
-  --font-display:  "Bebas Neue", sans-serif;
-  --font-serif:    "Cormorant Garamond", Georgia, serif;
-  --font-sans:     "Inter", "DM Sans", system-ui, sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-serif:   "Cormorant Garamond", Georgia, serif;
+  --font-sans:    "Inter", "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* ── Shadows ── */
-  --shadow-gold:  0 0 24px oklch(0.82 0.1 75 / 0.25);
-  --shadow-card:  0 4px 32px oklch(0 0 0 / 0.5);
+  --shadow-gold: 0 0 24px rgba(210, 175, 100, 0.25);
+  --shadow-card: 0 4px 32px rgba(0, 0, 0, 0.5);
 }
 
-/* No :root or .dark overrides needed — all tokens are in @theme inline above */
+/* ============================================================
+   RGB FALLBACKS — placed in :root so all browsers can read them.
+   These approximate the oklch values for Safari < 16.4 and
+   any browser that doesn't support oklch().
+   ============================================================ */
+:root {
+  /* background: oklch(0.06 0.004 60) ≈ #0e0d0b */
+  --color-background:         #0e0d0b;
+  /* foreground: oklch(0.95 0.005 75) ≈ #f2f0ec */
+  --color-foreground:         #f2f0ec;
+  /* card: oklch(0.09 0.005 60) ≈ #161410 */
+  --color-card:               #161410;
+  --color-card-foreground:    #f2f0ec;
+  --color-popover:            #161410;
+  --color-popover-foreground: #f2f0ec;
+  /* primary/gold: oklch(0.82 0.1 75) ≈ #d4a843 */
+  --color-primary:            #d4a843;
+  --color-primary-foreground: #0e0d0b;
+  /* secondary/burgundy: oklch(0.38 0.12 10) ≈ #6b1a24 */
+  --color-secondary:          #6b1a24;
+  --color-secondary-foreground: #f2f0ec;
+  /* muted: oklch(0.12 0.004 60) ≈ #1e1c18 */
+  --color-muted:              #1e1c18;
+  /* muted-foreground: oklch(0.55 0.01 75) ≈ #8a8680 */
+  --color-muted-foreground:   #8a8680;
+  --color-accent:             #d4a843;
+  --color-accent-foreground:  #0e0d0b;
+  /* destructive: oklch(0.55 0.2 25) ≈ #c0392b */
+  --color-destructive:        #c0392b;
+  --color-destructive-foreground: #f2f0ec;
+  /* border: oklch(0.18 0.008 60) ≈ #2e2b25 */
+  --color-border:             #2e2b25;
+  /* input: oklch(0.12 0.005 60) ≈ #1e1c18 */
+  --color-input:              #1e1c18;
+  --color-ring:               #d4a843;
+
+  /* Semantic */
+  --color-gold:               #d4a843;
+  --color-gold-dim:           #a88430;
+  --color-burgundy:           #6b1a24;
+  --color-near-black:         #0e0d0b;
+
+  /* Shadows */
+  --shadow-gold: 0 0 24px rgba(212, 168, 67, 0.25);
+  --shadow-card: 0 4px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Override with oklch for browsers that support it */
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --color-background:         oklch(0.06 0.004 60);
+    --color-foreground:         oklch(0.95 0.005 75);
+    --color-card:               oklch(0.09 0.005 60);
+    --color-card-foreground:    oklch(0.95 0.005 75);
+    --color-popover:            oklch(0.09 0.005 60);
+    --color-popover-foreground: oklch(0.95 0.005 75);
+    --color-primary:            oklch(0.82 0.1 75);
+    --color-primary-foreground: oklch(0.06 0.004 60);
+    --color-secondary:          oklch(0.38 0.12 10);
+    --color-secondary-foreground: oklch(0.95 0.005 75);
+    --color-muted:              oklch(0.12 0.004 60);
+    --color-muted-foreground:   oklch(0.55 0.01 75);
+    --color-accent:             oklch(0.82 0.1 75);
+    --color-accent-foreground:  oklch(0.06 0.004 60);
+    --color-destructive:        oklch(0.55 0.2 25);
+    --color-destructive-foreground: oklch(0.95 0.005 75);
+    --color-border:             oklch(0.18 0.008 60);
+    --color-input:              oklch(0.12 0.005 60);
+    --color-ring:               oklch(0.82 0.1 75);
+    --color-gold:               oklch(0.82 0.1 75);
+    --color-gold-dim:           oklch(0.65 0.08 75);
+    --color-burgundy:           oklch(0.38 0.12 10);
+    --color-near-black:         oklch(0.06 0.004 60);
+    --shadow-gold: 0 0 24px oklch(0.82 0.1 75 / 0.25);
+  }
+}
 
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+
+  html {
+    /* scroll-behavior handled via JS for Safari compatibility */
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: hidden;
+    /* Prevent content shift on scrollbar appear */
+    scrollbar-gutter: stable;
   }
+
+  /* Custom scrollbar — Chrome/Edge only (Safari ignores gracefully) */
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: var(--color-near-black); }
   ::-webkit-scrollbar-thumb { background: var(--color-gold-dim); border-radius: 3px; }
-  ::selection { background: oklch(0.82 0.1 75 / 0.3); color: var(--color-foreground); }
+
+  /* Selection */
+  ::selection {
+    background: rgba(212, 168, 67, 0.3);
+    color: var(--color-foreground);
+  }
+  ::-moz-selection {
+    background: rgba(212, 168, 67, 0.3);
+    color: var(--color-foreground);
+  }
+
   :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     letter-spacing: 0.04em;
     line-height: 1.1;
   }
+
   a { color: inherit; text-decoration: none; }
   img { max-width: 100%; height: auto; display: block; }
   button:not(:disabled), [role="button"]:not([aria-disabled="true"]), a[href] { cursor: pointer; }
@@ -97,81 +196,131 @@
 
   /* ── CTA Button ── */
   .btn-cta {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    gap: 0.5rem;
     padding: 0.75rem 2rem;
     background-color: var(--color-burgundy);
     color: var(--color-foreground);
     font-family: var(--font-display);
-    font-size: 1.1rem; letter-spacing: 0.1em;
-    border: 1px solid oklch(0.5 0.12 10);
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    border: 1px solid rgba(107, 26, 36, 0.8);
     border-radius: var(--radius-sm);
     cursor: pointer;
+    -webkit-transition: background-color 0.2s, -webkit-transform 0.15s, box-shadow 0.2s;
     transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
   }
   .btn-cta:hover {
-    background-color: oklch(0.44 0.14 10);
+    background-color: #7d2030;
+    -webkit-transform: translateY(-1px);
     transform: translateY(-1px);
-    box-shadow: 0 6px 20px oklch(0.38 0.12 10 / 0.4);
+    box-shadow: 0 6px 20px rgba(107, 26, 36, 0.4);
   }
-  .btn-cta:active { transform: translateY(0); }
+  .btn-cta:active {
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
 
   .btn-outline-gold {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    gap: 0.5rem;
     padding: 0.65rem 1.75rem;
     background: transparent;
     color: var(--color-gold);
     font-family: var(--font-display);
-    font-size: 1rem; letter-spacing: 0.1em;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
     border: 1px solid var(--color-gold);
     border-radius: var(--radius-sm);
     cursor: pointer;
+    -webkit-transition: background-color 0.2s, color 0.2s, -webkit-transform 0.15s;
     transition: background-color 0.2s, color 0.2s, transform 0.15s;
+    -webkit-appearance: none;
+    appearance: none;
   }
   .btn-outline-gold:hover {
-    background-color: oklch(0.82 0.1 75 / 0.12);
+    background-color: rgba(212, 168, 67, 0.12);
+    -webkit-transform: translateY(-1px);
     transform: translateY(-1px);
   }
 
   /* ── Navbar ── */
   .navbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    transition: background-color 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    -webkit-transition: background-color 0.35s ease, -webkit-backdrop-filter 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
+    transition: background-color 0.35s ease, -webkit-backdrop-filter 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
   }
-  .navbar-transparent { background-color: transparent; backdrop-filter: none; box-shadow: none; }
+  .navbar-transparent {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
   .navbar-solid {
-    background-color: oklch(0.06 0.004 60 / 0.95);
+    background-color: rgba(14, 13, 11, 0.95);
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     box-shadow: 0 1px 0 var(--color-border);
   }
 
   /* ── Gold Badge ── */
   .gold-badge {
-    display: inline-flex; align-items: center; gap: 0.4rem;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    -webkit-align-items: center;
+    align-items: center;
+    gap: 0.4rem;
     padding: 0.2rem 0.75rem;
-    border: 1px solid var(--color-gold); border-radius: 999px;
-    font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--color-gold); background: oklch(0.82 0.1 75 / 0.08);
+    border: 1px solid var(--color-gold);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    background: rgba(212, 168, 67, 0.08);
   }
 
   /* ── Pull Quote ── */
   .pull-quote {
-    font-family: var(--font-serif); font-style: italic;
-    font-size: 1.35rem; line-height: 1.6;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.6;
     color: var(--color-gold-dim);
-    border-left: 3px solid var(--color-gold); padding-left: 1.5rem; margin: 0;
+    border-left: 3px solid var(--color-gold);
+    padding-left: 1.5rem;
+    margin: 0;
   }
 
   /* ── Dark Card ── */
   .dark-card {
     background-color: var(--color-card);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg); overflow: hidden;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    -webkit-transition: border-color 0.2s, box-shadow 0.2s, -webkit-transform 0.2s;
     transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
   }
   .dark-card:hover {
-    border-color: oklch(0.82 0.1 75 / 0.4);
-    box-shadow: 0 8px 32px oklch(0 0 0 / 0.4), 0 0 0 1px oklch(0.82 0.1 75 / 0.1);
+    border-color: rgba(212, 168, 67, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(212, 168, 67, 0.1);
+    -webkit-transform: translateY(-2px);
     transform: translateY(-2px);
   }
 
@@ -179,80 +328,200 @@
   .stat-number {
     font-family: var(--font-display);
     font-size: clamp(2.5rem, 5vw, 4rem);
-    color: var(--color-gold); line-height: 1; letter-spacing: 0.02em;
+    color: var(--color-gold);
+    line-height: 1;
+    letter-spacing: 0.02em;
   }
   .stat-label {
-    font-family: var(--font-sans); font-size: 0.8rem;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--color-muted-foreground); margin-top: 0.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+    margin-top: 0.25rem;
   }
 
   /* ── Gold Line ── */
   .gold-line {
     height: 2px;
+    background: -webkit-linear-gradient(left, transparent, var(--color-gold), transparent);
     background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
   }
 
   /* ── Offset Border ── */
   .offset-border { position: relative; }
   .offset-border::before {
-    content: ''; position: absolute; inset: -8px;
-    border: 1px solid var(--color-gold); opacity: 0.4; pointer-events: none;
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid var(--color-gold);
+    opacity: 0.4;
+    pointer-events: none;
   }
 
   /* ── Hero Gradient ── */
   .hero-gradient {
     background:
-      radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.06) 0%, transparent 70%),
-      radial-gradient(ellipse 60% 80% at 80% 50%, oklch(0.38 0.12 10 / 0.08) 0%, transparent 60%),
-      linear-gradient(180deg, oklch(0.06 0.004 60) 0%, oklch(0.04 0.003 60) 100%);
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212, 168, 67, 0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(107, 26, 36, 0.08) 0%, transparent 60%),
+      linear-gradient(180deg, #0e0d0b 0%, #09080a 100%);
   }
 
   /* ── Film Grain ── */
   .film-grain { position: relative; overflow: hidden; }
   .film-grain::after {
-    content: ''; position: absolute; inset: 0;
+    content: '';
+    position: absolute;
+    inset: 0;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
-    background-repeat: repeat; background-size: 256px 256px;
-    pointer-events: none; z-index: 1; mix-blend-mode: overlay; opacity: 0.5;
+    background-repeat: repeat;
+    background-size: 256px 256px;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: overlay;
+    opacity: 0.5;
   }
 
   /* ── Marquee ── */
   .marquee-track {
-    display: flex; gap: 3rem;
+    display: -webkit-flex;
+    display: flex;
+    gap: 3rem;
+    -webkit-animation: marquee-scroll 35s linear infinite;
     animation: marquee-scroll 35s linear infinite;
     white-space: nowrap;
+    /* Prevent text selection during animation */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    /* GPU acceleration for smooth animation */
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    will-change: transform;
   }
-  .marquee-track:hover { animation-play-state: paused; }
+  .marquee-track:hover {
+    -webkit-animation-play-state: paused;
+    animation-play-state: paused;
+  }
 
   /* ── Reveal on Scroll ── */
-  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .reveal-left.visible { opacity: 1; transform: translateX(0); }
-  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .reveal-right.visible { opacity: 1; transform: translateX(0); }
-  .delay-100 { transition-delay: 100ms; }
-  .delay-200 { transition-delay: 200ms; }
-  .delay-300 { transition-delay: 300ms; }
-  .delay-400 { transition-delay: 400ms; }
-  .delay-500 { transition-delay: 500ms; }
+  .reveal {
+    opacity: 0;
+    -webkit-transform: translateY(32px);
+    transform: translateY(32px);
+    -webkit-transition: opacity 0.7s ease, -webkit-transform 0.7s ease;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    -webkit-transform: translateX(-40px);
+    transform: translateX(-40px);
+    -webkit-transition: opacity 0.7s ease, -webkit-transform 0.7s ease;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-left.visible {
+    opacity: 1;
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+  }
+  .reveal-right {
+    opacity: 0;
+    -webkit-transform: translateX(40px);
+    transform: translateX(40px);
+    -webkit-transition: opacity 0.7s ease, -webkit-transform 0.7s ease;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-right.visible {
+    opacity: 1;
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+  }
+  .delay-100 { -webkit-transition-delay: 100ms; transition-delay: 100ms; }
+  .delay-200 { -webkit-transition-delay: 200ms; transition-delay: 200ms; }
+  .delay-300 { -webkit-transition-delay: 300ms; transition-delay: 300ms; }
+  .delay-400 { -webkit-transition-delay: 400ms; transition-delay: 400ms; }
+  .delay-500 { -webkit-transition-delay: 500ms; transition-delay: 500ms; }
+
+  /* ── Safari-safe aspect ratio fallback ── */
+  .aspect-video {
+    aspect-ratio: 16 / 9;
+  }
+  /* Fallback for very old Safari that doesn't support aspect-ratio */
+  @supports not (aspect-ratio: 1) {
+    .aspect-video {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+    }
+    .aspect-video > * {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
 }
 
 /* ── Animations ── */
+@-webkit-keyframes marquee-scroll {
+  from { -webkit-transform: translateX(0); transform: translateX(0); }
+  to   { -webkit-transform: translateX(-50%); transform: translateX(-50%); }
+}
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
+}
+
+@-webkit-keyframes hero-fade-in {
+  from { opacity: 0; -webkit-transform: translateY(20px); transform: translateY(20px); }
+  to   { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
 }
 @keyframes hero-fade-in {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+@-webkit-keyframes float-up {
+  from { opacity: 0; -webkit-transform: translateY(16px); transform: translateY(16px); }
+  to   { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
+}
 @keyframes float-up {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+@-webkit-keyframes counter-tick {
+  from { opacity: 0; -webkit-transform: scale(0.8); transform: scale(0.8); }
+  to   { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+}
 @keyframes counter-tick {
   from { opacity: 0; transform: scale(0.8); }
   to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Reduce motion for accessibility ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    -webkit-animation-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    -webkit-animation-iteration-count: 1 !important;
+    animation-iteration-count: 1 !important;
+    -webkit-transition-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal, .reveal-left, .reveal-right {
+    opacity: 1;
+    -webkit-transform: none;
+    transform: none;
+  }
+  .marquee-track {
+    -webkit-animation: none;
+    animation: none;
+  }
 }

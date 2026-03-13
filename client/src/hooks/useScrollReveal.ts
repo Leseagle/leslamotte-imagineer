@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Attaches IntersectionObserver to a container and adds .visible
- * to any child elements with .reveal, .reveal-left, or .reveal-right.
+ * IntersectionObserver-based scroll reveal.
+ * Falls back to immediately showing all elements on browsers that
+ * don't support IntersectionObserver (very old Safari < 12.1).
  */
 export function useScrollReveal() {
   const containerRef = useRef<HTMLElement | null>(null);
@@ -15,6 +16,12 @@ export function useScrollReveal() {
       ".reveal, .reveal-left, .reveal-right"
     );
 
+    // Fallback: if IntersectionObserver is not available, show everything immediately
+    if (typeof IntersectionObserver === "undefined") {
+      elements.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -23,7 +30,7 @@ export function useScrollReveal() {
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -36,13 +43,20 @@ export function useScrollReveal() {
 
 /**
  * Single-element scroll reveal hook.
+ * Falls back to immediately visible on unsupported browsers.
  */
-export function useReveal(threshold = 0.2) {
+export function useReveal(threshold = 0.15) {
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    // Fallback for browsers without IntersectionObserver
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("visible");
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
