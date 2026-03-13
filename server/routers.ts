@@ -20,6 +20,7 @@ import {
   reactivateSubscriber,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
+import { sendContactNotification } from "./email";
 
 export const appRouter = router({
   system: systemRouter,
@@ -87,7 +88,14 @@ export const appRouter = router({
           subject: input.subject ?? null,
           message: input.message,
         });
-        // Notify the site owner
+        // Send email notification to les@leslamotte.com
+        await sendContactNotification({
+          name: input.name,
+          email: input.email,
+          subject: input.subject ?? "General Inquiry",
+          message: input.message,
+        });
+        // Also notify via platform notification
         await notifyOwner({
           title: `New Contact: ${input.name}`,
           content: `From: ${input.email}\nSubject: ${input.subject ?? "No subject"}\n\n${input.message}`,

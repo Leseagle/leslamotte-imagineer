@@ -148,3 +148,9 @@
 - [x] NewsletterPopup component — appears after 3s, animated slide-up modal
 - [x] localStorage dismiss — once dismissed or subscribed, never shows again for 30 days
 - [x] Wire into App.tsx so it appears on all pages
+
+## Resend Email Integration (Round 13)
+- [x] server/email.ts helper with branded HTML templates
+- [x] Wire into contact form submit procedure
+- [x] Wire into speaking inquiry submit procedure (uses contact.submit)
+- [x] Validate Resend API key with vitest (5 tests passing)
