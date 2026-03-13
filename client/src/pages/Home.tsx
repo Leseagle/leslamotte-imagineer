@@ -198,7 +198,9 @@ export default function Home() {
             <div
               className="font-serif italic mb-6"
               style={{
-                fontSize: "clamp(1.4rem, 3vw, 2.2rem)",
+                fontSize: "clamp(2.8rem, 7vw, 6rem)",
+                lineHeight: 1,
+                letterSpacing: "0.02em",
                 color: "var(--color-gold)",
                 animation: "hero-fade-in 0.9s 0.25s ease both",
                 opacity: 0,

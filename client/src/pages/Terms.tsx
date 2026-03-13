@@ -79,7 +79,7 @@ We will make reasonable efforts to notify users of significant changes.`,
     content: `If you have any questions about these Terms of Service, please contact us at:
 
 Les LaMotte — Imagineer
-Email: gs@safarilegacy.org
+Email: les@leslamotte.com
 Website: leslamotte.com`,
   },
 ];

@@ -64,7 +64,7 @@ To exercise any of these rights, please contact us using the information below.`
     content: `If you have any questions about this Privacy Policy or our data practices, please contact us at:
 
 Les LaMotte — Imagineer
-Email: gs@safarilegacy.org
+Email: les@leslamotte.com
 Website: leslamotte.com`,
   },
 ];

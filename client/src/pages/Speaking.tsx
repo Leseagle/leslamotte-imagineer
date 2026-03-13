@@ -791,11 +791,11 @@ ${form.message}`;
                 Les's team typically responds within 2 business days. For urgent
                 inquiries, email{" "}
                 <a
-                  href="mailto:gs@safarilegacy.org"
+                  href="mailto:les@leslamotte.com"
                   className="hover:text-[oklch(0.82_0.1_75)] transition-colors"
                   style={{ color: "var(--color-gold-dim)" }}
                 >
-                  gs@safarilegacy.org
+                  les@leslamotte.com
                 </a>
               </p>
             </form>

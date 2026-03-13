@@ -108,3 +108,17 @@
 - [x] Role-gated route (admin only)
 - [x] Admin nav dropdown or links for both admin pages
 - [x] Vitest tests for new admin contact procedures
+
+## Email Notifications via Resend (Round 7)
+- [ ] Install Resend SDK
+- [ ] Add RESEND_API_KEY secret
+- [ ] Create server/email.ts helper with branded HTML email template
+- [ ] Wire email send into contact.submit tRPC procedure
+- [ ] Wire email send into speaking inquiry submit procedure
+- [ ] Test end-to-end email delivery
+
+## Email Cleanup (Round 7b)
+- [x] Replace all email addresses sitewide with les@leslamotte.com
+
+## Typography Tweak (Round 8)
+- [x] Make "Imagineer" word larger in hero headline

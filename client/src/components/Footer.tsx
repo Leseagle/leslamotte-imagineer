@@ -109,10 +109,10 @@ export default function Footer() {
                 style={{ color: "var(--color-muted-foreground)" }}
               >
                 <a
-                  href="mailto:gs@safarilegacy.org"
+                  href="mailto:les@leslamotte.com"
                   className="hover:text-[oklch(0.82_0.1_75)] transition-colors"
                 >
-                  gs@safarilegacy.org
+                  les@leslamotte.com
                 </a>
               </p>
               <p
