@@ -154,3 +154,6 @@
 - [x] Wire into contact form submit procedure
 - [x] Wire into speaking inquiry submit procedure (uses contact.submit)
 - [x] Validate Resend API key with vitest (5 tests passing)
+
+## Resend Sender Update (Round 14)
+- [x] Update FROM address to notifications@leslamotte.com (domain verified)

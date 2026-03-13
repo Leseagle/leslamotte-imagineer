@@ -1,8 +1,7 @@
 import { Resend } from "resend";
 
 const RECIPIENT = "les@leslamotte.com";
-// Use Resend's shared domain for sending until a custom domain is verified
-const FROM = "Les LaMotte Site <onboarding@resend.dev>";
+const FROM = "Les LaMotte Site <notifications@leslamotte.com>";
 
 function getResend(): Resend | null {
   const key = process.env.RESEND_API_KEY;
