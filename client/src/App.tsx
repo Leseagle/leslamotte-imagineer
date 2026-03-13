@@ -23,6 +23,7 @@ import AdminContact from "./pages/AdminContact";
 import MusicStore from "./pages/MusicStore";
 import RadioPage from "./pages/Radio";
 import Shop from "./pages/Shop";
+import NewsletterPopup from "./components/NewsletterPopup";
 
 function Router() {
   return (
@@ -50,6 +51,7 @@ function Router() {
         <Route                   component={NotFound} />
       </Switch>
       <Footer />
+      <NewsletterPopup />
     </>
   );
 }

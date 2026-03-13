@@ -143,3 +143,8 @@
 
 ## Q&A Radio Load More (Round 11)
 - [x] Add paginated Load More button to episode archive (show 4 initially, load 4 more per click)
+
+## Newsletter Popup (Round 12)
+- [x] NewsletterPopup component — appears after 3s, animated slide-up modal
+- [x] localStorage dismiss — once dismissed or subscribed, never shows again for 30 days
+- [x] Wire into App.tsx so it appears on all pages
