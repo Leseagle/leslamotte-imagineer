@@ -1,0 +1,148 @@
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "wouter";
+import { Menu, X } from "lucide-react";
+
+const NAV_LINKS = [
+  { label: "Home",           href: "/" },
+  { label: "Books",          href: "/books" },
+  { label: "Music & Awards", href: "/music" },
+  { label: "Portfolio",      href: "/portfolio" },
+  { label: "SolarTrek",      href: "/solartrek" },
+  { label: "Blog",           href: "/blog" },
+  { label: "Contact",        href: "/contact" },
+  { label: "Members",        href: "/members" },
+];
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [location] = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close menu on route change
+  useEffect(() => { setMenuOpen(false); }, [location]);
+
+  return (
+    <nav className={`navbar ${scrolled ? "navbar-solid" : "navbar-transparent"}`}>
+      <div className="container flex items-center justify-between h-16 md:h-20">
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
+          <div
+            className="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300 group-hover:shadow-[0_0_16px_oklch(0.82_0.1_75/0.5)]"
+            style={{ borderColor: "var(--color-gold)" }}
+          >
+            {/* Vitruvian Man SVG logo */}
+            <svg
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-7 h-7"
+            >
+              {/* Simplified Vitruvian-style figure */}
+              <circle cx="20" cy="8" r="3" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2" fill="none"/>
+              <line x1="20" y1="11" x2="20" y2="26" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
+              <line x1="11" y1="16" x2="29" y2="16" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
+              <line x1="20" y1="26" x2="13" y2="36" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
+              <line x1="20" y1="26" x2="27" y2="36" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
+              {/* Diagonal arms */}
+              <line x1="11" y1="14" x2="20" y2="18" stroke="oklch(0.82 0.1 75)" strokeWidth="0.8" opacity="0.5"/>
+              <line x1="29" y1="14" x2="20" y2="18" stroke="oklch(0.82 0.1 75)" strokeWidth="0.8" opacity="0.5"/>
+            </svg>
+          </div>
+          <div className="hidden sm:block">
+            <div
+              className="font-display text-lg md:text-xl leading-none tracking-widest"
+              style={{ color: "var(--color-foreground)" }}
+            >
+              LES LAMOTTE
+            </div>
+            <div
+              className="font-serif italic text-xs md:text-sm leading-none mt-0.5"
+              style={{ color: "var(--color-gold)" }}
+            >
+              Imagineer
+            </div>
+          </div>
+        </Link>
+
+        {/* Desktop Nav */}
+        <ul className="hidden lg:flex items-center gap-1">
+          {NAV_LINKS.map((link) => {
+            const isActive = location === link.href;
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={`
+                    relative px-3 py-2 font-sans text-sm font-medium tracking-wide transition-colors duration-200
+                    ${isActive
+                      ? "text-[oklch(0.82_0.1_75)]"
+                      : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)]"
+                    }
+                  `}
+                >
+                  {link.label}
+                  {isActive && (
+                    <span
+                      className="absolute bottom-0 left-3 right-3 h-px"
+                      style={{ background: "var(--color-gold)" }}
+                    />
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="lg:hidden p-2 rounded transition-colors"
+          style={{ color: "var(--color-foreground)" }}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div
+          className="lg:hidden border-t"
+          style={{
+            background: "oklch(0.06 0.004 60 / 0.98)",
+            borderColor: "var(--color-border)",
+            backdropFilter: "blur(12px)",
+          }}
+        >
+          <ul className="container py-4 flex flex-col gap-1">
+            {NAV_LINKS.map((link) => {
+              const isActive = location === link.href;
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={`
+                      block px-3 py-3 font-sans text-sm font-medium tracking-wide rounded transition-colors
+                      ${isActive
+                        ? "text-[oklch(0.82_0.1_75)] bg-[oklch(0.82_0.1_75/0.08)]"
+                        : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)] hover:bg-[oklch(1_0_0/0.04)]"
+                      }
+                    `}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+    </nav>
+  );
+}

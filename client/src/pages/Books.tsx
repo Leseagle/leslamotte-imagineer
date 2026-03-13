@@ -1,0 +1,344 @@
+import { useEffect } from "react";
+import { ExternalLink, BookOpen, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
+
+const BOOKS = [
+  {
+    title: "Imagineer Your Future: Discover Your Core Passions",
+    year: "2021",
+    genre: "Motivational · Memoir · Spiritual",
+    description:
+      "A hybrid memoir, mentor guide, and spiritual roadmap that helps readers discover their core passions before making educational or business decisions. Les reveals insight from both his successes and failures — a compelling story that became a roadmap for modern dreamers.",
+    featured: true,
+    amazonUrl: "https://www.amazon.com/stores/author/B08XH1MGHZ",
+    formats: ["Hardcover", "Paperback", "Kindle"],
+    quote:
+      "This book will help you in seeking to discover your core passions before making educational or business decisions.",
+  },
+  {
+    title: "Build Your \"FREE ENERGY\" Solar Charger!",
+    year: "2022",
+    genre: "DIY · Solar Energy · Technology",
+    description:
+      "A step-by-step guide to building the SolarTrek kit — one of the best solar chargers available in terms of performance, price, and portability. Learn, prepare, and have your own free energy source.",
+    featured: false,
+    amazonUrl: "https://www.amazon.com/Build-ENERGY-Solar-Charger-Yourself-ebook/dp/B09TX2DMFL",
+    formats: ["Paperback", "Kindle"],
+    quote: "One of the best solar chargers available today in terms of performance, price, and portability.",
+  },
+  {
+    title: "Sonrise A New Tomorrow: Song Book",
+    year: "2020",
+    genre: "Music · Songbook · Worship",
+    description:
+      "The official songbook companion to Les's nine multi-award winning original songs from the Sonrise A New Tomorrow album. Lyrics, chord charts, and the stories behind the music.",
+    featured: false,
+    amazonUrl: "https://www.amazon.com/stores/author/B08XH1MGHZ",
+    formats: ["Paperback", "Kindle"],
+    quote: "Nine Multi Award Winning Original Songs.",
+  },
+  {
+    title: "Creative Writing & Songwriting 101",
+    year: "2020",
+    genre: "Writing · Songwriting · Education",
+    description:
+      "Begin to use these simple principles and techniques to unlock your creative voice. A practical guide for aspiring writers and songwriters at every level.",
+    featured: false,
+    amazonUrl: "https://www.amazon.com/stores/author/B08XH1MGHZ",
+    formats: ["Paperback", "Kindle"],
+    quote: "Simple principles that unlock your creative voice.",
+  },
+  {
+    title: "World War One Diary 1918–1919",
+    year: "2019",
+    genre: "History · Biography · WWII",
+    description:
+      "The personal diary of Private First Class Lester Allen McPheron — a remarkable first-hand account of service during World War One, preserved and published by Les LaMotte.",
+    featured: false,
+    amazonUrl: "https://www.amazon.com/stores/author/B08XH1MGHZ",
+    formats: ["Paperback", "Kindle"],
+    quote: "A remarkable first-hand account of service during World War One.",
+  },
+];
+
+export default function Books() {
+  useEffect(() => {
+    const elements = document.querySelectorAll<HTMLElement>(
+      ".reveal, .reveal-left, .reveal-right"
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+    );
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const featured = BOOKS.find((b) => b.featured);
+  const rest = BOOKS.filter((b) => !b.featured);
+
+  return (
+    <div
+      className="min-h-screen pt-20"
+      style={{ background: "var(--color-background)" }}
+    >
+      {/* ── Page Header ── */}
+      <section
+        className="py-20 text-center relative overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.05) 0%, transparent 70%), oklch(0.07 0.004 60)",
+          borderBottom: "1px solid var(--color-border)",
+        }}
+      >
+        <div className="container max-w-2xl">
+          <span className="gold-badge mb-5 inline-block">Published Works</span>
+          <h1
+            className="font-display mb-4"
+            style={{
+              fontSize: "clamp(3rem, 8vw, 6rem)",
+              color: "var(--color-foreground)",
+            }}
+          >
+            BOOKS
+          </h1>
+          <div className="gold-line mx-auto mb-6" style={{ width: "60px" }} />
+          <p
+            className="font-sans text-base"
+            style={{ color: "var(--color-muted-foreground)" }}
+          >
+            From motivational memoir to DIY solar guides — Les LaMotte's books
+            inspire, educate, and empower readers worldwide.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Featured Book ── */}
+      {featured && (
+        <section className="py-20">
+          <div className="container">
+            <div className="reveal mb-10">
+              <span className="gold-badge">Featured Title</span>
+            </div>
+            <div
+              className="reveal grid grid-cols-1 lg:grid-cols-2 gap-12 items-center p-8 md:p-12 rounded-xl relative"
+              style={{
+                background: "var(--color-card)",
+                border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+              }}
+            >
+              {/* Decorative corner accents */}
+              <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
+              <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
+              <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
+              <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
+
+              {/* Book cover placeholder */}
+              <div
+                className="aspect-[3/4] rounded-lg flex items-center justify-center max-w-xs mx-auto w-full"
+                style={{
+                  background:
+                    "linear-gradient(135deg, oklch(0.12 0.005 60) 0%, oklch(0.15 0.008 60) 100%)",
+                  border: "1px solid var(--color-border)",
+                }}
+              >
+                <div className="text-center p-8">
+                  <BookOpen size={48} style={{ color: "var(--color-gold)", margin: "0 auto 1rem" }} />
+                  <div
+                    className="font-display text-xl mb-2"
+                    style={{ color: "var(--color-gold)" }}
+                  >
+                    IMAGINEER
+                  </div>
+                  <div
+                    className="font-serif italic text-base"
+                    style={{ color: "var(--color-foreground)" }}
+                  >
+                    Your Future
+                  </div>
+                  <div
+                    className="font-sans text-xs mt-3"
+                    style={{ color: "var(--color-muted-foreground)" }}
+                  >
+                    Les LaMotte
+                  </div>
+                </div>
+              </div>
+
+              {/* Book details */}
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="gold-badge">{featured.year}</span>
+                  <span
+                    className="font-sans text-xs"
+                    style={{ color: "var(--color-muted-foreground)" }}
+                  >
+                    {featured.genre}
+                  </span>
+                </div>
+                <h2
+                  className="font-display mb-4"
+                  style={{
+                    fontSize: "clamp(1.6rem, 3vw, 2.4rem)",
+                    color: "var(--color-foreground)",
+                  }}
+                >
+                  {featured.title}
+                </h2>
+                <blockquote className="pull-quote mb-6 text-base">
+                  {featured.quote}
+                </blockquote>
+                <p
+                  className="font-sans text-sm leading-relaxed mb-6"
+                  style={{ color: "var(--color-muted-foreground)" }}
+                >
+                  {featured.description}
+                </p>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {featured.formats.map((fmt) => (
+                    <span
+                      key={fmt}
+                      className="font-sans text-xs px-3 py-1 rounded"
+                      style={{
+                        background: "var(--color-muted)",
+                        color: "var(--color-muted-foreground)",
+                        border: "1px solid var(--color-border)",
+                      }}
+                    >
+                      {fmt}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={featured.amazonUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-cta inline-flex"
+                >
+                  Buy on Amazon <ExternalLink size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── All Books Grid ── */}
+      <section className="py-16 pb-24">
+        <div className="container">
+          <div className="reveal mb-10">
+            <h2
+              className="font-display"
+              style={{
+                fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
+                color: "var(--color-foreground)",
+              }}
+            >
+              ALL TITLES
+            </h2>
+            <div className="gold-line mt-3" style={{ width: "50px" }} />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {rest.map((book, i) => (
+              <div
+                key={book.title}
+                className={`dark-card reveal delay-${Math.min((i + 1) * 100, 500)}`}
+              >
+                {/* Book cover mini */}
+                <div
+                  className="h-40 flex items-center justify-center"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, oklch(0.1 0.004 60) 0%, oklch(0.13 0.007 60) 100%)",
+                    borderBottom: "1px solid var(--color-border)",
+                  }}
+                >
+                  <BookOpen size={36} style={{ color: "var(--color-gold-dim)" }} />
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="gold-badge">{book.year}</span>
+                    <span
+                      className="font-sans text-xs"
+                      style={{ color: "var(--color-muted-foreground)" }}
+                    >
+                      {book.genre.split(" · ")[0]}
+                    </span>
+                  </div>
+                  <h3
+                    className="font-display text-lg mb-3 leading-tight"
+                    style={{ color: "var(--color-foreground)" }}
+                  >
+                    {book.title}
+                  </h3>
+                  <p
+                    className="font-sans text-sm leading-relaxed mb-4 line-clamp-3"
+                    style={{ color: "var(--color-muted-foreground)" }}
+                  >
+                    {book.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1 mb-4">
+                    {book.formats.map((fmt) => (
+                      <span
+                        key={fmt}
+                        className="font-sans text-xs px-2 py-0.5 rounded"
+                        style={{
+                          background: "var(--color-muted)",
+                          color: "var(--color-muted-foreground)",
+                          border: "1px solid var(--color-border)",
+                        }}
+                      >
+                        {fmt}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href={book.amazonUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-sans text-sm font-medium transition-colors"
+                    style={{ color: "var(--color-gold)" }}
+                  >
+                    View on Amazon <ExternalLink size={14} />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ── */}
+      <section
+        className="py-16 text-center reveal"
+        style={{
+          background: "oklch(0.07 0.004 60)",
+          borderTop: "1px solid var(--color-border)",
+        }}
+      >
+        <div className="container max-w-xl">
+          <h3
+            className="font-display text-3xl mb-4"
+            style={{ color: "var(--color-foreground)" }}
+          >
+            WANT LES TO SPEAK?
+          </h3>
+          <p
+            className="font-sans text-sm mb-6"
+            style={{ color: "var(--color-muted-foreground)" }}
+          >
+            Book Les for your next event, conference, or workshop.
+          </p>
+          <Link href="/contact" className="btn-cta inline-flex">
+            Contact Les <ArrowRight size={18} />
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
