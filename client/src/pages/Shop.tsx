@@ -1,0 +1,293 @@
+import { useEffect, useRef } from "react";
+import { Link } from "wouter";
+import { ShoppingCart, Star, Package, Mail, Bell } from "lucide-react";
+
+const PRODUCTS = [
+  {
+    id: "christmas-cabin-kit",
+    name: "DIY Christmas Cabin Kit",
+    tagline: "Build a magical miniature log cabin — a family holiday tradition",
+    description: "Les LaMotte's signature DIY Christmas Cabin Kit lets you build a beautiful, detailed miniature log cabin complete with a snowy rooftop, warm glowing windows, and festive decorations. A perfect family project that creates lasting holiday memories.",
+    features: [
+      "Pre-cut natural wood pieces — no power tools needed",
+      "Detailed step-by-step illustrated instructions",
+      "Includes LED string lights for warm glow effect",
+      "Decorative snow powder and holiday accents",
+      "Suitable for ages 12 and up",
+      "Finished size: approximately 12\" × 8\" × 9\"",
+    ],
+    status: "notify", // "available" | "notify" | "coming-soon"
+    badge: "New Christmas Product",
+    category: "Holiday",
+    notifyUrl: "mailto:les@leslamotte.com?subject=DIY Christmas Cabin Kit - Notify Me",
+  },
+];
+
+const COMING_SOON = [
+  {
+    name: "Imagineer Journal",
+    description: "A guided journal for dreaming big and planning your future — based on Les's Imagineer philosophy.",
+    category: "Books & Stationery",
+  },
+  {
+    name: "SolarTrek Map Print",
+    description: "A limited-edition art print of Les's cross-country SolarTrek route, hand-signed by Les.",
+    category: "Art & Prints",
+  },
+  {
+    name: "Imagineer Workbook",
+    description: "The companion workbook to the Imagineer Your Future book — exercises, prompts, and goal-setting tools.",
+    category: "Books & Stationery",
+  },
+];
+
+function useReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { el.classList.add("revealed"); obs.disconnect(); } },
+      { threshold: 0.1 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return ref;
+}
+
+function RevealSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const ref = useReveal();
+  return <div ref={ref} className={`reveal-section ${className}`}>{children}</div>;
+}
+
+export default function Shop() {
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+
+  return (
+    <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
+      {/* Page Hero */}
+      <section className="relative pt-32 pb-20 overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            background: "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.38 0.12 10 / 0.5), transparent)",
+          }}
+        />
+        <div className="container relative z-10 text-center">
+          <div
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-sans tracking-widest uppercase mb-6"
+            style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)", background: "oklch(0.82 0.1 75 / 0.08)" }}
+          >
+            <ShoppingCart size={12} /> Specialty Shop
+          </div>
+          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl tracking-wider mb-6" style={{ color: "var(--color-foreground)" }}>
+            THE SHOP
+          </h1>
+          <p className="font-serif italic text-xl md:text-2xl max-w-2xl mx-auto mb-6" style={{ color: "var(--color-gold)" }}>
+            "Specialty DIY products and Imagineer lifestyle goods"
+          </p>
+          <p className="font-sans text-base max-w-xl mx-auto" style={{ color: "var(--color-muted)" }}>
+            Handcrafted kits, limited-edition prints, and unique products designed by Les LaMotte.
+          </p>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section className="py-16 border-t" style={{ borderColor: "var(--color-border)" }}>
+        <div className="container">
+          <RevealSection>
+            <div className="flex items-center gap-3 mb-10">
+              <div className="h-px flex-1 max-w-12" style={{ background: "var(--color-gold)" }} />
+              <span className="font-sans text-xs tracking-widest uppercase" style={{ color: "var(--color-gold)" }}>Featured Products</span>
+              <div className="h-px flex-1 max-w-12" style={{ background: "var(--color-gold)" }} />
+            </div>
+          </RevealSection>
+
+          {PRODUCTS.map((product) => (
+            <RevealSection key={product.id}>
+              <div
+                className="rounded-xl border overflow-hidden mb-8"
+                style={{ borderColor: "var(--color-gold)", background: "var(--color-surface)" }}
+              >
+                <div className="grid md:grid-cols-5 gap-0">
+                  {/* Product Visual */}
+                  <div
+                    className="md:col-span-2 min-h-72 flex flex-col items-center justify-center p-10 relative"
+                    style={{
+                      background: "linear-gradient(135deg, oklch(0.38 0.12 10 / 0.25), oklch(0.12 0.008 60))",
+                    }}
+                  >
+                    {/* Badge */}
+                    <div
+                      className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-sans font-medium"
+                      style={{ background: "var(--color-gold)", color: "oklch(0.06 0.004 60)" }}
+                    >
+                      {product.badge}
+                    </div>
+
+                    {/* Product Icon */}
+                    <div
+                      className="w-24 h-24 rounded-xl flex items-center justify-center mb-4 border-2"
+                      style={{ borderColor: "var(--color-gold)", background: "oklch(0.82 0.1 75 / 0.08)" }}
+                    >
+                      <Package size={40} style={{ color: "var(--color-gold)" }} />
+                    </div>
+                    <div className="font-display text-xl tracking-wider text-center" style={{ color: "var(--color-foreground)" }}>
+                      {product.name}
+                    </div>
+                    <div className="flex items-center gap-1 mt-2">
+                      {[1,2,3,4,5].map((s) => (
+                        <Star key={s} size={12} fill="oklch(0.82 0.1 75)" style={{ color: "var(--color-gold)" }} />
+                      ))}
+                    </div>
+                    {/* Status Badge */}
+                    <div
+                      className="mt-4 px-4 py-1.5 rounded-full text-xs font-sans font-semibold tracking-wide"
+                      style={{
+                        background: product.status === "available" ? "oklch(0.5 0.15 150 / 0.2)" : "oklch(0.38 0.12 10 / 0.25)",
+                        color: product.status === "available" ? "oklch(0.7 0.15 150)" : "oklch(0.75 0.1 10)",
+                        border: `1px solid ${product.status === "available" ? "oklch(0.5 0.15 150 / 0.4)" : "oklch(0.38 0.12 10 / 0.5)"}`,
+                      }}
+                    >
+                      {product.status === "available" ? "In Stock" : product.status === "notify" ? "Notify Me When Available" : "Coming Soon"}
+                    </div>
+                  </div>
+
+                  {/* Product Details */}
+                  <div className="md:col-span-3 p-8 flex flex-col justify-center">
+                    <div
+                      className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-sans tracking-wide w-fit"
+                      style={{ background: "oklch(0.82 0.1 75 / 0.08)", color: "var(--color-gold)", border: "1px solid oklch(0.82 0.1 75 / 0.2)" }}
+                    >
+                      {product.category}
+                    </div>
+                    <h2 className="font-display text-2xl md:text-3xl tracking-wider mb-2" style={{ color: "var(--color-foreground)" }}>
+                      {product.name}
+                    </h2>
+                    <p className="font-serif italic text-base mb-4" style={{ color: "var(--color-gold)" }}>
+                      {product.tagline}
+                    </p>
+                    <p className="font-sans text-sm leading-relaxed mb-6" style={{ color: "var(--color-muted)" }}>
+                      {product.description}
+                    </p>
+
+                    {/* Features */}
+                    <div className="mb-8">
+                      <div className="font-sans text-xs tracking-widest uppercase mb-3" style={{ color: "var(--color-gold)" }}>
+                        What's Included
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {product.features.map((feature) => (
+                          <div key={feature} className="flex items-start gap-2 font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+                            <span style={{ color: "var(--color-gold)" }} className="mt-0.5 shrink-0">✦</span>
+                            {feature}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* CTA */}
+                    {product.status === "notify" ? (
+                      <div>
+                        <p className="font-sans text-sm mb-4" style={{ color: "var(--color-muted)" }}>
+                          This product is currently out of stock. Sign up to be notified when it's back in stock.
+                        </p>
+                        <div className="flex flex-wrap gap-3">
+                          <a
+                            href={product.notifyUrl}
+                            className="inline-flex items-center gap-2 px-6 py-3 rounded font-sans text-sm font-semibold tracking-wide transition-all duration-200"
+                            style={{ background: "var(--color-cta)", color: "#fff" }}
+                          >
+                            <Bell size={14} /> Notify Me
+                          </a>
+                          <Link
+                            href="/contact"
+                            className="inline-flex items-center gap-2 px-6 py-3 rounded border font-sans text-sm font-medium transition-all duration-200"
+                            style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
+                          >
+                            <Mail size={14} /> Ask a Question
+                          </Link>
+                        </div>
+                      </div>
+                    ) : (
+                      <a
+                        href="#"
+                        className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200 w-fit"
+                        style={{ background: "var(--color-cta)", color: "#fff" }}
+                      >
+                        <ShoppingCart size={14} /> Add to Cart
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </RevealSection>
+          ))}
+        </div>
+      </section>
+
+      {/* Coming Soon */}
+      <RevealSection>
+        <section className="py-16 border-t" style={{ borderColor: "var(--color-border)" }}>
+          <div className="container">
+            <div className="flex items-center gap-3 mb-10">
+              <div className="h-px flex-1 max-w-12" style={{ background: "var(--color-gold)" }} />
+              <span className="font-sans text-xs tracking-widest uppercase" style={{ color: "var(--color-gold)" }}>Coming Soon</span>
+              <div className="h-px flex-1 max-w-12" style={{ background: "var(--color-gold)" }} />
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              {COMING_SOON.map((item) => (
+                <div
+                  key={item.name}
+                  className="rounded-lg border p-6"
+                  style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
+                >
+                  <div
+                    className="inline-block mb-3 px-2 py-0.5 rounded text-xs font-sans"
+                    style={{ background: "oklch(0.82 0.1 75 / 0.08)", color: "var(--color-gold)" }}
+                  >
+                    {item.category}
+                  </div>
+                  <h3 className="font-display text-xl tracking-wider mb-2" style={{ color: "var(--color-foreground)" }}>
+                    {item.name}
+                  </h3>
+                  <p className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+                    {item.description}
+                  </p>
+                  <div
+                    className="mt-4 inline-block px-3 py-1 rounded-full text-xs font-sans"
+                    style={{ background: "oklch(0.3 0.005 60 / 0.5)", color: "var(--color-muted)", border: "1px solid var(--color-border)" }}
+                  >
+                    Coming Soon
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </RevealSection>
+
+      {/* Newsletter CTA */}
+      <RevealSection>
+        <section className="py-16 border-t" style={{ borderColor: "var(--color-border)" }}>
+          <div className="container text-center">
+            <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-4" style={{ color: "var(--color-foreground)" }}>
+              STAY IN THE LOOP
+            </h2>
+            <p className="font-sans text-base mb-6 max-w-lg mx-auto" style={{ color: "var(--color-muted)" }}>
+              Subscribe to the Imagineer newsletter to be the first to know when new products launch, go back in stock, or when exclusive deals are available.
+            </p>
+            <Link
+              href="/#newsletter"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
+              style={{ background: "var(--color-cta)", color: "#fff" }}
+            >
+              Subscribe to Newsletter
+            </Link>
+          </div>
+        </section>
+      </RevealSection>
+    </div>
+  );
+}

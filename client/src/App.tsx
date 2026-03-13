@@ -20,6 +20,9 @@ import Terms from "./pages/Terms";
 import Speaking from "./pages/Speaking";
 import AdminSubscribers from "./pages/AdminSubscribers";
 import AdminContact from "./pages/AdminContact";
+import MusicStore from "./pages/MusicStore";
+import RadioPage from "./pages/Radio";
+import Shop from "./pages/Shop";
 
 function Router() {
   return (
@@ -40,6 +43,9 @@ function Router() {
         <Route path="/speaking"  component={Speaking} />
         <Route path="/admin/subscribers" component={AdminSubscribers} />
         <Route path="/admin/contact" component={AdminContact} />
+        <Route path="/music-store"  component={MusicStore} />
+        <Route path="/radio"        component={RadioPage} />
+        <Route path="/shop"         component={Shop} />
         <Route path="/404"       component={NotFound} />
         <Route                   component={NotFound} />
       </Switch>

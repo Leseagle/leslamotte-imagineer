@@ -125,3 +125,18 @@
 
 ## Navbar Link Audit (Round 9)
 - [x] Verify all navbar links route correctly to their pages
+
+## Blog Admin Panel (Round 10)
+- [ ] Install @tiptap/react rich-text editor
+- [ ] Add backend: updatePost, deletePost, togglePublish tRPC procedures
+- [ ] /admin/blog list page: stats, post table, publish/unpublish/delete actions
+- [ ] /admin/blog/new: rich-text editor with title, slug, excerpt, category, read time
+- [ ] /admin/blog/edit/:id: pre-populated editor for existing posts
+- [ ] Wire all routes and update Admin nav dropdown
+- [ ] Vitest tests for new blog admin procedures
+
+## Missing Pages from Old Nav (Round 10b)
+- [x] Music Store page (/music-store) — streaming links, album purchases, digital downloads
+- [x] Q&A Radio page (/radio) — podcast/radio show archive, episode listing
+- [x] DIY Shop page (/shop) — DIY Christmas Cabin Kit and specialty products
+- [x] Add all 3 new pages to navbar and footer
