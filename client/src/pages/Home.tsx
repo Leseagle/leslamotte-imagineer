@@ -133,15 +133,32 @@ export default function Home() {
     <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section
-        className="relative min-h-screen flex items-center hero-gradient film-grain"
+        className="relative min-h-screen flex items-center film-grain"
         style={{ paddingTop: "5rem" }}
       >
+        {/* Hero background image */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url('https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/hero-bg-SfwAXtSgVdfbb3W4fwRhZa.webp')`,
+            backgroundSize: "cover",
+            backgroundPosition: "center 30%",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
+        {/* Dark overlay to keep text readable */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(180deg, oklch(0.06 0.004 60 / 0.75) 0%, oklch(0.06 0.004 60 / 0.55) 40%, oklch(0.06 0.004 60 / 0.85) 100%)",
+          }}
+        />
         {/* Layered gradient overlays */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 100% 70% at 50% 100%, oklch(0.38 0.12 10 / 0.07) 0%, transparent 60%)",
+              "radial-gradient(ellipse 100% 70% at 50% 100%, oklch(0.38 0.12 10 / 0.12) 0%, transparent 60%)",
           }}
         />
 

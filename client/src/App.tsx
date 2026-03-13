@@ -17,6 +17,7 @@ import Contact from "./pages/Contact";
 import Members from "./pages/Members";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
+import Speaking from "./pages/Speaking";
 
 function Router() {
   return (
@@ -34,6 +35,7 @@ function Router() {
         <Route path="/members"   component={Members} />
         <Route path="/privacy"   component={Privacy} />
         <Route path="/terms"     component={Terms} />
+        <Route path="/speaking"  component={Speaking} />
         <Route path="/404"       component={NotFound} />
         <Route                   component={NotFound} />
       </Switch>

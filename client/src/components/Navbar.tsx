@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: "Portfolio",      href: "/portfolio" },
   { label: "SolarTrek",      href: "/solartrek" },
   { label: "Blog",           href: "/blog" },
+  { label: "Speaking",       href: "/speaking" },
   { label: "Contact",        href: "/contact" },
   { label: "Members",        href: "/members" },
 ];

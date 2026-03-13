@@ -65,3 +65,12 @@
 - [x] Terms of Service page (full content, on-brand design)
 - [x] Footer links to Privacy Policy and Terms of Service
 - [x] Route registration for /privacy and /terms
+
+## Enhancements (Round 2)
+- [x] Source and upload hero background image for Les LaMotte
+- [x] Wire hero image into Home page hero section
+- [x] Seed Blog with 5 initial posts (motivation, music, solar, entrepreneurship, history)
+- [x] Build Speaking/Booking page (/speaking) with detailed inquiry form
+- [x] Add Speaking page to navbar and footer navigation
+- [x] Build rich Members area: exclusive downloads, resources, video links, community content
+- [x] Add Members welcome section with tiered content display
