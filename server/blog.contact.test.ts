@@ -37,6 +37,13 @@ vi.mock("./db", () => ({
   listContactSubmissions: vi.fn().mockResolvedValue([]),
   subscribeToNewsletter: vi.fn().mockResolvedValue({ isNew: true }),
   listNewsletterSubscribers: vi.fn().mockResolvedValue([]),
+  listAllSubscribers: vi.fn().mockResolvedValue([
+    { id: 1, email: "alice@example.com", firstName: "Alice", source: "footer", active: true, createdAt: new Date() },
+    { id: 2, email: "bob@example.com", firstName: null, source: "home", active: false, createdAt: new Date() },
+  ]),
+  getSubscriberStats: vi.fn().mockResolvedValue({ total: 2, active: 1, inactive: 1, thisMonth: 1 }),
+  deactivateSubscriber: vi.fn().mockResolvedValue(undefined),
+  reactivateSubscriber: vi.fn().mockResolvedValue(undefined),
   upsertUser: vi.fn().mockResolvedValue(undefined),
   getUserByOpenId: vi.fn().mockResolvedValue(undefined),
 }));
@@ -197,5 +204,72 @@ describe("newsletter.listSubscribers", () => {
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
     await expect(caller.newsletter.listSubscribers()).rejects.toThrow("Unauthorized");
+  });
+});
+
+describe("newsletter.adminList", () => {
+  it("allows admin to list all subscribers", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.newsletter.adminList({ search: undefined });
+    expect(Array.isArray(result)).toBe(true);
+    expect(result.length).toBe(2);
+  });
+
+  it("allows admin to search subscribers", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.newsletter.adminList({ search: "alice" });
+    expect(Array.isArray(result)).toBe(true);
+  });
+
+  it("rejects non-admin users", async () => {
+    const ctx = createAdminCtx();
+    ctx.user!.role = "user";
+    const caller = appRouter.createCaller(ctx);
+    await expect(caller.newsletter.adminList({ search: undefined })).rejects.toThrow("Unauthorized");
+  });
+});
+
+describe("newsletter.adminStats", () => {
+  it("allows admin to get subscriber stats", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const stats = await caller.newsletter.adminStats();
+    expect(stats).toMatchObject({ total: 2, active: 1, inactive: 1, thisMonth: 1 });
+  });
+
+  it("rejects non-admin users", async () => {
+    const ctx = createAdminCtx();
+    ctx.user!.role = "user";
+    const caller = appRouter.createCaller(ctx);
+    await expect(caller.newsletter.adminStats()).rejects.toThrow("Unauthorized");
+  });
+});
+
+describe("newsletter.adminDeactivate", () => {
+  it("allows admin to deactivate a subscriber", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.newsletter.adminDeactivate({ id: 1 });
+    expect(result).toEqual({ success: true });
+  });
+
+  it("rejects non-admin users", async () => {
+    const ctx = createAdminCtx();
+    ctx.user!.role = "user";
+    const caller = appRouter.createCaller(ctx);
+    await expect(caller.newsletter.adminDeactivate({ id: 1 })).rejects.toThrow("Unauthorized");
+  });
+});
+
+describe("newsletter.adminReactivate", () => {
+  it("allows admin to reactivate a subscriber", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.newsletter.adminReactivate({ id: 2 });
+    expect(result).toEqual({ success: true });
+  });
+
+  it("rejects non-admin users", async () => {
+    const ctx = createAdminCtx();
+    ctx.user!.role = "user";
+    const caller = appRouter.createCaller(ctx);
+    await expect(caller.newsletter.adminReactivate({ id: 2 })).rejects.toThrow("Unauthorized");
   });
 });

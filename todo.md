@@ -82,3 +82,10 @@
 - [x] NewsletterSignup component (on-brand, inline footer form)
 - [x] Wire component into Footer
 - [x] Vitest tests for newsletter subscribe procedure
+
+## Admin Subscriber Page (Round 4)
+- [x] Admin-only tRPC procedures: subscriber stats, search/filter, deactivate, CSV export
+- [x] /admin/subscribers page with stats cards, searchable table, and CSV download
+- [x] Role-gated route (admin only, redirect non-admins)
+- [x] Admin nav link visible only to admin users
+- [x] Vitest tests for new admin procedures

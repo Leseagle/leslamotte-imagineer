@@ -11,6 +11,10 @@ import {
   listContactSubmissions,
   subscribeToNewsletter,
   listNewsletterSubscribers,
+  listAllSubscribers,
+  getSubscriberStats,
+  deactivateSubscriber,
+  reactivateSubscriber,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 
@@ -123,6 +127,35 @@ export const appRouter = router({
       if (ctx.user.role !== "admin") throw new Error("Unauthorized");
       return listNewsletterSubscribers();
     }),
+
+    // ── Admin-only procedures ──────────────────────────────────────────────
+    adminList: protectedProcedure
+      .input(z.object({ search: z.string().optional() }))
+      .query(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        return listAllSubscribers(input.search);
+      }),
+
+    adminStats: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+      return getSubscriberStats();
+    }),
+
+    adminDeactivate: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        await deactivateSubscriber(input.id);
+        return { success: true };
+      }),
+
+    adminReactivate: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        await reactivateSubscriber(input.id);
+        return { success: true };
+      }),
   }),
 });
 

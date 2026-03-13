@@ -1,4 +1,4 @@
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, count, and, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -135,4 +135,82 @@ export async function listNewsletterSubscribers() {
     .from(newsletterSubscribers)
     .where(eq(newsletterSubscribers.active, true))
     .orderBy(desc(newsletterSubscribers.createdAt));
+}
+
+/** Admin: list ALL subscribers (active + inactive) with optional search */
+export async function listAllSubscribers(search?: string) {
+  const db = await getDb();
+  if (!db) return [];
+  const query = db
+    .select()
+    .from(newsletterSubscribers)
+    .orderBy(desc(newsletterSubscribers.createdAt));
+  if (search && search.trim()) {
+    const term = `%${search.trim()}%`;
+    return query.where(
+      or(
+        like(newsletterSubscribers.email, term),
+        like(newsletterSubscribers.firstName, term)
+      )
+    );
+  }
+  return query;
+}
+
+/** Admin: aggregate stats */
+export async function getSubscriberStats() {
+  const db = await getDb();
+  if (!db) return { total: 0, active: 0, inactive: 0, thisMonth: 0 };
+
+  const [totalRow] = await db
+    .select({ value: count() })
+    .from(newsletterSubscribers);
+
+  const [activeRow] = await db
+    .select({ value: count() })
+    .from(newsletterSubscribers)
+    .where(eq(newsletterSubscribers.active, true));
+
+  const startOfMonth = new Date();
+  startOfMonth.setDate(1);
+  startOfMonth.setHours(0, 0, 0, 0);
+
+  const [monthRow] = await db
+    .select({ value: count() })
+    .from(newsletterSubscribers)
+    .where(
+      and(
+        eq(newsletterSubscribers.active, true),
+        sql`${newsletterSubscribers.createdAt} >= ${startOfMonth}`
+      )
+    );
+
+  const total = totalRow?.value ?? 0;
+  const active = activeRow?.value ?? 0;
+  return {
+    total,
+    active,
+    inactive: total - active,
+    thisMonth: monthRow?.value ?? 0,
+  };
+}
+
+/** Admin: deactivate (soft-delete) a subscriber by id */
+export async function deactivateSubscriber(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db
+    .update(newsletterSubscribers)
+    .set({ active: false })
+    .where(eq(newsletterSubscribers.id, id));
+}
+
+/** Admin: reactivate a subscriber by id */
+export async function reactivateSubscriber(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db
+    .update(newsletterSubscribers)
+    .set({ active: true })
+    .where(eq(newsletterSubscribers.id, id));
 }
