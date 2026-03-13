@@ -122,3 +122,6 @@
 
 ## Typography Tweak (Round 8)
 - [x] Make "Imagineer" word larger in hero headline
+
+## Navbar Link Audit (Round 9)
+- [x] Verify all navbar links route correctly to their pages
