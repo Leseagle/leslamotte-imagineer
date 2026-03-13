@@ -93,6 +93,69 @@ export async function listContactSubmissions() {
   return db.select().from(contactSubmissions).orderBy(desc(contactSubmissions.createdAt));
 }
 
+/** Admin: list all contact submissions with optional search */
+export async function listAllContactSubmissions(search?: string) {
+  const db = await getDb();
+  if (!db) return [];
+  const query = db
+    .select()
+    .from(contactSubmissions)
+    .orderBy(desc(contactSubmissions.createdAt));
+  if (search && search.trim()) {
+    const term = `%${search.trim()}%`;
+    return query.where(
+      or(
+        like(contactSubmissions.name, term),
+        like(contactSubmissions.email, term),
+        like(contactSubmissions.subject, term),
+        like(contactSubmissions.message, term)
+      )
+    );
+  }
+  return query;
+}
+
+/** Admin: aggregate stats for contact submissions */
+export async function getContactStats() {
+  const db = await getDb();
+  if (!db) return { total: 0, thisWeek: 0, thisMonth: 0 };
+
+  const [totalRow] = await db
+    .select({ value: count() })
+    .from(contactSubmissions);
+
+  const startOfWeek = new Date();
+  startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+  startOfWeek.setHours(0, 0, 0, 0);
+
+  const startOfMonth = new Date();
+  startOfMonth.setDate(1);
+  startOfMonth.setHours(0, 0, 0, 0);
+
+  const [weekRow] = await db
+    .select({ value: count() })
+    .from(contactSubmissions)
+    .where(sql`${contactSubmissions.createdAt} >= ${startOfWeek}`);
+
+  const [monthRow] = await db
+    .select({ value: count() })
+    .from(contactSubmissions)
+    .where(sql`${contactSubmissions.createdAt} >= ${startOfMonth}`);
+
+  return {
+    total: totalRow?.value ?? 0,
+    thisWeek: weekRow?.value ?? 0,
+    thisMonth: monthRow?.value ?? 0,
+  };
+}
+
+/** Admin: delete a contact submission by id */
+export async function deleteContactSubmission(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(contactSubmissions).where(eq(contactSubmissions.id, id));
+}
+
 // ── Newsletter ────────────────────────────────────────────────────────────────────────
 
 /** Returns true if newly subscribed, false if email already existed. */

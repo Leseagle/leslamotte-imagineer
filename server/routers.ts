@@ -9,6 +9,9 @@ import {
   createPost,
   saveContactSubmission,
   listContactSubmissions,
+  listAllContactSubmissions,
+  getContactStats,
+  deleteContactSubmission,
   subscribeToNewsletter,
   listNewsletterSubscribers,
   listAllSubscribers,
@@ -96,6 +99,27 @@ export const appRouter = router({
       if (ctx.user.role !== "admin") throw new Error("Unauthorized");
       return listContactSubmissions();
     }),
+
+    // ── Admin-only contact procedures ──────────────────────────────────────
+    adminList: protectedProcedure
+      .input(z.object({ search: z.string().optional() }))
+      .query(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        return listAllContactSubmissions(input.search);
+      }),
+
+    adminStats: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+      return getContactStats();
+    }),
+
+    adminDelete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        await deleteContactSubmission(input.id);
+        return { success: true };
+      }),
   }),
 
   // ── Newsletter ────────────────────────────────────────────────────────────────────────

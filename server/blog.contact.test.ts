@@ -35,6 +35,12 @@ vi.mock("./db", () => ({
   createPost: vi.fn().mockResolvedValue(undefined),
   saveContactSubmission: vi.fn().mockResolvedValue(undefined),
   listContactSubmissions: vi.fn().mockResolvedValue([]),
+  listAllContactSubmissions: vi.fn().mockResolvedValue([
+    { id: 1, name: "Jane Doe", email: "jane@example.com", subject: "Speaking inquiry", message: "I would love to book Les.", createdAt: new Date() },
+    { id: 2, name: "John Smith", email: "john@example.com", subject: null, message: "Great books!", createdAt: new Date() },
+  ]),
+  getContactStats: vi.fn().mockResolvedValue({ total: 5, thisWeek: 2, thisMonth: 4 }),
+  deleteContactSubmission: vi.fn().mockResolvedValue(undefined),
   subscribeToNewsletter: vi.fn().mockResolvedValue({ isNew: true }),
   listNewsletterSubscribers: vi.fn().mockResolvedValue([]),
   listAllSubscribers: vi.fn().mockResolvedValue([
@@ -271,5 +277,60 @@ describe("newsletter.adminReactivate", () => {
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
     await expect(caller.newsletter.adminReactivate({ id: 2 })).rejects.toThrow("Unauthorized");
+  });
+});
+
+// ── Admin Contact tests ───────────────────────────────────────────────────────
+
+describe("contact.adminList", () => {
+  it("allows admin to list all contact submissions", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.contact.adminList({ search: undefined });
+    expect(Array.isArray(result)).toBe(true);
+    expect(result.length).toBe(2);
+    expect(result[0]).toMatchObject({ name: "Jane Doe", email: "jane@example.com" });
+  });
+
+  it("allows admin to search contact submissions", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.contact.adminList({ search: "speaking" });
+    expect(Array.isArray(result)).toBe(true);
+  });
+
+  it("rejects non-admin users", async () => {
+    const ctx = createAdminCtx();
+    ctx.user!.role = "user";
+    const caller = appRouter.createCaller(ctx);
+    await expect(caller.contact.adminList({ search: undefined })).rejects.toThrow("Unauthorized");
+  });
+});
+
+describe("contact.adminStats", () => {
+  it("allows admin to get contact submission stats", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const stats = await caller.contact.adminStats();
+    expect(stats).toMatchObject({ total: 5, thisWeek: 2, thisMonth: 4 });
+  });
+
+  it("rejects non-admin users", async () => {
+    const ctx = createAdminCtx();
+    ctx.user!.role = "user";
+    const caller = appRouter.createCaller(ctx);
+    await expect(caller.contact.adminStats()).rejects.toThrow("Unauthorized");
+  });
+});
+
+describe("contact.adminDelete", () => {
+  it("allows admin to delete a contact submission", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.contact.adminDelete({ id: 1 });
+    expect(result).toEqual({ success: true });
+  });
+
+  it("rejects non-admin users", async () => {
+    const ctx = createAdminCtx();
+    ctx.user!.role = "user";
+    const caller = appRouter.createCaller(ctx);
+    await expect(caller.contact.adminDelete({ id: 1 })).rejects.toThrow("Unauthorized");
   });
 });

@@ -101,3 +101,10 @@
 - [x] Ensure useCountUp uses requestAnimationFrame safely
 - [x] Fix any CSS custom property fallbacks for older Safari
 - [x] Test and verify all pages render correctly cross-browser
+
+## Contact Admin Page (Round 6)
+- [x] Admin-only tRPC procedures: contact stats, search/filter, mark-read, delete
+- [x] /admin/contact page with stats cards, searchable table, and CSV export
+- [x] Role-gated route (admin only)
+- [x] Admin nav dropdown or links for both admin pages
+- [x] Vitest tests for new admin contact procedures

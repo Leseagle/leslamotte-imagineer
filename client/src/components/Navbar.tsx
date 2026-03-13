@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Shield } from "lucide-react";
+import { Menu, X, Shield, ChevronDown, Mail, InboxIcon } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 
 const NAV_LINKS = [
@@ -18,9 +18,22 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(false);
   const [location] = useLocation();
   const { user } = useAuth();
   const isAdmin = user?.role === "admin";
+  const adminRef = useRef<HTMLLIElement>(null);
+
+  // Close admin dropdown on outside click
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (adminRef.current && !adminRef.current.contains(e.target as Node)) {
+        setAdminOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -77,12 +90,12 @@ export default function Navbar() {
         {/* Desktop Nav */}
           <ul className="hidden lg:flex items-center gap-1">
           {isAdmin && (
-            <li>
-              <Link
-                href="/admin/subscribers"
+            <li ref={adminRef} className="relative">
+              <button
+                onClick={() => setAdminOpen((o) => !o)}
                 className={`
                   relative px-3 py-2 font-sans text-sm font-medium tracking-wide transition-colors duration-200 flex items-center gap-1.5
-                  ${location === "/admin/subscribers"
+                  ${location.startsWith("/admin")
                     ? "text-[oklch(0.82_0.1_75)]"
                     : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)]"
                   }
@@ -90,13 +103,47 @@ export default function Navbar() {
               >
                 <Shield size={13} />
                 Admin
-                {location === "/admin/subscribers" && (
+                <ChevronDown size={11} className={`transition-transform ${adminOpen ? "rotate-180" : ""}`} />
+                {location.startsWith("/admin") && (
                   <span
                     className="absolute bottom-0 left-3 right-3 h-px"
                     style={{ background: "var(--color-gold)" }}
                   />
                 )}
-              </Link>
+              </button>
+              {adminOpen && (
+                <div
+                  className="absolute top-full left-0 mt-1 w-52 rounded border py-1 z-50"
+                  style={{
+                    background: "oklch(0.09 0.005 60)",
+                    borderColor: "var(--color-border)",
+                    boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
+                  }}
+                >
+                  <Link
+                    href="/admin/subscribers"
+                    onClick={() => setAdminOpen(false)}
+                    className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
+                    style={{
+                      color: location === "/admin/subscribers" ? "var(--color-gold)" : "var(--color-foreground)",
+                      background: location === "/admin/subscribers" ? "rgba(212,168,67,0.08)" : "transparent",
+                    }}
+                  >
+                    <Mail size={13} /> Newsletter Subscribers
+                  </Link>
+                  <Link
+                    href="/admin/contact"
+                    onClick={() => setAdminOpen(false)}
+                    className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
+                    style={{
+                      color: location === "/admin/contact" ? "var(--color-gold)" : "var(--color-foreground)",
+                      background: location === "/admin/contact" ? "rgba(212,168,67,0.08)" : "transparent",
+                    }}
+                  >
+                    <InboxIcon size={13} /> Contact Submissions
+                  </Link>
+                </div>
+              )}
             </li>
           )}
           {NAV_LINKS.map((link) => {
