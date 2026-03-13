@@ -28,6 +28,7 @@ type Subscriber = {
   firstName: string | null;
   source: string | null;
   active: boolean;
+  marketingConsent: boolean;
   createdAt: Date;
 };
 
@@ -36,13 +37,14 @@ type SortDir = "asc" | "desc";
 
 // ── CSV export helper ──────────────────────────────────────────────────────
 function exportToCSV(subscribers: Subscriber[]) {
-  const header = ["ID", "Email", "First Name", "Source", "Status", "Subscribed At"];
+  const header = ["ID", "Email", "First Name", "Source", "Status", "Marketing Consent", "Subscribed At"];
   const rows = subscribers.map((s) => [
     s.id,
     s.email,
     s.firstName ?? "",
     s.source ?? "",
     s.active ? "Active" : "Inactive",
+    s.marketingConsent ? "Yes" : "No",
     new Date(s.createdAt).toISOString(),
   ]);
 
@@ -423,6 +425,7 @@ export default function AdminSubscribers() {
                 { label: "Source", field: "source" },
                 { label: "Subscribed", field: "createdAt" },
                 { label: "Status", field: "active" },
+                { label: "Marketing", field: null },
                 { label: "Action", field: null },
               ] as { label: string; field: SortField | null }[]
             ).map(({ label, field }) => (
@@ -455,7 +458,7 @@ export default function AdminSubscribers() {
                 key={sub.id}
                 className="grid items-center px-4 py-3 transition-colors"
                 style={{
-                  gridTemplateColumns: "2fr 1.2fr 1fr 1.2fr 80px 80px",
+                  gridTemplateColumns: "2fr 1.2fr 1fr 1.2fr 80px 80px 80px",
                   borderBottom:
                     i < displayedRows.length - 1 ? "1px solid var(--color-border)" : "none",
                   background: i % 2 === 0 ? "transparent" : "oklch(0.07 0.003 60 / 0.5)",
@@ -515,6 +518,23 @@ export default function AdminSubscribers() {
                     }}
                   >
                     {sub.active ? "Active" : "Inactive"}
+                  </span>
+                </div>
+
+                {/* Marketing consent badge */}
+                <div>
+                  <span
+                    className="font-sans text-xs px-2 py-0.5 rounded"
+                    style={{
+                      background: sub.marketingConsent
+                        ? "oklch(0.82 0.1 75 / 0.1)"
+                        : "oklch(0.5 0.004 60 / 0.15)",
+                      border: `1px solid ${sub.marketingConsent ? "oklch(0.82 0.1 75 / 0.3)" : "oklch(0.5 0.004 60 / 0.2)"}`,
+                      color: sub.marketingConsent ? "var(--color-gold)" : "var(--color-muted-foreground)",
+                    }}
+                    title={sub.marketingConsent ? "Opted in to marketing emails" : "Has not opted in to marketing emails"}
+                  >
+                    {sub.marketingConsent ? "Opted In" : "No"}
                   </span>
                 </div>
 

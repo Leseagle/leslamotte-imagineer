@@ -173,13 +173,14 @@ export async function subscribeToNewsletter(
     .limit(1);
 
   if (existing.length > 0) {
-    // Re-activate if they had previously unsubscribed
-    if (!existing[0].active) {
-      await db
-        .update(newsletterSubscribers)
-        .set({ active: true })
-        .where(eq(newsletterSubscribers.email, data.email.toLowerCase()));
-    }
+    // Re-activate and update consent if they had previously unsubscribed
+    await db
+      .update(newsletterSubscribers)
+      .set({
+        active: true,
+        marketingConsent: data.marketingConsent ?? false,
+      })
+      .where(eq(newsletterSubscribers.email, data.email.toLowerCase()));
     return { isNew: false };
   }
 

@@ -53,6 +53,7 @@ export const newsletterSubscribers = mysqlTable("newsletter_subscribers", {
   firstName: varchar("firstName", { length: 100 }),
   source: varchar("source", { length: 100 }).default("footer"),
   active: boolean("active").notNull().default(true),
+  marketingConsent: boolean("marketingConsent").notNull().default(false),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

@@ -138,6 +138,7 @@ export const appRouter = router({
           email: z.string().email("Please enter a valid email address"),
           firstName: z.string().max(100).optional(),
           source: z.string().max(100).optional(),
+          marketingConsent: z.boolean().optional().default(false),
         })
       )
       .mutation(async ({ input }) => {
@@ -145,6 +146,7 @@ export const appRouter = router({
           email: input.email,
           firstName: input.firstName ?? null,
           source: input.source ?? "footer",
+          marketingConsent: input.marketingConsent ?? false,
         });
         if (isNew) {
           await notifyOwner({

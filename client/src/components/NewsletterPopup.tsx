@@ -31,6 +31,7 @@ export default function NewsletterPopup() {
   const [mounted, setMounted] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error" | "duplicate">("idle");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -79,7 +80,7 @@ export default function NewsletterPopup() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email.trim()) return;
-    subscribe.mutate({ email: email.trim(), firstName: firstName.trim() || undefined });
+    subscribe.mutate({ email: email.trim(), firstName: firstName.trim() || undefined, marketingConsent, source: "popup" });
   }
 
   // Keyboard: close on Escape
@@ -240,6 +241,35 @@ export default function NewsletterPopup() {
                   Something went wrong. Please try again.
                 </p>
               )}
+
+              {/* Marketing consent opt-in */}
+              <label className="flex items-start gap-2.5 cursor-pointer" style={{ userSelect: "none" }}>
+                <div className="relative shrink-0 mt-0.5">
+                  <input
+                    type="checkbox"
+                    checked={marketingConsent}
+                    onChange={(e) => setMarketingConsent(e.target.checked)}
+                    className="sr-only"
+                  />
+                  <div
+                    className="w-4 h-4 rounded transition-all flex items-center justify-center"
+                    style={{
+                      background: marketingConsent ? "#d4a843" : "transparent",
+                      border: `1.5px solid ${marketingConsent ? "#d4a843" : "rgba(212, 168, 67, 0.4)"}`,
+                    }}
+                    onClick={() => setMarketingConsent(!marketingConsent)}
+                  >
+                    {marketingConsent && (
+                      <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                        <path d="M1 4L3.5 6.5L9 1" stroke="#1a1410" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    )}
+                  </div>
+                </div>
+                <span className="font-sans text-xs leading-relaxed" style={{ color: "rgba(245, 240, 232, 0.45)" }}>
+                  I agree to receive marketing emails from Les LaMotte, including news about books, music, speaking events, and exclusive offers. I can unsubscribe at any time.
+                </span>
+              </label>
 
               <button
                 type="submit"

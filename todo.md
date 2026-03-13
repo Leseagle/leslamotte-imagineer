@@ -157,3 +157,11 @@
 
 ## Resend Sender Update (Round 14)
 - [x] Update FROM address to notifications@leslamotte.com (domain verified)
+
+## Marketing Consent Opt-In (Round 15)
+- [x] Add marketingConsent boolean column to newsletter_subscribers table
+- [x] Update subscribe tRPC procedure to accept and store marketingConsent
+- [x] Add opt-in checkbox to footer NewsletterSignup component
+- [x] Add opt-in checkbox to NewsletterPopup component
+- [x] Show consent status in AdminSubscribers page
+- [x] Update vitest tests for new consent field (existing tests still pass)

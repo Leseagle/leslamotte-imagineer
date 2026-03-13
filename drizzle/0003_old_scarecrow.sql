@@ -1,0 +1,1 @@
+ALTER TABLE `newsletter_subscribers` ADD `marketingConsent` boolean DEFAULT false NOT NULL;
