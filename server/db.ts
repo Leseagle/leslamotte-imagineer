@@ -1,6 +1,6 @@
 import { eq, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, blogPosts, contactSubmissions, InsertBlogPost, InsertContactSubmission } from "../drizzle/schema";
+import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -91,4 +91,48 @@ export async function listContactSubmissions() {
   const db = await getDb();
   if (!db) return [];
   return db.select().from(contactSubmissions).orderBy(desc(contactSubmissions.createdAt));
+}
+
+// ── Newsletter ────────────────────────────────────────────────────────────────────────
+
+/** Returns true if newly subscribed, false if email already existed. */
+export async function subscribeToNewsletter(
+  data: InsertNewsletterSubscriber
+): Promise<{ isNew: boolean }> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // Check for existing subscriber first
+  const existing = await db
+    .select({ id: newsletterSubscribers.id, active: newsletterSubscribers.active })
+    .from(newsletterSubscribers)
+    .where(eq(newsletterSubscribers.email, data.email.toLowerCase()))
+    .limit(1);
+
+  if (existing.length > 0) {
+    // Re-activate if they had previously unsubscribed
+    if (!existing[0].active) {
+      await db
+        .update(newsletterSubscribers)
+        .set({ active: true })
+        .where(eq(newsletterSubscribers.email, data.email.toLowerCase()));
+    }
+    return { isNew: false };
+  }
+
+  await db.insert(newsletterSubscribers).values({
+    ...data,
+    email: data.email.toLowerCase(),
+  });
+  return { isNew: true };
+}
+
+export async function listNewsletterSubscribers() {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select()
+    .from(newsletterSubscribers)
+    .where(eq(newsletterSubscribers.active, true))
+    .orderBy(desc(newsletterSubscribers.createdAt));
 }

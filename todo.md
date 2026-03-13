@@ -74,3 +74,11 @@
 - [x] Add Speaking page to navbar and footer navigation
 - [x] Build rich Members area: exclusive downloads, resources, video links, community content
 - [x] Add Members welcome section with tiered content display
+
+## Newsletter Signup (Round 3)
+- [x] newsletter_subscribers DB table + migration
+- [x] tRPC subscribe procedure (public) with duplicate-email guard
+- [x] Owner notification on each new subscriber
+- [x] NewsletterSignup component (on-brand, inline footer form)
+- [x] Wire component into Footer
+- [x] Vitest tests for newsletter subscribe procedure

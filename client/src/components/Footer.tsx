@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import NewsletterSignup from "./NewsletterSignup";
 
 const FOOTER_LINKS = [
   { label: "Home",           href: "/" },
@@ -24,7 +25,28 @@ export default function Footer() {
       {/* Gold line top */}
       <div className="gold-line" />
 
-      <div className="container py-12">
+      <div className="container py-12 space-y-10">
+
+        {/* Newsletter signup — full width above the columns */}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-center pb-10 border-b" style={{ borderColor: "var(--color-border)" }}>
+          <div className="lg:col-span-2">
+            <h3
+              className="font-display text-2xl mb-2"
+              style={{ color: "var(--color-foreground)" }}
+            >
+              STAY IN THE{" "}
+              <span style={{ color: "var(--color-gold)" }}>LOOP</span>
+            </h3>
+            <p className="font-sans text-sm leading-relaxed" style={{ color: "var(--color-muted-foreground)" }}>
+              New books, music releases, speaking events, and exclusive Imagineer content — delivered straight to your inbox. No spam, ever.
+            </p>
+          </div>
+          <div className="lg:col-span-3">
+            <NewsletterSignup />
+          </div>
+        </div>
+
+        {/* 3-column grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Brand */}
           <div>
@@ -115,7 +137,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div
-          className="mt-10 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3"
+          className="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3"
           style={{ borderColor: "var(--color-border)" }}
         >
           <p
@@ -124,7 +146,7 @@ export default function Footer() {
           >
             © {new Date().getFullYear()} Les LaMotte · Imagineer. All rights reserved.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4 justify-center sm:justify-end">
             <Link
               href="/privacy"
               className="font-sans text-xs hover:text-[oklch(0.82_0.1_75)] transition-colors"

@@ -9,6 +9,8 @@ import {
   createPost,
   saveContactSubmission,
   listContactSubmissions,
+  subscribeToNewsletter,
+  listNewsletterSubscribers,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 
@@ -89,6 +91,37 @@ export const appRouter = router({
     listSubmissions: protectedProcedure.query(async ({ ctx }) => {
       if (ctx.user.role !== "admin") throw new Error("Unauthorized");
       return listContactSubmissions();
+    }),
+  }),
+
+  // ── Newsletter ────────────────────────────────────────────────────────────────────────
+  newsletter: router({
+    subscribe: publicProcedure
+      .input(
+        z.object({
+          email: z.string().email("Please enter a valid email address"),
+          firstName: z.string().max(100).optional(),
+          source: z.string().max(100).optional(),
+        })
+      )
+      .mutation(async ({ input }) => {
+        const { isNew } = await subscribeToNewsletter({
+          email: input.email,
+          firstName: input.firstName ?? null,
+          source: input.source ?? "footer",
+        });
+        if (isNew) {
+          await notifyOwner({
+            title: `New Newsletter Subscriber: ${input.email}`,
+            content: `A new subscriber joined the Imagineer List.\n\nEmail: ${input.email}\nFirst Name: ${input.firstName ?? "Not provided"}\nSource: ${input.source ?? "footer"}`,
+          });
+        }
+        return { success: true, isNew };
+      }),
+
+    listSubscribers: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+      return listNewsletterSubscribers();
     }),
   }),
 });

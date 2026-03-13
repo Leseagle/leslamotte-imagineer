@@ -35,6 +35,8 @@ vi.mock("./db", () => ({
   createPost: vi.fn().mockResolvedValue(undefined),
   saveContactSubmission: vi.fn().mockResolvedValue(undefined),
   listContactSubmissions: vi.fn().mockResolvedValue([]),
+  subscribeToNewsletter: vi.fn().mockResolvedValue({ isNew: true }),
+  listNewsletterSubscribers: vi.fn().mockResolvedValue([]),
   upsertUser: vi.fn().mockResolvedValue(undefined),
   getUserByOpenId: vi.fn().mockResolvedValue(undefined),
 }));
@@ -136,5 +138,64 @@ describe("contact.listSubmissions", () => {
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
     await expect(caller.contact.listSubmissions()).rejects.toThrow("Unauthorized");
+  });
+});
+
+describe("newsletter.subscribe", () => {
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    // Reset to default "new subscriber" behavior
+    const db = await import("./db");
+    vi.mocked(db.subscribeToNewsletter).mockResolvedValue({ isNew: true });
+  });
+
+  it("accepts a valid email and returns success + isNew=true", async () => {
+    const caller = appRouter.createCaller(createPublicCtx());
+    const result = await caller.newsletter.subscribe({
+      email: "subscriber@example.com",
+      firstName: "Alex",
+      source: "footer",
+    });
+    expect(result).toEqual({ success: true, isNew: true });
+  });
+
+  it("accepts subscription without optional fields", async () => {
+    const caller = appRouter.createCaller(createPublicCtx());
+    const result = await caller.newsletter.subscribe({
+      email: "minimal@example.com",
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects an invalid email address", async () => {
+    const caller = appRouter.createCaller(createPublicCtx());
+    await expect(
+      caller.newsletter.subscribe({ email: "not-an-email" })
+    ).rejects.toThrow();
+  });
+
+  it("returns isNew=false for duplicate email", async () => {
+    const db = await import("./db");
+    vi.mocked(db.subscribeToNewsletter).mockResolvedValueOnce({ isNew: false });
+    const caller = appRouter.createCaller(createPublicCtx());
+    const result = await caller.newsletter.subscribe({
+      email: "existing@example.com",
+    });
+    expect(result).toEqual({ success: true, isNew: false });
+  });
+});
+
+describe("newsletter.listSubscribers", () => {
+  it("allows admin to list subscribers", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.newsletter.listSubscribers();
+    expect(Array.isArray(result)).toBe(true);
+  });
+
+  it("rejects non-admin users", async () => {
+    const ctx = createAdminCtx();
+    ctx.user!.role = "user";
+    const caller = appRouter.createCaller(ctx);
+    await expect(caller.newsletter.listSubscribers()).rejects.toThrow("Unauthorized");
   });
 });
