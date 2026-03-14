@@ -165,6 +165,9 @@ export default defineConfig({
   root: path.resolve(import.meta.dirname, "client"),
   publicDir: path.resolve(import.meta.dirname, "client", "public"),
   build: {
+    // Target modern browsers that support ES modules, CSS variables, and oklch
+    // Chrome 111+, Firefox 113+, Safari 15.4+, Edge 111+ (March 2023+)
+    target: ["chrome111", "firefox113", "safari15.4", "edge111"],
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
     // Increase warning threshold (we now split chunks)

@@ -22,7 +22,7 @@ export default function Footer() {
     <footer
       className="border-t"
       style={{
-        background: "oklch(0.04 0.003 60)",
+        background: "#080706",
         borderColor: "var(--color-border)",
       }}
     >
@@ -89,7 +89,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-sans text-sm transition-colors duration-200 hover:text-[oklch(0.82_0.1_75)]"
+                    className="font-sans text-sm transition-colors duration-200 hover:text-[color:var(--color-gold)]"
                     style={{ color: "var(--color-muted-foreground)" }}
                   >
                     {link.label}
@@ -114,7 +114,7 @@ export default function Footer() {
               >
                 <a
                   href="mailto:les@leslamotte.com"
-                  className="hover:text-[oklch(0.82_0.1_75)] transition-colors"
+                  className="hover:text-[color:var(--color-gold)] transition-colors"
                 >
                   les@leslamotte.com
                 </a>
@@ -127,7 +127,7 @@ export default function Footer() {
                   href="https://www.leslamotte.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[oklch(0.82_0.1_75)] transition-colors"
+                  className="hover:text-[color:var(--color-gold)] transition-colors"
                 >
                   leslamotte.com
                 </a>
@@ -153,7 +153,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-4 justify-center sm:justify-end">
             <Link
               href="/privacy"
-              className="font-sans text-xs hover:text-[oklch(0.82_0.1_75)] transition-colors"
+              className="font-sans text-xs hover:text-[color:var(--color-gold)] transition-colors"
               style={{ color: "var(--color-muted-foreground)" }}
             >
               Privacy Policy
@@ -161,7 +161,7 @@ export default function Footer() {
             <span style={{ color: "var(--color-border)" }}>|</span>
             <Link
               href="/terms"
-              className="font-sans text-xs hover:text-[oklch(0.82_0.1_75)] transition-colors"
+              className="font-sans text-xs hover:text-[color:var(--color-gold)] transition-colors"
               style={{ color: "var(--color-muted-foreground)" }}
             >
               Terms of Service

@@ -133,13 +133,13 @@ export default function MusicStore() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            background: "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.38 0.12 10 / 0.6), transparent)",
+            background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(107,26,36,0.6), transparent)",
           }}
         />
         <div className="container relative z-10 text-center">
           <div
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-sans tracking-widest uppercase mb-6"
-            style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)", background: "oklch(0.82 0.1 75 / 0.08)" }}
+            style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)", background: "rgba(212,168,67,0.08)" }}
           >
             <Music size={12} /> Music Store
           </div>
@@ -234,10 +234,10 @@ export default function MusicStore() {
                       className="md:col-span-2 relative min-h-64 flex items-center justify-center"
                       style={{
                         background: i === 0
-                          ? "linear-gradient(135deg, oklch(0.38 0.12 10 / 0.4), oklch(0.12 0.008 60))"
+                          ? "linear-gradient(135deg, rgba(107,26,36,0.4), #1e1c18)"
                           : i === 1
-                          ? "linear-gradient(135deg, oklch(0.25 0.06 260 / 0.4), oklch(0.12 0.008 60))"
-                          : "linear-gradient(135deg, oklch(0.25 0.04 150 / 0.4), oklch(0.12 0.008 60))",
+                          ? "linear-gradient(135deg, rgba(50,80,150,0.4), #1e1c18)"
+                          : "linear-gradient(135deg, rgba(20,80,50,0.4), #1e1c18)",
                       }}
                     >
                       <div className="text-center p-8">
@@ -257,9 +257,9 @@ export default function MusicStore() {
                           <div
                             className="inline-block mt-4 px-3 py-1 rounded-full text-xs font-sans tracking-wide"
                             style={{
-                              background: album.badgeColor === "gold" ? "oklch(0.82 0.1 75 / 0.15)" : album.badgeColor === "burgundy" ? "oklch(0.38 0.12 10 / 0.2)" : "oklch(0.3 0.005 60 / 0.4)",
-                              color: album.badgeColor === "gold" ? "var(--color-gold)" : album.badgeColor === "burgundy" ? "oklch(0.75 0.1 10)" : "var(--color-muted)",
-                              border: `1px solid ${album.badgeColor === "gold" ? "oklch(0.82 0.1 75 / 0.3)" : album.badgeColor === "burgundy" ? "oklch(0.38 0.12 10 / 0.4)" : "var(--color-border)"}`,
+                              background: album.badgeColor === "gold" ? "rgba(212,168,67,0.15)" : album.badgeColor === "burgundy" ? "rgba(107,26,36,0.2)" : "rgba(60,58,54,0.4)",
+                              color: album.badgeColor === "gold" ? "var(--color-gold)" : album.badgeColor === "burgundy" ? "#d4756a" : "var(--color-muted)",
+                              border: `1px solid ${album.badgeColor === "gold" ? "rgba(212,168,67,0.3)" : album.badgeColor === "burgundy" ? "rgba(107,26,36,0.4)" : "var(--color-border)"}`,
                             }}
                           >
                             {album.badge}

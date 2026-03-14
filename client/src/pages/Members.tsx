@@ -179,7 +179,7 @@ function LoginGate() {
         className="relative py-24 text-center overflow-hidden"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.07) 0%, transparent 70%), oklch(0.07 0.004 60)",
+            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,67,0.07) 0%, transparent 70%), #121110",
           borderBottom: "1px solid var(--color-border)",
         }}
       >
@@ -187,8 +187,8 @@ function LoginGate() {
           <div
             className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
             style={{
-              background: "oklch(0.82 0.1 75 / 0.1)",
-              border: "2px solid oklch(0.82 0.1 75 / 0.4)",
+              background: "rgba(212,168,67,0.1)",
+              border: "2px solid rgba(212,168,67,0.4)",
             }}
           >
             <Crown size={36} style={{ color: "var(--color-gold)" }} />
@@ -251,8 +251,8 @@ function LoginGate() {
                   <div
                     className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
                     style={{
-                      background: "oklch(0.82 0.1 75 / 0.1)",
-                      border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+                      background: "rgba(212,168,67,0.1)",
+                      border: "1px solid rgba(212,168,67,0.3)",
                     }}
                   >
                     <perk.icon size={18} style={{ color: "var(--color-gold)" }} />
@@ -298,7 +298,7 @@ function MemberDashboard({ userName }: { userName: string }) {
       <section
         className="py-12 border-b"
         style={{
-          background: "linear-gradient(135deg, oklch(0.09 0.005 60) 0%, oklch(0.07 0.004 60) 100%)",
+          background: "linear-gradient(135deg, var(--color-card) 0%, #121110 100%)",
           borderColor: "var(--color-border)",
         }}
       >
@@ -381,8 +381,8 @@ function MemberDashboard({ userName }: { userName: string }) {
                   <div
                     className="w-9 h-9 rounded flex items-center justify-center shrink-0"
                     style={{
-                      background: "oklch(0.82 0.1 75 / 0.1)",
-                      border: "1px solid oklch(0.82 0.1 75 / 0.25)",
+                      background: "rgba(212,168,67,0.1)",
+                      border: "1px solid rgba(212,168,67,0.25)",
                     }}
                   >
                     <res.icon size={16} style={{ color: "var(--color-gold)" }} />
@@ -427,15 +427,15 @@ function MemberDashboard({ userName }: { userName: string }) {
                 <div
                   className="relative h-40 flex items-center justify-center"
                   style={{
-                    background: "linear-gradient(135deg, oklch(0.1 0.004 60) 0%, oklch(0.13 0.007 60) 100%)",
+                    background: "linear-gradient(135deg, #181614 0%, #201e1a 100%)",
                     borderBottom: "1px solid var(--color-border)",
                   }}
                 >
                   <div
                     className="w-14 h-14 rounded-full flex items-center justify-center"
                     style={{
-                      background: "oklch(0.82 0.1 75 / 0.15)",
-                      border: "2px solid oklch(0.82 0.1 75 / 0.5)",
+                      background: "rgba(212,168,67,0.15)",
+                      border: "2px solid rgba(212,168,67,0.5)",
                     }}
                   >
                     <Video size={24} style={{ color: "var(--color-gold)" }} />
@@ -443,7 +443,7 @@ function MemberDashboard({ userName }: { userName: string }) {
                   <span
                     className="absolute top-3 right-3 font-sans text-xs px-2 py-1 rounded"
                     style={{
-                      background: "oklch(0.06 0.004 60 / 0.8)",
+                      background: "rgba(14,13,11,0.8)",
                       color: "var(--color-muted-foreground)",
                       border: "1px solid var(--color-border)",
                     }}
@@ -491,8 +491,8 @@ function MemberDashboard({ userName }: { userName: string }) {
                   <div
                     className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-display text-sm"
                     style={{
-                      background: "oklch(0.82 0.1 75 / 0.15)",
-                      border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+                      background: "rgba(212,168,67,0.15)",
+                      border: "1px solid rgba(212,168,67,0.3)",
                       color: "var(--color-gold)",
                     }}
                   >
@@ -523,7 +523,7 @@ function MemberDashboard({ userName }: { userName: string }) {
           </div>
           <div
             className="mt-6 p-6 rounded-lg border text-center"
-            style={{ borderColor: "var(--color-border)", background: "oklch(0.08 0.004 60)" }}
+            style={{ borderColor: "var(--color-border)", background: "#141210" }}
           >
             <MessageSquare size={24} className="mx-auto mb-3" style={{ color: "var(--color-gold-dim)" }} />
             <p className="font-sans text-sm mb-3" style={{ color: "var(--color-muted-foreground)" }}>
@@ -540,7 +540,7 @@ function MemberDashboard({ userName }: { userName: string }) {
           <div
             className="rounded-xl p-8"
             style={{
-              background: "linear-gradient(135deg, oklch(0.09 0.005 60) 0%, oklch(0.07 0.004 60) 100%)",
+              background: "linear-gradient(135deg, var(--color-card) 0%, #121110 100%)",
               border: "1px solid var(--color-border)",
             }}
           >
@@ -559,8 +559,8 @@ function MemberDashboard({ userName }: { userName: string }) {
                   href={href}
                   className="flex flex-col items-center gap-2 p-4 rounded-lg transition-all"
                   style={{
-                    background: "oklch(0.82 0.1 75 / 0.05)",
-                    border: "1px solid oklch(0.82 0.1 75 / 0.15)",
+                    background: "rgba(212,168,67,0.05)",
+                    border: "1px solid rgba(212,168,67,0.15)",
                     color: "var(--color-muted-foreground)",
                   }}
                 >

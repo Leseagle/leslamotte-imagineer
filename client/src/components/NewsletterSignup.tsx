@@ -5,8 +5,8 @@ import { trpc } from "@/lib/trpc";
 type Status = "idle" | "loading" | "success" | "duplicate" | "error";
 
 const inputStyle = {
-  background: "oklch(0.06 0.004 60)",
-  border: "1px solid oklch(0.82 0.1 75 / 0.2)",
+  background: "var(--color-background)",
+  border: "1px solid rgba(212,168,67,0.2)",
   color: "var(--color-foreground)",
 };
 
@@ -49,8 +49,8 @@ export default function NewsletterSignup() {
     <div
       className="rounded-xl p-6 md:p-8"
       style={{
-        background: "linear-gradient(135deg, oklch(0.09 0.005 60) 0%, oklch(0.07 0.004 60) 100%)",
-        border: "1px solid oklch(0.82 0.1 75 / 0.2)",
+        background: "linear-gradient(135deg, var(--color-card) 0%, #121110 100%)",
+        border: "1px solid rgba(212,168,67,0.2)",
       }}
     >
       {/* Header */}
@@ -58,8 +58,8 @@ export default function NewsletterSignup() {
         <div
           className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-0.5"
           style={{
-            background: "oklch(0.82 0.1 75 / 0.12)",
-            border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+            background: "rgba(212,168,67,0.12)",
+            border: "1px solid rgba(212,168,67,0.3)",
           }}
         >
           <Mail size={16} style={{ color: "var(--color-gold)" }} />
@@ -78,7 +78,7 @@ export default function NewsletterSignup() {
       {status === "success" && (
         <div
           className="flex items-center gap-3 p-4 rounded-lg"
-          style={{ background: "oklch(0.82 0.1 75 / 0.08)", border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}
+          style={{ background: "rgba(212,168,67,0.08)", border: "1px solid rgba(212,168,67,0.3)" }}
         >
           <CheckCircle size={18} style={{ color: "var(--color-gold)" }} />
           <div>
@@ -96,7 +96,7 @@ export default function NewsletterSignup() {
       {status === "duplicate" && (
         <div
           className="flex items-center gap-3 p-4 rounded-lg"
-          style={{ background: "oklch(0.82 0.1 75 / 0.05)", border: "1px solid oklch(0.82 0.1 75 / 0.2)" }}
+          style={{ background: "rgba(212,168,67,0.05)", border: "1px solid rgba(212,168,67,0.2)" }}
         >
           <CheckCircle size={18} style={{ color: "var(--color-gold-dim)" }} />
           <div>
@@ -122,8 +122,8 @@ export default function NewsletterSignup() {
             disabled={status === "loading"}
             className="w-full px-4 py-2.5 rounded-lg font-sans text-sm outline-none transition-all disabled:opacity-50"
             style={inputStyle}
-            onFocus={(e) => { e.currentTarget.style.borderColor = "oklch(0.82 0.1 75 / 0.5)"; }}
-            onBlur={(e) => { e.currentTarget.style.borderColor = "oklch(0.82 0.1 75 / 0.2)"; }}
+            onFocus={(e) => { e.currentTarget.style.borderColor = "rgba(212,168,67,0.5)"; }}
+            onBlur={(e) => { e.currentTarget.style.borderColor = "rgba(212,168,67,0.2)"; }}
           />
 
           {/* Email + submit */}
@@ -137,16 +137,16 @@ export default function NewsletterSignup() {
               disabled={status === "loading"}
               className="flex-1 min-w-0 px-4 py-2.5 rounded-lg font-sans text-sm outline-none transition-all disabled:opacity-50"
               style={inputStyle}
-              onFocus={(e) => { e.currentTarget.style.borderColor = "oklch(0.82 0.1 75 / 0.5)"; }}
-              onBlur={(e) => { e.currentTarget.style.borderColor = "oklch(0.82 0.1 75 / 0.2)"; }}
+              onFocus={(e) => { e.currentTarget.style.borderColor = "rgba(212,168,67,0.5)"; }}
+              onBlur={(e) => { e.currentTarget.style.borderColor = "rgba(212,168,67,0.2)"; }}
             />
             <button
               type="submit"
               disabled={status === "loading" || !email.trim()}
               className="shrink-0 flex items-center gap-1.5 px-4 py-2.5 rounded-lg font-sans text-sm font-semibold tracking-wide transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ background: "oklch(0.38 0.12 10)", color: "oklch(0.95 0.005 75)", border: "1px solid oklch(0.45 0.12 10)" }}
-              onMouseEnter={(e) => { if (status !== "loading") (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.44 0.13 10)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.38 0.12 10)"; }}
+              style={{ background: "var(--color-secondary)", color: "var(--color-foreground)", border: "1px solid #7d2030" }}
+              onMouseEnter={(e) => { if (status !== "loading") (e.currentTarget as HTMLButtonElement).style.background = "#7d2030"; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "var(--color-secondary)"; }}
             >
               {status === "loading" ? <Loader2 size={15} className="animate-spin" /> : <><span>Subscribe</span><ArrowRight size={14} /></>}
             </button>
@@ -168,8 +168,8 @@ export default function NewsletterSignup() {
               <div
                 className="w-4 h-4 rounded transition-all"
                 style={{
-                  background: marketingConsent ? "oklch(0.82 0.1 75)" : "transparent",
-                  border: `1.5px solid ${marketingConsent ? "oklch(0.82 0.1 75)" : "oklch(0.82 0.1 75 / 0.4)"}`,
+                  background: marketingConsent ? "var(--color-gold)" : "transparent",
+                  border: `1.5px solid ${marketingConsent ? "var(--color-gold)" : "rgba(212,168,67,0.4)"}`,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -178,7 +178,7 @@ export default function NewsletterSignup() {
               >
                 {marketingConsent && (
                   <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                    <path d="M1 4L3.5 6.5L9 1" stroke="oklch(0.06 0.004 60)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M1 4L3.5 6.5L9 1" stroke="var(--color-background)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 )}
               </div>
@@ -194,12 +194,12 @@ export default function NewsletterSignup() {
           {/* Error message */}
           {status === "error" && (
             <div className="flex items-center gap-2">
-              <AlertCircle size={14} style={{ color: "oklch(0.65 0.2 25)" }} />
-              <p className="font-sans text-xs" style={{ color: "oklch(0.65 0.2 25)" }}>{errorMsg}</p>
+              <AlertCircle size={14} style={{ color: "#c0392b" }} />
+              <p className="font-sans text-xs" style={{ color: "#c0392b" }}>{errorMsg}</p>
             </div>
           )}
 
-          <p className="font-sans text-xs" style={{ color: "oklch(0.45 0.004 60)" }}>
+          <p className="font-sans text-xs" style={{ color: "#6e6c68" }}>
             No spam, ever. Unsubscribe anytime.
           </p>
         </form>

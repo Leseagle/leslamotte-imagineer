@@ -11,7 +11,7 @@ function BlogCard({ post }: { post: BlogPost }) {
         <div
           className="h-36 flex items-center justify-center"
           style={{
-            background: "linear-gradient(135deg, oklch(0.1 0.004 60) 0%, oklch(0.13 0.007 60) 100%)",
+            background: "linear-gradient(135deg, #181614 0%, #201e1a 100%)",
             borderBottom: "1px solid var(--color-border)",
           }}
         >
@@ -70,7 +70,7 @@ export function BlogDetail() {
       <div className="container max-w-3xl py-16">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 font-sans text-sm mb-8 transition-colors hover:text-[oklch(0.82_0.1_75)]"
+          className="inline-flex items-center gap-2 font-sans text-sm mb-8 transition-colors hover:text-[color:var(--color-gold)]"
           style={{ color: "var(--color-muted-foreground)" }}
         >
           <ArrowLeft size={16} /> Back to Blog
@@ -118,7 +118,7 @@ export default function Blog() {
       <section
         className="py-20 text-center relative overflow-hidden"
         style={{
-          background: "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.05) 0%, transparent 70%), oklch(0.07 0.004 60)",
+          background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,67,0.05) 0%, transparent 70%), #121110",
           borderBottom: "1px solid var(--color-border)",
         }}
       >

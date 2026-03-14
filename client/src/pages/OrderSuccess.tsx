@@ -50,7 +50,7 @@ export default function OrderSuccess() {
     return (
       <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "var(--color-background)" }}>
         <div className="max-w-md w-full text-center">
-          <AlertCircle size={48} className="mx-auto mb-4" style={{ color: "oklch(0.65 0.18 25)" }} />
+          <AlertCircle size={48} className="mx-auto mb-4" style={{ color: "#c0392b" }} />
           <h1 className="font-display text-3xl tracking-wider mb-3" style={{ color: "var(--color-foreground)" }}>
             ORDER NOT FOUND
           </h1>
@@ -93,7 +93,7 @@ export default function OrderSuccess() {
       <div
         className="relative py-20 px-4 text-center overflow-hidden"
         style={{
-          background: "linear-gradient(135deg, oklch(0.12 0.008 60) 0%, oklch(0.16 0.015 60) 50%, oklch(0.12 0.008 60) 100%)",
+          background: "linear-gradient(135deg, #1e1c18 0%, #262218 50%, #1e1c18 100%)",
           borderBottom: "1px solid var(--color-border)",
         }}
       >
@@ -101,14 +101,14 @@ export default function OrderSuccess() {
           {/* Gold check icon */}
           <div
             className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-6 mx-auto"
-            style={{ background: "oklch(0.82 0.1 75 / 0.15)", border: "2px solid oklch(0.82 0.1 75 / 0.4)" }}
+            style={{ background: "rgba(212,168,67,0.15)", border: "2px solid rgba(212,168,67,0.4)" }}
           >
-            <CheckCircle size={36} style={{ color: "oklch(0.82 0.1 75)" }} />
+            <CheckCircle size={36} style={{ color: "var(--color-gold)" }} />
           </div>
 
           <div
             className="inline-block font-sans text-xs tracking-widest uppercase px-3 py-1 rounded mb-4"
-            style={{ background: "oklch(0.82 0.1 75 / 0.12)", color: "oklch(0.82 0.1 75)", border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}
+            style={{ background: "rgba(212,168,67,0.12)", color: "var(--color-gold)", border: "1px solid rgba(212,168,67,0.3)" }}
           >
             {isMusic ? "Digital Purchase Confirmed" : "Order Confirmed"}
           </div>
@@ -130,13 +130,13 @@ export default function OrderSuccess() {
         {/* Order items */}
         <div
           className="rounded-lg overflow-hidden mb-6"
-          style={{ border: "1px solid var(--color-border)", background: "oklch(0.14 0.008 60)" }}
+          style={{ border: "1px solid var(--color-border)", background: "#221f1b" }}
         >
           <div
             className="px-6 py-4 flex items-center gap-2"
-            style={{ borderBottom: "1px solid var(--color-border)", background: "oklch(0.12 0.008 60)" }}
+            style={{ borderBottom: "1px solid var(--color-border)", background: "#1e1c18" }}
           >
-            <Package size={16} style={{ color: "oklch(0.82 0.1 75)" }} />
+            <Package size={16} style={{ color: "var(--color-gold)" }} />
             <span className="font-sans text-xs tracking-widest uppercase font-semibold" style={{ color: "var(--color-foreground)" }}>
               Order Items
             </span>
@@ -147,12 +147,12 @@ export default function OrderSuccess() {
                 <div className="flex items-center gap-3 min-w-0">
                   <div
                     className="flex-shrink-0 w-9 h-9 rounded flex items-center justify-center"
-                    style={{ background: "oklch(0.82 0.1 75 / 0.1)" }}
+                    style={{ background: "rgba(212,168,67,0.1)" }}
                   >
                     {isMusic ? (
-                      <Music size={16} style={{ color: "oklch(0.82 0.1 75)" }} />
+                      <Music size={16} style={{ color: "var(--color-gold)" }} />
                     ) : (
-                      <ShoppingBag size={16} style={{ color: "oklch(0.82 0.1 75)" }} />
+                      <ShoppingBag size={16} style={{ color: "var(--color-gold)" }} />
                     )}
                   </div>
                   <div className="min-w-0">
@@ -164,7 +164,7 @@ export default function OrderSuccess() {
                     </p>
                   </div>
                 </div>
-                <span className="font-sans text-sm font-semibold flex-shrink-0" style={{ color: "oklch(0.82 0.1 75)" }}>
+                <span className="font-sans text-sm font-semibold flex-shrink-0" style={{ color: "var(--color-gold)" }}>
                   {formatCurrency(item.amountTotal, item.currency)}
                 </span>
               </div>
@@ -173,12 +173,12 @@ export default function OrderSuccess() {
           {/* Total row */}
           <div
             className="px-6 py-4 flex items-center justify-between"
-            style={{ borderTop: "1px solid var(--color-border)", background: "oklch(0.12 0.008 60)" }}
+            style={{ borderTop: "1px solid var(--color-border)", background: "#1e1c18" }}
           >
             <span className="font-sans text-sm font-semibold tracking-wide" style={{ color: "var(--color-foreground)" }}>
               Total Paid
             </span>
-            <span className="font-display text-xl tracking-wider" style={{ color: "oklch(0.82 0.1 75)" }}>
+            <span className="font-display text-xl tracking-wider" style={{ color: "var(--color-gold)" }}>
               {formatCurrency(data.amountTotal, data.currency)}
             </span>
           </div>
@@ -190,9 +190,9 @@ export default function OrderSuccess() {
           {data.customerEmail && (
             <div
               className="rounded-lg px-5 py-4 flex items-start gap-3"
-              style={{ border: "1px solid var(--color-border)", background: "oklch(0.14 0.008 60)" }}
+              style={{ border: "1px solid var(--color-border)", background: "#221f1b" }}
             >
-              <Mail size={16} className="mt-0.5 flex-shrink-0" style={{ color: "oklch(0.82 0.1 75)" }} />
+              <Mail size={16} className="mt-0.5 flex-shrink-0" style={{ color: "var(--color-gold)" }} />
               <div>
                 <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted)" }}>
                   Confirmation Sent To
@@ -208,9 +208,9 @@ export default function OrderSuccess() {
           {data.cardLast4 && (
             <div
               className="rounded-lg px-5 py-4 flex items-start gap-3"
-              style={{ border: "1px solid var(--color-border)", background: "oklch(0.14 0.008 60)" }}
+              style={{ border: "1px solid var(--color-border)", background: "#221f1b" }}
             >
-              <CreditCard size={16} className="mt-0.5 flex-shrink-0" style={{ color: "oklch(0.82 0.1 75)" }} />
+              <CreditCard size={16} className="mt-0.5 flex-shrink-0" style={{ color: "var(--color-gold)" }} />
               <div>
                 <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted)" }}>
                   Payment Method
@@ -225,9 +225,9 @@ export default function OrderSuccess() {
           {/* Date */}
           <div
             className="rounded-lg px-5 py-4 flex items-start gap-3"
-            style={{ border: "1px solid var(--color-border)", background: "oklch(0.14 0.008 60)" }}
+            style={{ border: "1px solid var(--color-border)", background: "#221f1b" }}
           >
-            <Calendar size={16} className="mt-0.5 flex-shrink-0" style={{ color: "oklch(0.82 0.1 75)" }} />
+            <Calendar size={16} className="mt-0.5 flex-shrink-0" style={{ color: "var(--color-gold)" }} />
             <div>
               <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted)" }}>
                 Order Date
@@ -245,9 +245,9 @@ export default function OrderSuccess() {
           {/* Order reference */}
           <div
             className="rounded-lg px-5 py-4 flex items-start gap-3"
-            style={{ border: "1px solid var(--color-border)", background: "oklch(0.14 0.008 60)" }}
+            style={{ border: "1px solid var(--color-border)", background: "#221f1b" }}
           >
-            <Package size={16} className="mt-0.5 flex-shrink-0" style={{ color: "oklch(0.82 0.1 75)" }} />
+            <Package size={16} className="mt-0.5 flex-shrink-0" style={{ color: "var(--color-gold)" }} />
             <div>
               <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted)" }}>
                 Order Reference
@@ -290,7 +290,7 @@ export default function OrderSuccess() {
         {/* Support note */}
         <p className="text-center font-sans text-xs mt-8" style={{ color: "var(--color-muted)" }}>
           Questions about your order?{" "}
-          <Link href="/contact" className="underline" style={{ color: "oklch(0.82 0.1 75)" }}>
+          <Link href="/contact" className="underline" style={{ color: "var(--color-gold)" }}>
             Contact us
           </Link>{" "}
           and we'll be happy to help.

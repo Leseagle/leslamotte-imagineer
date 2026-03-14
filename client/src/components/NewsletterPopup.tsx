@@ -315,14 +315,14 @@ export default function NewsletterPopup() {
                 type="submit"
                 disabled={subscribe.isPending || !email.trim()}
                 className="w-full py-3 rounded-lg font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-                style={{ background: "oklch(0.38 0.12 10)", color: "#fff" }}
+                style={{ background: "var(--color-secondary)", color: "#fff" }}
                 onMouseEnter={(e) => {
                   if (!subscribe.isPending) {
-                    (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.44 0.12 10)";
+                    (e.currentTarget as HTMLButtonElement).style.background = "#7d2030";
                   }
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.38 0.12 10)";
+                  (e.currentTarget as HTMLButtonElement).style.background = "var(--color-secondary)";
                 }}
               >
                 {subscribe.isPending ? (

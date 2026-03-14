@@ -155,7 +155,7 @@ export default function Home() {
         <div
           className="absolute inset-0"
           style={{
-            background: "linear-gradient(180deg, oklch(0.06 0.004 60 / 0.75) 0%, oklch(0.06 0.004 60 / 0.55) 40%, oklch(0.06 0.004 60 / 0.85) 100%)",
+            background: "linear-gradient(180deg, rgba(14,13,11,0.75) 0%, rgba(14,13,11,0.55) 40%, rgba(14,13,11,0.85) 100%)",
           }}
         />
         {/* Layered gradient overlays */}
@@ -163,14 +163,14 @@ export default function Home() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 100% 70% at 50% 100%, oklch(0.38 0.12 10 / 0.12) 0%, transparent 60%)",
+              "radial-gradient(ellipse 100% 70% at 50% 100%, rgba(107,26,36,0.12) 0%, transparent 60%)",
           }}
         />
 
         {/* Gold horizontal accent line */}
         <div
           className="absolute left-0 right-0 pointer-events-none"
-          style={{ top: "80px", height: "1px", background: "linear-gradient(90deg, transparent 0%, oklch(0.82 0.1 75 / 0.3) 30%, oklch(0.82 0.1 75 / 0.3) 70%, transparent 100%)" }}
+          style={{ top: "80px", height: "1px", background: "linear-gradient(90deg, transparent 0%, rgba(212,168,67,0.3) 30%, rgba(212,168,67,0.3) 70%, transparent 100%)" }}
         />
 
         <div className="container relative z-10">
@@ -291,7 +291,7 @@ export default function Home() {
       <section
         className="py-4 overflow-hidden border-y"
         style={{
-          background: "oklch(0.08 0.005 60)",
+          background: "#141210",
           borderColor: "var(--color-border)",
         }}
       >
@@ -315,7 +315,7 @@ export default function Home() {
         ref={statsRef}
         className="py-16 border-b"
         style={{
-          background: "oklch(0.07 0.004 60)",
+          background: "#121110",
           borderColor: "var(--color-border)",
         }}
       >
@@ -356,7 +356,7 @@ export default function Home() {
                   className="absolute pointer-events-none"
                   style={{
                     inset: "-10px",
-                    border: "1px solid oklch(0.82 0.1 75 / 0.35)",
+                    border: "1px solid rgba(212,168,67,0.35)",
                     borderRadius: "calc(var(--radius-lg) + 4px)",
                   }}
                 />
@@ -464,7 +464,7 @@ export default function Home() {
       <section
         className="py-16 reveal"
         style={{
-          background: "oklch(0.08 0.005 60)",
+          background: "#141210",
           borderTop: "1px solid var(--color-border)",
           borderBottom: "1px solid var(--color-border)",
         }}
@@ -514,8 +514,8 @@ export default function Home() {
                     <div
                       className="w-12 h-12 rounded-full flex items-center justify-center mb-5"
                       style={{
-                        background: "oklch(0.82 0.1 75 / 0.1)",
-                        border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+                        background: "rgba(212,168,67,0.1)",
+                        border: "1px solid rgba(212,168,67,0.3)",
                       }}
                     >
                       <Icon size={22} style={{ color: "var(--color-gold)" }} />
@@ -558,7 +558,7 @@ export default function Home() {
         className="py-24 reveal"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 50%, oklch(0.38 0.12 10 / 0.12) 0%, transparent 70%), oklch(0.07 0.004 60)",
+            "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(107,26,36,0.12) 0%, transparent 70%), #121110",
           borderTop: "1px solid var(--color-border)",
         }}
       >

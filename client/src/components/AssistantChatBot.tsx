@@ -156,9 +156,9 @@ export default function AssistantChatBot({ open, onClose }: AssistantChatBotProp
       <div
         className="rounded-2xl overflow-hidden flex flex-col shadow-2xl"
         style={{
-          background: "oklch(0.09 0.005 60)",
-          border: "1px solid oklch(0.82 0.1 75 / 0.25)",
-          boxShadow: "0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px oklch(0.82 0.1 75 / 0.1)",
+          background: "var(--color-card)",
+          border: "1px solid rgba(212,168,67,0.25)",
+          boxShadow: "0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px rgba(212,168,67,0.1)",
           maxHeight: "min(520px, calc(100vh - 8rem))",
         }}
       >
@@ -166,15 +166,15 @@ export default function AssistantChatBot({ open, onClose }: AssistantChatBotProp
         <div
           className="flex items-center gap-3 px-4 py-3 shrink-0"
           style={{
-            background: "linear-gradient(135deg, oklch(0.12 0.006 60) 0%, oklch(0.10 0.005 60) 100%)",
-            borderBottom: "1px solid oklch(0.82 0.1 75 / 0.15)",
+            background: "linear-gradient(135deg, #1e1c18 0%, #181614 100%)",
+            borderBottom: "1px solid rgba(212,168,67,0.15)",
           }}
         >
           <div
             className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
             style={{
-              background: "oklch(0.82 0.1 75 / 0.15)",
-              border: "1px solid oklch(0.82 0.1 75 / 0.35)",
+              background: "rgba(212,168,67,0.15)",
+              border: "1px solid rgba(212,168,67,0.35)",
             }}
           >
             <Bot size={18} style={{ color: "var(--color-gold)" }} />
@@ -221,8 +221,8 @@ export default function AssistantChatBot({ open, onClose }: AssistantChatBotProp
                 <div
                   className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5"
                   style={{
-                    background: "oklch(0.82 0.1 75 / 0.12)",
-                    border: "1px solid oklch(0.82 0.1 75 / 0.25)",
+                    background: "rgba(212,168,67,0.12)",
+                    border: "1px solid rgba(212,168,67,0.25)",
                   }}
                 >
                   <Bot size={13} style={{ color: "var(--color-gold)" }} />
@@ -237,13 +237,13 @@ export default function AssistantChatBot({ open, onClose }: AssistantChatBotProp
                 style={
                   msg.role === "user"
                     ? {
-                        background: "oklch(0.82 0.1 75 / 0.18)",
-                        border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+                        background: "rgba(212,168,67,0.18)",
+                        border: "1px solid rgba(212,168,67,0.3)",
                         color: "var(--color-foreground)",
                       }
                     : {
-                        background: "oklch(0.13 0.006 60)",
-                        border: "1px solid oklch(0.82 0.1 75 / 0.08)",
+                        background: "#201e1a",
+                        border: "1px solid rgba(212,168,67,0.08)",
                         color: "var(--color-foreground)",
                       }
                 }
@@ -259,8 +259,8 @@ export default function AssistantChatBot({ open, onClose }: AssistantChatBotProp
               <div
                 className="w-7 h-7 rounded-full flex items-center justify-center shrink-0"
                 style={{
-                  background: "oklch(0.82 0.1 75 / 0.12)",
-                  border: "1px solid oklch(0.82 0.1 75 / 0.25)",
+                  background: "rgba(212,168,67,0.12)",
+                  border: "1px solid rgba(212,168,67,0.25)",
                 }}
               >
                 <Bot size={13} style={{ color: "var(--color-gold)" }} />
@@ -268,8 +268,8 @@ export default function AssistantChatBot({ open, onClose }: AssistantChatBotProp
               <div
                 className="rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1"
                 style={{
-                  background: "oklch(0.13 0.006 60)",
-                  border: "1px solid oklch(0.82 0.1 75 / 0.08)",
+                  background: "#201e1a",
+                  border: "1px solid rgba(212,168,67,0.08)",
                 }}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)] opacity-60 animate-bounce" style={{ animationDelay: "0ms" }} />
@@ -295,16 +295,16 @@ export default function AssistantChatBot({ open, onClose }: AssistantChatBotProp
                     onClick={() => handleQuickReply(qr)}
                     className="font-sans text-xs px-3 py-1.5 rounded-full transition-all"
                     style={{
-                      background: "oklch(0.82 0.1 75 / 0.08)",
-                      border: "1px solid oklch(0.82 0.1 75 / 0.2)",
+                      background: "rgba(212,168,67,0.08)",
+                      border: "1px solid rgba(212,168,67,0.2)",
                       color: "var(--color-gold-dim)",
                     }}
                     onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.background = "oklch(0.82 0.1 75 / 0.16)";
+                      (e.currentTarget as HTMLElement).style.background = "rgba(212,168,67,0.16)";
                       (e.currentTarget as HTMLElement).style.color = "var(--color-gold)";
                     }}
                     onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.background = "oklch(0.82 0.1 75 / 0.08)";
+                      (e.currentTarget as HTMLElement).style.background = "rgba(212,168,67,0.08)";
                       (e.currentTarget as HTMLElement).style.color = "var(--color-gold-dim)";
                     }}
                   >
@@ -322,8 +322,8 @@ export default function AssistantChatBot({ open, onClose }: AssistantChatBotProp
         <div
           className="px-4 py-2 flex items-center gap-2 shrink-0"
           style={{
-            borderTop: "1px solid oklch(0.82 0.1 75 / 0.08)",
-            background: "oklch(0.08 0.004 60)",
+            borderTop: "1px solid rgba(212,168,67,0.08)",
+            background: "#141210",
           }}
         >
           <Mail size={11} style={{ color: "var(--color-muted-foreground)" }} />
@@ -344,8 +344,8 @@ export default function AssistantChatBot({ open, onClose }: AssistantChatBotProp
           onSubmit={handleSubmit}
           className="flex items-center gap-2 px-3 py-3 shrink-0"
           style={{
-            borderTop: "1px solid oklch(0.82 0.1 75 / 0.12)",
-            background: "oklch(0.10 0.005 60)",
+            borderTop: "1px solid rgba(212,168,67,0.12)",
+            background: "#181614",
           }}
         >
           <input
@@ -364,8 +364,8 @@ export default function AssistantChatBot({ open, onClose }: AssistantChatBotProp
             disabled={!input.trim() || isTyping}
             className="w-8 h-8 rounded-full flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed shrink-0"
             style={{
-              background: "oklch(0.82 0.1 75 / 0.2)",
-              border: "1px solid oklch(0.82 0.1 75 / 0.4)",
+              background: "rgba(212,168,67,0.2)",
+              border: "1px solid rgba(212,168,67,0.4)",
               color: "var(--color-gold)",
             }}
             aria-label="Send message"

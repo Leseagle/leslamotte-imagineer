@@ -281,3 +281,14 @@
 - [x] CDN preconnect added for CloudFront asset delivery
 - [x] Google Fonts made non-render-blocking (media="print" onload swap pattern)
 - [x] 74 tests still passing
+
+## Browser Compatibility (Round 32)
+- [x] Replaced 313 inline oklch() values across 21 page/component files with CSS variables and hex fallbacks
+- [x] SVG stroke attributes in Navbar replaced with hex colours (SVG attributes never support oklch)
+- [x] Tailwind arbitrary oklch classes replaced with CSS variable equivalents
+- [x] Navbar refactored to use CSS classes instead of inline oklch style props
+- [x] Added nav helper CSS classes to index.css (nav-link-active, nav-link-idle, nav-mobile-menu, etc.)
+- [x] Vite build target set to chrome111/firefox113/safari15.4/edge111
+- [x] CSS variables already had hex fallbacks in :root + @supports (color: oklch) pattern
+- [x] backdrop-filter already had -webkit- prefix; aspect-ratio already had @supports fallback
+- [x] 74 tests passing, 0 TypeScript errors, production build clean

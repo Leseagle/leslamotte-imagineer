@@ -195,7 +195,7 @@ ${form.message}`;
         className="relative py-24 text-center overflow-hidden"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.07) 0%, transparent 70%), oklch(0.07 0.004 60)",
+            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,67,0.07) 0%, transparent 70%), #121110",
           borderBottom: "1px solid var(--color-border)",
         }}
       >
@@ -306,7 +306,7 @@ ${form.message}`;
       <section
         className="py-20"
         style={{
-          background: "oklch(0.07 0.004 60)",
+          background: "#121110",
           borderTop: "1px solid var(--color-border)",
           borderBottom: "1px solid var(--color-border)",
         }}
@@ -338,8 +338,8 @@ ${form.message}`;
                   <div
                     className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
                     style={{
-                      background: "oklch(0.82 0.1 75 / 0.1)",
-                      border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+                      background: "rgba(212,168,67,0.1)",
+                      border: "1px solid rgba(212,168,67,0.3)",
                     }}
                   >
                     <topic.icon
@@ -435,7 +435,7 @@ ${form.message}`;
         ref={formRef}
         className="py-20"
         style={{
-          background: "oklch(0.07 0.004 60)",
+          background: "#121110",
           borderTop: "1px solid var(--color-border)",
         }}
       >
@@ -470,7 +470,7 @@ ${form.message}`;
           {submitted ? (
             <div
               className="dark-card p-12 text-center reveal"
-              style={{ borderColor: "oklch(0.82 0.1 75 / 0.4)" }}
+              style={{ borderColor: "rgba(212,168,67,0.4)" }}
             >
               <CheckCircle
                 size={48}
@@ -792,7 +792,7 @@ ${form.message}`;
                 inquiries, email{" "}
                 <a
                   href="mailto:les@leslamotte.com"
-                  className="hover:text-[oklch(0.82_0.1_75)] transition-colors"
+                  className="hover:text-[color:var(--color-gold)] transition-colors"
                   style={{ color: "var(--color-gold-dim)" }}
                 >
                   les@leslamotte.com

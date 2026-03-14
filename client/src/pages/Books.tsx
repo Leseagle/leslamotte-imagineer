@@ -91,7 +91,7 @@ export default function Books() {
         className="py-20 text-center relative overflow-hidden"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.05) 0%, transparent 70%), oklch(0.07 0.004 60)",
+            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,67,0.05) 0%, transparent 70%), #121110",
           borderBottom: "1px solid var(--color-border)",
         }}
       >
@@ -128,7 +128,7 @@ export default function Books() {
               className="reveal grid grid-cols-1 lg:grid-cols-2 gap-12 items-center p-8 md:p-12 rounded-xl relative"
               style={{
                 background: "var(--color-card)",
-                border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+                border: "1px solid rgba(212,168,67,0.3)",
               }}
             >
               {/* Decorative corner accents */}
@@ -142,7 +142,7 @@ export default function Books() {
                 className="aspect-[3/4] rounded-lg flex items-center justify-center max-w-xs mx-auto w-full"
                 style={{
                   background:
-                    "linear-gradient(135deg, oklch(0.12 0.005 60) 0%, oklch(0.15 0.008 60) 100%)",
+                    "linear-gradient(135deg, var(--color-muted) 0%, #242018 100%)",
                   border: "1px solid var(--color-border)",
                 }}
               >
@@ -254,7 +254,7 @@ export default function Books() {
                   className="h-40 flex items-center justify-center"
                   style={{
                     background:
-                      "linear-gradient(135deg, oklch(0.1 0.004 60) 0%, oklch(0.13 0.007 60) 100%)",
+                      "linear-gradient(135deg, #181614 0%, #201e1a 100%)",
                     borderBottom: "1px solid var(--color-border)",
                   }}
                 >
@@ -317,7 +317,7 @@ export default function Books() {
       <section
         className="py-16 reveal"
         style={{
-          background: "oklch(0.07 0.004 60)",
+          background: "#121110",
           borderTop: "1px solid var(--color-border)",
           borderBottom: "1px solid var(--color-border)",
         }}
@@ -327,8 +327,8 @@ export default function Books() {
             className="flex flex-col md:flex-row items-center gap-8 p-8 md:p-10 rounded-xl relative"
             style={{
               background: "var(--color-card)",
-              border: "1px solid oklch(0.82 0.1 75 / 0.3)",
-              boxShadow: "0 0 40px oklch(0.82 0.1 75 / 0.06)",
+              border: "1px solid rgba(212,168,67,0.3)",
+              boxShadow: "0 0 40px rgba(212,168,67,0.06)",
             }}
           >
             {/* Gold corner accents */}
@@ -341,8 +341,8 @@ export default function Books() {
             <div
               className="flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center"
               style={{
-                background: "oklch(0.82 0.1 75 / 0.1)",
-                border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+                background: "rgba(212,168,67,0.1)",
+                border: "1px solid rgba(212,168,67,0.3)",
               }}
             >
               <Zap size={28} style={{ color: "var(--color-gold)" }} />
@@ -378,7 +378,7 @@ export default function Books() {
       <section
         className="py-16 text-center reveal"
         style={{
-          background: "oklch(0.07 0.004 60)",
+          background: "#121110",
           borderTop: "1px solid var(--color-border)",
         }}
       >
