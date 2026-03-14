@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Film as FilmIcon, Play, Award, Clapperboard, ExternalLink, ChevronRight, Star, Users, Camera } from "lucide-react";
+import { Film as FilmIcon, Play, Award, Clapperboard, ExternalLink, ChevronRight, Users, Camera } from "lucide-react";
 
 // ── Scroll-reveal hook (inline for isolation) ──────────────────────────────
 function useReveal() {
