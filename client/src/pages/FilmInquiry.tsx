@@ -142,19 +142,19 @@ export default function FilmInquiry() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 border border-[#c9a84c]/40 text-[#c9a84c] text-xs tracking-[0.2em] uppercase px-4 py-2 rounded-full mb-8">
             <Clapperboard size={12} />
-            Film Adaptation Inquiry
+            Film &amp; Television Adaptation Opportunity
           </div>
 
           <h1
             className="font-display uppercase text-white leading-none mb-4"
-            style={{ fontSize: "clamp(2.8rem, 8vw, 6rem)", letterSpacing: "-0.02em" }}
+            style={{ fontSize: "clamp(2.2rem, 7vw, 5rem)", letterSpacing: "-0.02em" }}
           >
-            Imagineer{" "}
-            <span className="text-[#c9a84c]">Your Future</span>
+            Film &amp; Television{" "}
+            <span className="text-[#c9a84c]">Adaptation Opportunity</span>
           </h1>
 
-          <p className="font-serif italic text-lg md:text-xl text-white/60 max-w-xl mx-auto leading-relaxed">
-            "Every great story deserves to be seen — let's explore what yours could become on screen."
+          <p className="text-base md:text-lg text-white/55 max-w-2xl mx-auto leading-relaxed">
+            Producers and Development Partners Invited
           </p>
 
           <div className="w-16 h-px bg-[#c9a84c]/40 mx-auto mt-8" />
@@ -216,17 +216,23 @@ export default function FilmInquiry() {
                 {/* Form header */}
                 <div className="mb-10">
                   <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-3">
-                    Film Adaptation Potential
+                    Film &amp; Television Adaptation Opportunity
                   </div>
                   <h2
-                    className="font-display text-white uppercase leading-none mb-3"
+                    className="font-display text-white uppercase leading-none mb-5"
                     style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.2rem)" }}
                   >
-                    Tell Les About Your Story
+                    Submit Your Credentials
                   </h2>
+                  <p className="text-white/60 text-sm leading-relaxed mb-4">
+                    Les LaMotte is seeking experienced producers, production companies, and development partners
+                    interested in adapting <em className="text-[#c9a84c] not-italic font-medium">Imagineer Your Future</em> for
+                    film or television.
+                  </p>
                   <p className="text-white/40 text-sm leading-relaxed">
-                    Interested in exploring the film adaptation potential of your book, story, or concept? Fill out the
-                    form below and Les will personally review your inquiry.
+                    Parties with a demonstrated track record in narrative features, limited series, or documentary
+                    productions are encouraged to submit their credentials and a brief statement of interest below.
+                    Qualified inquiries will receive additional information for consideration.
                   </p>
                   <div className="w-12 h-px bg-[#c9a84c]/30 mt-6" />
                 </div>
@@ -298,13 +304,13 @@ export default function FilmInquiry() {
                   </Field>
 
                   {/* Message */}
-                  <Field label="Tell Us About Your Project" error={errors.message}>
+                  <Field label="Statement of Interest" error={errors.message}>
                     <textarea
                       name="message"
                       value={form.message}
                       onChange={handleChange}
                       rows={5}
-                      placeholder="Briefly describe your story, book, or concept and why you believe it has film adaptation potential… (optional)"
+                      placeholder="Briefly describe your track record, the type of production you envision, and your interest in adapting Imagineer Your Future… (optional)"
                       className={`${inputClass} resize-none`}
                     />
                   </Field>
