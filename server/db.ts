@@ -1,6 +1,6 @@
 import { eq, desc, count, and, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber } from "../drizzle/schema";
+import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -36,8 +36,14 @@ export async function upsertUser(user: InsertUser): Promise<void> {
     };
     textFields.forEach(assignNullable);
     if (user.lastSignedIn !== undefined) { values.lastSignedIn = user.lastSignedIn; updateSet.lastSignedIn = user.lastSignedIn; }
+    // Admin emails — always promoted to admin on login
+    const ADMIN_EMAILS = [
+      "les@leslamotte.com",
+      "alamotte1956@gmail.com",
+    ];
+    const isAdminEmail = user.email && ADMIN_EMAILS.includes(user.email.toLowerCase());
     if (user.role !== undefined) { values.role = user.role; updateSet.role = user.role; }
-    else if (user.openId === ENV.ownerOpenId) { values.role = 'admin'; updateSet.role = 'admin'; }
+    else if (user.openId === ENV.ownerOpenId || isAdminEmail) { values.role = 'admin'; updateSet.role = 'admin'; }
     if (!values.lastSignedIn) values.lastSignedIn = new Date();
     if (Object.keys(updateSet).length === 0) updateSet.lastSignedIn = new Date();
     await db.insert(users).values(values).onDuplicateKeyUpdate({ set: updateSet });
@@ -304,4 +310,70 @@ export async function reactivateSubscriber(id: number) {
     .update(newsletterSubscribers)
     .set({ active: true })
     .where(eq(newsletterSubscribers.id, id));
+}
+
+// ── Film Inquiries ───────────────────────────────────────────────────────────────────────────────────────
+
+export async function saveFilmInquiry(data: InsertFilmInquiry) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(filmInquiries).values(data);
+}
+
+export async function listAllFilmInquiries(search?: string) {
+  const db = await getDb();
+  if (!db) return [];
+  const query = db
+    .select()
+    .from(filmInquiries)
+    .orderBy(desc(filmInquiries.createdAt));
+  if (search && search.trim()) {
+    const term = `%${search.trim()}%`;
+    return query.where(
+      or(
+        like(filmInquiries.firstName, term),
+        like(filmInquiries.lastName, term),
+        like(filmInquiries.email, term),
+        like(filmInquiries.company, term)
+      )
+    );
+  }
+  return query;
+}
+
+export async function getFilmInquiryStats() {
+  const db = await getDb();
+  if (!db) return { total: 0, thisWeek: 0, thisMonth: 0 };
+
+  const [totalRow] = await db.select({ value: count() }).from(filmInquiries);
+
+  const startOfWeek = new Date();
+  startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+  startOfWeek.setHours(0, 0, 0, 0);
+
+  const startOfMonth = new Date();
+  startOfMonth.setDate(1);
+  startOfMonth.setHours(0, 0, 0, 0);
+
+  const [weekRow] = await db
+    .select({ value: count() })
+    .from(filmInquiries)
+    .where(sql`${filmInquiries.createdAt} >= ${startOfWeek}`);
+
+  const [monthRow] = await db
+    .select({ value: count() })
+    .from(filmInquiries)
+    .where(sql`${filmInquiries.createdAt} >= ${startOfMonth}`);
+
+  return {
+    total: totalRow?.value ?? 0,
+    thisWeek: weekRow?.value ?? 0,
+    thisMonth: monthRow?.value ?? 0,
+  };
+}
+
+export async function deleteFilmInquiry(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(filmInquiries).where(eq(filmInquiries.id, id));
 }

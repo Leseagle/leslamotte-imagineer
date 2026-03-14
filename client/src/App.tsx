@@ -23,6 +23,8 @@ import AdminContact from "./pages/AdminContact";
 import AdminBlog from "./pages/AdminBlog";
 import AdminBlogEditor from "./pages/AdminBlogEditor";
 import Film from "./pages/Film";
+import FilmInquiry from "./pages/FilmInquiry";
+import AdminFilmInquiries from "./pages/AdminFilmInquiries";
 import MusicStore from "./pages/MusicStore";
 import RadioPage from "./pages/Radio";
 import Shop from "./pages/Shop";
@@ -54,6 +56,8 @@ function Router() {
         <Route path="/radio"        component={RadioPage} />
         <Route path="/shop"         component={Shop} />
         <Route path="/film"         component={Film} />
+        <Route path="/film-inquiry"  component={FilmInquiry} />
+        <Route path="/admin/film-inquiries" component={AdminFilmInquiries} />
         <Route path="/404"       component={NotFound} />
         <Route                   component={NotFound} />
       </Switch>

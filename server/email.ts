@@ -110,6 +110,59 @@ export async function sendContactNotification(p: ContactEmailPayload): Promise<b
   }
 }
 
+// ─── Film Adaptation Inquiry ─────────────────────────────────────────────────
+
+export interface FilmInquiryEmailPayload {
+  firstName: string;
+  lastName: string;
+  company?: string;
+  email: string;
+  website?: string;
+  message?: string;
+}
+
+export async function sendFilmInquiryNotification(p: FilmInquiryEmailPayload): Promise<boolean> {
+  const resend = getResend();
+  if (!resend) {
+    console.warn("[Email] RESEND_API_KEY not set — skipping film inquiry notification");
+    return false;
+  }
+
+  const fullName = `${p.firstName} ${p.lastName}`.trim();
+
+  const body = `
+    <h2 style="margin:0 0 20px;font-size:20px;color:#f5f0e8;letter-spacing:0.06em;">New Film Adaptation Inquiry</h2>
+    <table width="100%" cellpadding="0" cellspacing="0">
+      ${row("Name", safeText(fullName))}
+      ${row("Email", `<a href="mailto:${p.email}" style="color:#d4a843;text-decoration:none;">${safeText(p.email)}</a>`)}
+      ${p.company ? row("Company", safeText(p.company)) : ""}
+      ${p.website ? row("Website", `<a href="${safeText(p.website)}" style="color:#d4a843;text-decoration:none;">${safeText(p.website)}</a>`) : ""}
+      ${p.message ? row("Message", `<div style="white-space:pre-wrap;line-height:1.6;">${safeText(p.message)}</div>`) : ""}
+    </table>
+    <div style="margin-top:24px;">
+      <a href="mailto:${p.email}?subject=Re:%20Film%20Adaptation%20Inquiry%20from%20${encodeURIComponent(fullName)}"
+         style="display:inline-block;padding:10px 24px;background:#611e1e;color:#fff;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;">
+        Reply to ${safeText(fullName)}
+      </a>
+    </div>`;
+
+  try {
+    const { error } = await resend.emails.send({
+      from: FROM,
+      to: RECIPIENT,
+      replyTo: p.email,
+      subject: `[Film Inquiry] ${fullName}${p.company ? ` — ${p.company}` : ""}`,
+      html: htmlWrapper("New Film Adaptation Inquiry", body),
+    });
+    if (error) { console.error("[Email] Resend film inquiry error:", error); return false; }
+    console.log(`[Email] Film inquiry notification sent to ${RECIPIENT}`);
+    return true;
+  } catch (err) {
+    console.error("[Email] Failed to send film inquiry notification:", err);
+    return false;
+  }
+}
+
 // ─── Speaking inquiry ─────────────────────────────────────────────────────────
 
 export interface SpeakingEmailPayload {

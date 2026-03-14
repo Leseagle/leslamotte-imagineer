@@ -1,0 +1,17 @@
+{
+  "query": "SELECT id, openId, name, email, role FROM users;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 27tCrNWdmQHZC2L.3a64367ba5b4 --database BEF25Ss4r8FxWcMNMrcGxy --execute SELECT id, openId, name, email, role FROM users;",
+  "rows": [
+    {
+      "id": "1",
+      "openId": "ZJwyZQQT9xbgbFShixgBcz",
+      "name": "Albert LaMotte",
+      "email": "alamotte1956@gmail.com",
+      "role": "admin"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\topenId\tname\temail\trole\n1\tZJwyZQQT9xbgbFShixgBcz\tAlbert LaMotte\talamotte1956@gmail.com\tadmin\n",
+  "stderr": "",
+  "execution_time_ms": 354
+}

@@ -22,9 +22,13 @@ import {
   getSubscriberStats,
   deactivateSubscriber,
   reactivateSubscriber,
+  saveFilmInquiry,
+  listAllFilmInquiries,
+  getFilmInquiryStats,
+  deleteFilmInquiry,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
-import { sendContactNotification } from "./email";
+import { sendContactNotification, sendFilmInquiryNotification } from "./email";
 
 export const appRouter = router({
   system: systemRouter,
@@ -237,6 +241,64 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await reactivateSubscriber(input.id);
+        return { success: true };
+      }),
+  }),
+
+  // ── Film Inquiries ───────────────────────────────────────────────────────────────────────
+  filmInquiry: router({
+    submit: publicProcedure
+      .input(
+        z.object({
+          firstName: z.string().min(1, "First name is required"),
+          lastName: z.string().min(1, "Last name is required"),
+          company: z.string().max(255).optional(),
+          email: z.string().email("Valid email required"),
+          website: z.string().max(500).optional(),
+          message: z.string().max(2000).optional(),
+        })
+      )
+      .mutation(async ({ input }) => {
+        await saveFilmInquiry({
+          firstName: input.firstName,
+          lastName: input.lastName,
+          company: input.company ?? null,
+          email: input.email,
+          website: input.website ?? null,
+          message: input.message ?? null,
+        });
+        await sendFilmInquiryNotification({
+          firstName: input.firstName,
+          lastName: input.lastName,
+          company: input.company,
+          email: input.email,
+          website: input.website,
+          message: input.message,
+        });
+        await notifyOwner({
+          title: `New Film Inquiry: ${input.firstName} ${input.lastName}`,
+          content: `From: ${input.email}\nCompany: ${input.company ?? "N/A"}\nWebsite: ${input.website ?? "N/A"}\n\n${input.message ?? ""}`,
+        });
+        return { success: true };
+      }),
+
+    adminList: protectedProcedure
+      .input(z.object({ search: z.string().optional() }))
+      .query(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        return listAllFilmInquiries(input.search);
+      }),
+
+    adminStats: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+      return getFilmInquiryStats();
+    }),
+
+    adminDelete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        await deleteFilmInquiry(input.id);
         return { success: true };
       }),
   }),

@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE `film_inquiries` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`firstName` varchar(100) NOT NULL,\n\t`lastName` varchar(100) NOT NULL,\n\t`company` varchar(255),\n\t`email` varchar(320) NOT NULL,\n\t`website` varchar(500),\n\t`message` text,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `film_inquiries_id` PRIMARY KEY(`id`)\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 27tCrNWdmQHZC2L.3a64367ba5b4 --database BEF25Ss4r8FxWcMNMrcGxy --execute CREATE TABLE `film_inquiries` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`firstName` varchar(100) NOT NULL,\n\t`lastName` varchar(100) NOT NULL,\n\t`company` varchar(255),\n\t`email` varchar(320) NOT NULL,\n\t`website` varchar(500),\n\t`message` text,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `film_inquiries_id` PRIMARY KEY(`id`)\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 462
+}

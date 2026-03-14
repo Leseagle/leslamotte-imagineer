@@ -184,3 +184,13 @@
 
 ## Film Page Video Embed (Round 18)
 - [x] Add HeyGen video "Film Adaptation Potential — Imagineer Your Future" to Film page
+
+## Film Adaptation Inquiry Form (Round 19)
+- [x] DB table for film_inquiry_submissions
+- [x] tRPC procedures: submit (public) + adminList/adminStats/adminDelete (admin)
+- [x] Email notification to les@leslamotte.com on new film inquiry
+- [x] Build /film-inquiry page with styled form (First Name, Last Name, Company, Email, Web Address)
+- [x] Link Film page label to /film-inquiry
+- [x] Add Film Inquiries to admin nav dropdown
+- [x] Set les@leslamotte.com and alamotte1956@gmail.com as admin (auto-promoted on every login)
+- [x] Existing DB user promoted to admin role directly

@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Shield, ChevronDown, Mail, InboxIcon, BookOpen } from "lucide-react";
+import { Menu, X, Shield, ChevronDown, Mail, InboxIcon, BookOpen, Film as FilmIcon } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 
 const NAV_LINKS = [
@@ -156,6 +156,17 @@ export default function Navbar() {
                     }}
                   >
                     <BookOpen size={13} /> Blog Posts
+                  </Link>
+                  <Link
+                    href="/admin/film-inquiries"
+                    onClick={() => setAdminOpen(false)}
+                    className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
+                    style={{
+                      color: location === "/admin/film-inquiries" ? "var(--color-gold)" : "var(--color-foreground)",
+                      background: location === "/admin/film-inquiries" ? "rgba(212,168,67,0.08)" : "transparent",
+                    }}
+                  >
+                    <FilmIcon size={13} /> Film Inquiries
                   </Link>
                 </div>
               )}

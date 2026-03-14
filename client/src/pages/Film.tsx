@@ -446,23 +446,25 @@ export default function Film() {
             </div>
           </div>
 
-          {/* Label below video */}
+          {/* Label below video — links to inquiry form */}
           <div className="mt-8 flex flex-col items-center gap-3">
             <div className="flex items-center gap-4">
               <div className="h-px w-12 bg-[#c9a84c]/40" />
-              <p
-                className="font-serif italic text-[#c9a84c] tracking-wide text-center"
+              <a
+                href="/film-inquiry"
+                className="group font-serif italic text-[#c9a84c] tracking-wide text-center hover:text-[#e0be6e] transition-colors"
                 style={{ fontSize: "clamp(1rem, 2.2vw, 1.35rem)" }}
               >
                 Film Adaptation Inquiry —{" "}
-                <span className="not-italic font-display uppercase tracking-widest text-white/80"
+                <span className="not-italic font-display uppercase tracking-widest text-white/80 group-hover:text-white transition-colors"
                   style={{ fontSize: "0.85em" }}
                 >
                   Imagineer Your Future
                 </span>
-              </p>
+              </a>
               <div className="h-px w-12 bg-[#c9a84c]/40" />
             </div>
+            <p className="text-white/30 text-xs tracking-widest uppercase">Click to submit an inquiry</p>
           </div>
 
           {/* YouTube link below */}
