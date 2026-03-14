@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearch } from "wouter";
-import { CheckCircle, Package, Mail, CreditCard, Calendar, ArrowRight, Music, ShoppingBag, AlertCircle, Loader2 } from "lucide-react";
+import { CheckCircle, Package, Mail, CreditCard, Calendar, ArrowRight, Music, ShoppingBag, AlertCircle, Loader2, Download } from "lucide-react";
+import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 
 function formatCurrency(amountInCents: number, currency: string) {
@@ -260,6 +261,9 @@ export default function OrderSuccess() {
           </div>
         </div>
 
+        {/* Download Receipt */}
+        <DownloadReceiptButton sessionId={data.sessionId} />
+
         {/* CTA buttons */}
         <div className="flex flex-wrap gap-4 justify-center">
           {isMusic ? (
@@ -297,6 +301,56 @@ export default function OrderSuccess() {
           and we'll be happy to help.
         </p>
       </div>
+    </div>
+  );
+}
+
+// ── Download Receipt Button ────────────────────────────────────────────────
+function DownloadReceiptButton({ sessionId }: { sessionId: string }) {
+  const [downloading, setDownloading] = useState(false);
+
+  async function handleDownload() {
+    setDownloading(true);
+    toast.info("Preparing your receipt…");
+    try {
+      const res = await fetch(`/api/receipt/${encodeURIComponent(sessionId)}`);
+      if (!res.ok) throw new Error("Failed to generate receipt");
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `receipt-${sessionId.slice(-12)}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast.success("Receipt downloaded!");
+    } catch {
+      toast.error("Could not download receipt. Please try again.");
+    } finally {
+      setDownloading(false);
+    }
+  }
+
+  return (
+    <div className="flex justify-center mb-6">
+      <button
+        onClick={handleDownload}
+        disabled={downloading}
+        className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+        style={{
+          borderColor: "oklch(0.82 0.1 75)",
+          color: "oklch(0.82 0.1 75)",
+          background: "oklch(0.82 0.1 75 / 0.06)",
+        }}
+      >
+        {downloading ? (
+          <Loader2 size={14} className="animate-spin" />
+        ) : (
+          <Download size={14} />
+        )}
+        {downloading ? "Preparing…" : "Download Receipt (PDF)"}
+      </button>
     </div>
   );
 }

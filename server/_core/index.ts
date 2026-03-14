@@ -7,6 +7,8 @@ import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import Stripe from "stripe";
+import { streamReceiptPdf } from "../receiptPdf";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -35,6 +37,52 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+
+  // ── PDF Receipt download ──────────────────────────────────────────────────
+  app.get("/api/receipt/:sessionId", async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      if (!sessionId || !sessionId.startsWith("cs_")) {
+        res.status(400).json({ error: "Invalid session ID" });
+        return;
+      }
+      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" });
+      const session = await stripe.checkout.sessions.retrieve(sessionId, {
+        expand: ["line_items", "line_items.data.price.product", "payment_intent"],
+      });
+      if (session.payment_status !== "paid") {
+        res.status(402).json({ error: "Payment not completed" });
+        return;
+      }
+      const lineItems = session.line_items?.data ?? [];
+      const paymentIntent = session.payment_intent as import("stripe").Stripe.PaymentIntent | null;
+      const charge = paymentIntent?.latest_charge;
+      const paymentMethodDetails = typeof charge === "object" && charge !== null
+        ? (charge as import("stripe").Stripe.Charge).payment_method_details
+        : null;
+      streamReceiptPdf({
+        sessionId: session.id,
+        customerName: session.customer_details?.name ?? "",
+        customerEmail: session.customer_email ?? session.customer_details?.email ?? "",
+        amountTotal: session.amount_total ?? 0,
+        currency: session.currency ?? "usd",
+        createdAt: session.created * 1000,
+        lineItems: lineItems.map((item) => ({
+          name: item.description ?? (typeof item.price?.product === "object" ? (item.price?.product as import("stripe").Stripe.Product).name : "") ?? "",
+          quantity: item.quantity ?? 1,
+          amountTotal: item.amount_total ?? 0,
+          currency: item.currency ?? "usd",
+        })),
+        cardBrand: paymentMethodDetails?.card?.brand ?? null,
+        cardLast4: paymentMethodDetails?.card?.last4 ?? null,
+      }, res);
+    } catch (err) {
+      console.error("[Receipt] Error generating PDF:", err);
+      if (!res.headersSent) {
+        res.status(500).json({ error: "Failed to generate receipt" });
+      }
+    }
+  });
   // tRPC API
   app.use(
     "/api/trpc",

@@ -236,3 +236,10 @@
 - [x] Rewrite OrderSuccess page with real product name, price, qty, email, payment method
 - [x] Handle loading/error/expired states gracefully
 - [x] 58 tests passing
+
+## PDF Receipt Download (Round 26)
+- [x] Add PDFKit npm package for server-side PDF generation
+- [x] Add GET /api/receipt/:sessionId endpoint that generates and streams a branded PDF receipt
+- [x] Add "Download Receipt (PDF)" button to OrderSuccess page with loading state
+- [x] Style PDF with Les LaMotte branding (gold header, order details, footer)
+- [x] 58 tests passing
