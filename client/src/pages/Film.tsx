@@ -446,6 +446,25 @@ export default function Film() {
             </div>
           </div>
 
+          {/* Label below video */}
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <div className="flex items-center gap-4">
+              <div className="h-px w-12 bg-[#c9a84c]/40" />
+              <p
+                className="font-serif italic text-[#c9a84c] tracking-wide text-center"
+                style={{ fontSize: "clamp(1rem, 2.2vw, 1.35rem)" }}
+              >
+                Film Adaptation Inquiry —{" "}
+                <span className="not-italic font-display uppercase tracking-widest text-white/80"
+                  style={{ fontSize: "0.85em" }}
+                >
+                  Imagineer Your Future
+                </span>
+              </p>
+              <div className="h-px w-12 bg-[#c9a84c]/40" />
+            </div>
+          </div>
+
           {/* YouTube link below */}
           <div className="text-center mt-10">
             <p className="text-white/40 text-sm mb-4">Explore more productions on Les's official channel</p>
