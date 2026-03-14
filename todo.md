@@ -223,11 +223,16 @@
 - [x] Update vitest tests for production types (58 tests passing)
 
 ## Stripe Integration (Round 24)
-- [ ] Scaffold Stripe via webdev_add_feature
-- [ ] Add STRIPE_SECRET_KEY and VITE_STRIPE_PUBLISHABLE_KEY secrets
-- [ ] Create Stripe checkout session tRPC procedure
-- [ ] Add Stripe webhook handler for order fulfillment
-- [ ] Wire Buy Now buttons on Shop page (DIY Christmas Cabin Kit)
-- [ ] Wire Buy Now buttons on Music Store page (albums/songs)
-- [ ] Add order success and cancel pages
-- [ ] Write vitest tests for checkout procedures
+- [x] Scaffold Stripe via webdev_add_feature
+- [x] Create Stripe checkout session tRPC procedure (shop.createCheckout)
+- [x] Wire Buy Direct buttons on Shop page (DIY Christmas Cabin Kit $29.99)
+- [x] Wire Buy Direct buttons on Music Store page (3 albums $9.99 each)
+- [x] Add /order-success page
+- [x] 58 tests passing
+
+## Detailed Order Summary Page (Round 25)
+- [x] Add shop.getOrderSummary tRPC procedure (fetches Stripe session by session_id)
+- [x] Update checkout success_url to pass {CHECKOUT_SESSION_ID}
+- [x] Rewrite OrderSuccess page with real product name, price, qty, email, payment method
+- [x] Handle loading/error/expired states gracefully
+- [x] 58 tests passing

@@ -367,11 +367,51 @@ export const appRouter = router({
             customer_name: ctx.user?.name ?? "guest",
           },
           allow_promotion_codes: true,
-          success_url: `${input.origin}/order-success?product=${encodeURIComponent(product.name)}`,
+          success_url: `${input.origin}/order-success?session_id={CHECKOUT_SESSION_ID}`,
           cancel_url: `${input.origin}${product.category === "music" ? "/music-store" : "/shop"}`,
         });
 
         return { url: session.url! };
+      }),
+
+    getOrderSummary: publicProcedure
+      .input(z.object({ sessionId: z.string() }))
+      .query(async ({ input }) => {
+        const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" });
+        const session = await stripe.checkout.sessions.retrieve(input.sessionId, {
+          expand: ["line_items", "line_items.data.price.product", "payment_intent"],
+        });
+
+        if (session.payment_status !== "paid") {
+          throw new Error("Payment not completed");
+        }
+
+        const lineItems = session.line_items?.data ?? [];
+        const paymentIntent = session.payment_intent as import("stripe").Stripe.PaymentIntent | null;
+        const charge = paymentIntent?.latest_charge;
+        const paymentMethodDetails = typeof charge === "object" && charge !== null
+          ? (charge as import("stripe").Stripe.Charge).payment_method_details
+          : null;
+
+        return {
+          sessionId: session.id,
+          customerEmail: session.customer_email ?? session.customer_details?.email ?? "",
+          customerName: session.customer_details?.name ?? "",
+          amountTotal: session.amount_total ?? 0,
+          currency: session.currency ?? "usd",
+          paymentStatus: session.payment_status,
+          createdAt: session.created * 1000, // convert to ms
+          productId: session.metadata?.product_id ?? "",
+          lineItems: lineItems.map((item) => ({
+            name: item.description ?? (typeof item.price?.product === "object" ? (item.price?.product as import("stripe").Stripe.Product).name : "") ?? "",
+            quantity: item.quantity ?? 1,
+            amountTotal: item.amount_total ?? 0,
+            currency: item.currency ?? "usd",
+          })),
+          paymentMethodType: paymentMethodDetails?.type ?? null,
+          cardBrand: paymentMethodDetails?.card?.brand ?? null,
+          cardLast4: paymentMethodDetails?.card?.last4 ?? null,
+        };
       }),
 
     listProducts: publicProcedure.query(() => {
