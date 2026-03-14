@@ -304,3 +304,8 @@
 - [x] Fixed: replaced @apply bg-background/text-foreground on body with explicit CSS variable references (background-color: var(--color-background); color: var(--color-foreground))
 - [x] Verified: built CSS now shows body{background-color:var(--color-background)} instead of hardcoded black
 - [x] 74 tests passing
+
+## Production Home Screen Fix (Round 36)
+- [ ] Diagnose why home screen is not loading on production server
+- [ ] Apply fix to ensure production build renders correctly
+- [ ] Verify fix and save checkpoint
