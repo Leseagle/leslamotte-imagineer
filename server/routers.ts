@@ -7,6 +7,10 @@ import {
   listPublishedPosts,
   getPostById,
   createPost,
+  listAllPosts,
+  updatePost,
+  deletePost,
+  togglePostPublished,
   saveContactSubmission,
   listContactSubmissions,
   listAllContactSubmissions,
@@ -59,13 +63,58 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") {
-          throw new Error("Unauthorized");
-        }
-        await createPost({
-          ...input,
-          publishedAt: new Date(),
-        });
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        await createPost({ ...input, publishedAt: new Date() });
+        return { success: true };
+      }),
+
+    // ── Admin-only blog procedures ─────────────────────────────────────────
+    adminList: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+      return listAllPosts();
+    }),
+
+    adminGetPost: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        return getPostById(input.id);
+      }),
+
+    adminUpdate: protectedProcedure
+      .input(
+        z.object({
+          id: z.number(),
+          title: z.string().min(1).optional(),
+          slug: z.string().min(1).optional(),
+          excerpt: z.string().min(1).optional(),
+          content: z.string().min(1).optional(),
+          category: z.string().optional(),
+          readMinutes: z.number().optional(),
+          published: z.boolean().optional(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        const { id, ...data } = input;
+        if (data.published) data.published = true;
+        await updatePost(id, data);
+        return { success: true };
+      }),
+
+    adminDelete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        await deletePost(input.id);
+        return { success: true };
+      }),
+
+    adminTogglePublish: protectedProcedure
+      .input(z.object({ id: z.number(), published: z.boolean() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        await togglePostPublished(input.id, input.published);
         return { success: true };
       }),
   }),

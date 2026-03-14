@@ -165,3 +165,13 @@
 - [x] Add opt-in checkbox to NewsletterPopup component
 - [x] Show consent status in AdminSubscribers page
 - [x] Update vitest tests for new consent field (existing tests still pass)
+
+## Blog Admin Panel (Round 16)
+- [x] Install TipTap rich-text editor packages
+- [x] Add admin blog tRPC procedures: create, update, delete, publish/unpublish, getById
+- [x] /admin/blog list page: stats, sortable table, publish toggle, delete confirmation
+- [x] /admin/blog/new editor page with TipTap, title, excerpt, category, slug, cover image URL, draft/publish
+- [x] /admin/blog/edit/:id editor page pre-filled with existing post data
+- [x] Add Admin Blog link to admin dropdown in Navbar
+- [x] Wire all routes in App.tsx
+- [x] Add TipTap prose styles to index.css

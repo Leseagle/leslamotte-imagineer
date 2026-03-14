@@ -20,6 +20,8 @@ import Terms from "./pages/Terms";
 import Speaking from "./pages/Speaking";
 import AdminSubscribers from "./pages/AdminSubscribers";
 import AdminContact from "./pages/AdminContact";
+import AdminBlog from "./pages/AdminBlog";
+import AdminBlogEditor from "./pages/AdminBlogEditor";
 import MusicStore from "./pages/MusicStore";
 import RadioPage from "./pages/Radio";
 import Shop from "./pages/Shop";
@@ -44,6 +46,9 @@ function Router() {
         <Route path="/speaking"  component={Speaking} />
         <Route path="/admin/subscribers" component={AdminSubscribers} />
         <Route path="/admin/contact" component={AdminContact} />
+        <Route path="/admin/blog/new" component={() => <AdminBlogEditor />} />
+        <Route path="/admin/blog/edit/:id" component={({ params }: { params: { id: string } }) => <AdminBlogEditor postId={Number(params.id)} />} />
+        <Route path="/admin/blog" component={AdminBlog} />
         <Route path="/music-store"  component={MusicStore} />
         <Route path="/radio"        component={RadioPage} />
         <Route path="/shop"         component={Shop} />

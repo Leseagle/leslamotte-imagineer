@@ -79,6 +79,33 @@ export async function createPost(data: InsertBlogPost) {
   await db.insert(blogPosts).values(data);
 }
 
+export async function listAllPosts() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(blogPosts).orderBy(desc(blogPosts.createdAt));
+}
+
+export async function updatePost(id: number, data: Partial<InsertBlogPost>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(blogPosts).set({ ...data, updatedAt: new Date() }).where(eq(blogPosts.id, id));
+}
+
+export async function deletePost(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(blogPosts).where(eq(blogPosts.id, id));
+}
+
+export async function togglePostPublished(id: number, published: boolean) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db
+    .update(blogPosts)
+    .set({ published, ...(published ? { publishedAt: new Date() } : {}), updatedAt: new Date() })
+    .where(eq(blogPosts.id, id));
+}
+
 // ── Contact ─────────────────────────────────────────────────────────────────
 
 export async function saveContactSubmission(data: InsertContactSubmission) {
