@@ -483,6 +483,18 @@ export default function AdminFilmInquiries() {
                   </a>
                 </div>
               )}
+              {previewItem.productionTypes && (
+                <div className="flex gap-3">
+                  <span className="text-[#c9a84c]/60 w-20 shrink-0">Production</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {previewItem.productionTypes.split(",").map((t) => (
+                      <span key={t} className="inline-block border border-[#c9a84c]/30 text-[#c9a84c] text-xs px-2.5 py-1 tracking-wide">
+                        {t.trim()}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="flex gap-3">
                 <span className="text-[#c9a84c]/60 w-20 shrink-0">Date</span>
                 <span className="text-white/60">{new Date(previewItem.createdAt).toLocaleString()}</span>

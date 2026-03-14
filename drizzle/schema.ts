@@ -71,6 +71,7 @@ export const filmInquiries = mysqlTable("film_inquiries", {
   message: text("message"),
   priority: boolean("priority").notNull().default(false),
   adminNotes: text("adminNotes"),
+  productionTypes: varchar("productionTypes", { length: 500 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

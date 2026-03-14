@@ -1,0 +1,1 @@
+ALTER TABLE `film_inquiries` ADD `productionTypes` varchar(500);

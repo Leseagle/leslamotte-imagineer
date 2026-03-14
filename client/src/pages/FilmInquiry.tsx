@@ -64,8 +64,17 @@ export default function FilmInquiry() {
     website: "",
     message: "",
   });
+  const [productionTypes, setProductionTypes] = useState<string[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+
+  const PRODUCTION_OPTIONS = ["Narrative Feature", "Limited Series", "Documentary"] as const;
+
+  function toggleProductionType(type: string) {
+    setProductionTypes((prev) =>
+      prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]
+    );
+  }
 
   const submit = trpc.filmInquiry.submit.useMutation({
     onSuccess: () => setSubmitted(true),
@@ -100,6 +109,7 @@ export default function FilmInquiry() {
       email: form.email.trim(),
       website: form.website.trim() || undefined,
       message: form.message.trim() || undefined,
+      productionTypes: productionTypes.length > 0 ? (productionTypes as ("Narrative Feature" | "Limited Series" | "Documentary")[]) : undefined,
     });
   }
 
@@ -302,6 +312,43 @@ export default function FilmInquiry() {
                       autoComplete="url"
                     />
                   </Field>
+
+                  {/* Production Type */}
+                  <div className="flex flex-col gap-2">
+                    <label className="text-[#c9a84c] text-xs tracking-[0.18em] uppercase font-medium">
+                      Production Type <span className="text-white/30 normal-case tracking-normal font-normal ml-1">(select all that apply)</span>
+                    </label>
+                    <div className="flex flex-wrap gap-3">
+                      {PRODUCTION_OPTIONS.map((option) => {
+                        const checked = productionTypes.includes(option);
+                        return (
+                          <button
+                            key={option}
+                            type="button"
+                            onClick={() => toggleProductionType(option)}
+                            className={`inline-flex items-center gap-2 px-4 py-2.5 border text-sm transition-colors ${
+                              checked
+                                ? "border-[#c9a84c] bg-[#c9a84c]/15 text-[#c9a84c]"
+                                : "border-[#c9a84c]/20 text-white/50 hover:border-[#c9a84c]/50 hover:text-white/80 hover:bg-[#c9a84c]/05"
+                            }`}
+                          >
+                            <span
+                              className={`w-4 h-4 border flex items-center justify-center shrink-0 transition-colors ${
+                                checked ? "border-[#c9a84c] bg-[#c9a84c]" : "border-white/30"
+                              }`}
+                            >
+                              {checked && (
+                                <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                                  <path d="M1 4L3.5 6.5L9 1" stroke="#0a0a0a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                                </svg>
+                              )}
+                            </span>
+                            {option}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
 
                   {/* Message */}
                   <Field label="Statement of Interest" error={errors.message}>

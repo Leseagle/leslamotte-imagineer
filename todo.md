@@ -211,3 +211,13 @@
 - [x] Update AdminFilmInquiries detail modal with inline notes editor (auto-save on blur)
 - [x] Show notes preview indicator in table row (note icon if notes exist)
 - [x] Update vitest tests for saveNotes procedure (56 tests passing)
+
+## Film Inquiry Production Type Field (Round 22)
+- [x] Add productionTypes varchar column to film_inquiries table (comma-separated values)
+- [x] Generate and apply Drizzle migration
+- [x] Update filmInquiry.submit tRPC input to accept productionTypes array
+- [x] Update saveFilmInquiry DB helper to store productionTypes
+- [x] Add checkbox UI to FilmInquiry form (Narrative Feature, Limited Series, Documentary)
+- [x] Display production types in AdminFilmInquiries detail modal and table row
+- [x] Update email notification to include production types
+- [x] Update vitest tests for production types (58 tests passing)

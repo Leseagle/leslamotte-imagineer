@@ -119,6 +119,7 @@ export interface FilmInquiryEmailPayload {
   email: string;
   website?: string;
   message?: string;
+  productionTypes?: string[];
 }
 
 export async function sendFilmInquiryNotification(p: FilmInquiryEmailPayload): Promise<boolean> {
@@ -137,10 +138,11 @@ export async function sendFilmInquiryNotification(p: FilmInquiryEmailPayload): P
       ${row("Email", `<a href="mailto:${p.email}" style="color:#d4a843;text-decoration:none;">${safeText(p.email)}</a>`)}
       ${p.company ? row("Company", safeText(p.company)) : ""}
       ${p.website ? row("Website", `<a href="${safeText(p.website)}" style="color:#d4a843;text-decoration:none;">${safeText(p.website)}</a>`) : ""}
-      ${p.message ? row("Message", `<div style="white-space:pre-wrap;line-height:1.6;">${safeText(p.message)}</div>`) : ""}
+      ${p.productionTypes?.length ? row("Production Types", safeText(p.productionTypes.join(", "))) : ""}
+      ${p.message ? row("Statement of Interest", `<div style="white-space:pre-wrap;line-height:1.6;">${safeText(p.message)}</div>`) : ""}
     </table>
     <div style="margin-top:24px;">
-      <a href="mailto:${p.email}?subject=Re:%20Film%20Adaptation%20Inquiry%20from%20${encodeURIComponent(fullName)}"
+      <a href="mailto:${p.email}?subject=Re:%20Film%20%26%20Television%20Adaptation%20Opportunity%20from%20${encodeURIComponent(fullName)}"
          style="display:inline-block;padding:10px 24px;background:#611e1e;color:#fff;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;">
         Reply to ${safeText(fullName)}
       </a>

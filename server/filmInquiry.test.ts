@@ -99,17 +99,40 @@ function createUserCtx(): TrpcContext {
 // ── filmInquiry.submit ────────────────────────────────────────────────────────
 
 describe("filmInquiry.submit", () => {
-  it("accepts a valid inquiry with all fields", async () => {
+  it("saves a valid film inquiry to the database", async () => {
     const caller = appRouter.createCaller(createPublicCtx());
     const result = await caller.filmInquiry.submit({
       firstName: "Jane",
       lastName: "Smith",
-      company: "Acme Productions",
-      email: "jane@acmefilms.com",
-      website: "https://acmefilms.com",
-      message: "We are interested in adapting your book for the screen.",
+      company: "Paramount Pictures",
+      email: "jane@paramount.com",
+      website: "https://paramount.com",
+      message: "I am interested in adapting Imagineer Your Future.",
     });
     expect(result).toEqual({ success: true });
+  });
+
+  it("accepts productionTypes array with valid enum values", async () => {
+    const caller = appRouter.createCaller(createPublicCtx());
+    const result = await caller.filmInquiry.submit({
+      firstName: "Jane",
+      lastName: "Smith",
+      email: "jane@paramount.com",
+      productionTypes: ["Narrative Feature", "Limited Series"],
+    });
+    expect(result).toEqual({ success: true });
+  });
+
+  it("rejects invalid productionTypes enum values", async () => {
+    const caller = appRouter.createCaller(createPublicCtx());
+    await expect(
+      caller.filmInquiry.submit({
+        firstName: "Jane",
+        lastName: "Smith",
+        email: "jane@paramount.com",
+        productionTypes: ["Short Film" as "Narrative Feature"],
+      })
+    ).rejects.toThrow();
   });
 
   it("accepts a minimal inquiry (only required fields)", async () => {

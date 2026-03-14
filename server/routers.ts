@@ -258,9 +258,15 @@ export const appRouter = router({
           email: z.string().email("Valid email required"),
           website: z.string().max(500).optional(),
           message: z.string().max(2000).optional(),
+          productionTypes: z.array(
+            z.enum(["Narrative Feature", "Limited Series", "Documentary"])
+          ).max(3).optional(),
         })
       )
       .mutation(async ({ input }) => {
+        const productionTypesStr = input.productionTypes?.length
+          ? input.productionTypes.join(",")
+          : null;
         await saveFilmInquiry({
           firstName: input.firstName,
           lastName: input.lastName,
@@ -268,6 +274,7 @@ export const appRouter = router({
           email: input.email,
           website: input.website ?? null,
           message: input.message ?? null,
+          productionTypes: productionTypesStr,
         });
         await sendFilmInquiryNotification({
           firstName: input.firstName,
@@ -276,10 +283,11 @@ export const appRouter = router({
           email: input.email,
           website: input.website,
           message: input.message,
+          productionTypes: input.productionTypes,
         });
         await notifyOwner({
           title: `New Film Inquiry: ${input.firstName} ${input.lastName}`,
-          content: `From: ${input.email}\nCompany: ${input.company ?? "N/A"}\nWebsite: ${input.website ?? "N/A"}\n\n${input.message ?? ""}`,
+          content: `From: ${input.email}\nCompany: ${input.company ?? "N/A"}\nWebsite: ${input.website ?? "N/A"}\nProduction Types: ${input.productionTypes?.join(", ") ?? "N/A"}\n\n${input.message ?? ""}`,
         });
         return { success: true };
       }),
