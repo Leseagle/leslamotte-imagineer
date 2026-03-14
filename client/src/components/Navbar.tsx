@@ -11,9 +11,6 @@ const NAV_LINKS = [
   { label: "Portfolio",   href: "/portfolio" },
   { label: "Media",       href: "/radio" },
   { label: "Film",        href: "/film" },
-  { label: "Music Store", href: "/music-store" },
-  { label: "Blog",        href: "/blog" },
-  { label: "Shop",        href: "/shop" },
   { label: "Contact",     href: "/contact" },
   { label: "Members",     href: "/members" },
 ];
@@ -91,7 +88,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-          <ul className="hidden lg:flex items-center gap-1">
+        <ul className="hidden lg:flex items-center gap-1 flex-1 justify-center">
           {isAdmin && (
             <li ref={adminRef} className="relative">
               <button
