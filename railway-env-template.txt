@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Les LaMotte Imagineer — Environment Variables for Railway Deployment
+# Add each of these in Railway Dashboard → Project → Variables
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Node Environment ──────────────────────────────────────────────────────────
+NODE_ENV=production
+
+# ── Database (MySQL) ──────────────────────────────────────────────────────────
+# Railway provides this automatically when you add a MySQL plugin.
+# Format: mysql://USER:PASSWORD@HOST:PORT/DATABASE
+DATABASE_URL=<provided by Railway MySQL plugin>
+
+# ── Authentication ────────────────────────────────────────────────────────────
+# A long random string used to sign session cookies.
+# Generate with: node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+JWT_SECRET=<generate a 64-char random hex string>
+
+# ── Manus OAuth (required for login) ─────────────────────────────────────────
+VITE_APP_ID=<from Manus project settings>
+OAUTH_SERVER_URL=https://api.manus.im
+VITE_OAUTH_PORTAL_URL=https://manus.im
+
+# ── Owner Identity ────────────────────────────────────────────────────────────
+OWNER_OPEN_ID=<your Manus user open ID>
+OWNER_NAME=Les LaMotte
+
+# ── Stripe Payments ───────────────────────────────────────────────────────────
+STRIPE_SECRET_KEY=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+VITE_STRIPE_PUBLISHABLE_KEY=pk_live_...
+
+# ── Email (Resend) ────────────────────────────────────────────────────────────
+RESEND_API_KEY=re_...
+
+# ── Manus Built-in APIs (LLM / AI Assistant / Storage) ───────────────────────
+# These are Manus-specific. If fully leaving Manus, replace with:
+#   - OpenAI API key for the AI assistant
+#   - AWS S3 credentials for file storage
+BUILT_IN_FORGE_API_URL=https://api.manus.im
+BUILT_IN_FORGE_API_KEY=<from Manus project settings>
+VITE_FRONTEND_FORGE_API_KEY=<from Manus project settings>
+VITE_FRONTEND_FORGE_API_URL=https://api.manus.im
+
+# ── App Identity ──────────────────────────────────────────────────────────────
+VITE_APP_TITLE=Les LaMotte — Imagineer
+VITE_APP_LOGO=https://leslamotte.com/favicon.ico
+
+# ── Analytics (optional) ─────────────────────────────────────────────────────
+VITE_ANALYTICS_ENDPOINT=
+VITE_ANALYTICS_WEBSITE_ID=
