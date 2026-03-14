@@ -78,6 +78,7 @@ export async function sendContactNotification(p: ContactEmailPayload): Promise<b
   }
 
   const body = `
+    <p style="margin:0 0 6px;font-size:11px;color:#d4a843;letter-spacing:0.18em;text-transform:uppercase;">Imagineer Your Future Inquiry</p>
     <h2 style="margin:0 0 20px;font-size:20px;color:#f5f0e8;letter-spacing:0.06em;">New Contact Form Submission</h2>
     <table width="100%" cellpadding="0" cellspacing="0">
       ${row("Name", safeText(p.name))}
