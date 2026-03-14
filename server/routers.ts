@@ -30,6 +30,9 @@ import {
   deleteFilmInquiry,
   toggleFilmInquiryPriority,
   updateFilmInquiryNotes,
+  listOrdersByUserId,
+  listOrdersByEmail,
+  listAllOrders,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { sendContactNotification, sendFilmInquiryNotification } from "./email";
@@ -423,6 +426,19 @@ export const appRouter = router({
         currency: p.currency,
         category: p.category,
       }));
+    }),
+
+    listMyOrders: protectedProcedure.query(async ({ ctx }) => {
+      // Try by userId first, then fall back to email for guest orders
+      const byId = await listOrdersByUserId(ctx.user.id);
+      if (byId.length > 0) return byId;
+      if (ctx.user.email) return listOrdersByEmail(ctx.user.email);
+      return [];
+    }),
+
+    adminListOrders: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+      return listAllOrders();
     }),
   }),
 });

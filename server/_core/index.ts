@@ -38,6 +38,69 @@ async function startServer() {
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
 
+  // ── Stripe Webhook ─────────────────────────────────────────────────────────
+  app.post("/api/stripe/webhook", express.raw({ type: "application/json" }), async (req, res) => {
+    const sig = req.headers["stripe-signature"] as string;
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
+    let event: import("stripe").Stripe.Event;
+    try {
+      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" });
+      event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
+    } catch (err) {
+      console.error("[Webhook] Signature verification failed:", err);
+      res.status(400).send("Webhook signature verification failed");
+      return;
+    }
+    // Test event passthrough
+    if (event.id.startsWith("evt_test_")) {
+      console.log("[Webhook] Test event detected, returning verification response");
+      res.json({ verified: true });
+      return;
+    }
+    if (event.type === "checkout.session.completed") {
+      const session = event.data.object as import("stripe").Stripe.Checkout.Session;
+      try {
+        const { saveOrder } = await import("../db");
+        const stripe2 = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" });
+        const fullSession = await stripe2.checkout.sessions.retrieve(session.id, {
+          expand: ["line_items", "line_items.data.price.product", "payment_intent"],
+        });
+        const lineItem = fullSession.line_items?.data?.[0];
+        const product = lineItem?.price?.product;
+        const productName = typeof product === "object" && product !== null
+          ? (product as import("stripe").Stripe.Product).name
+          : lineItem?.description ?? "Unknown Product";
+        const productId = typeof product === "object" && product !== null
+          ? (product as import("stripe").Stripe.Product).id
+          : "unknown";
+        const paymentIntent = fullSession.payment_intent as import("stripe").Stripe.PaymentIntent | null;
+        const charge = paymentIntent?.latest_charge;
+        const paymentMethodDetails = typeof charge === "object" && charge !== null
+          ? (charge as import("stripe").Stripe.Charge).payment_method_details
+          : null;
+        const userIdRaw = fullSession.metadata?.user_id;
+        await saveOrder({
+          stripeSessionId: fullSession.id,
+          userId: userIdRaw ? parseInt(userIdRaw) : null,
+          customerEmail: fullSession.customer_email ?? fullSession.customer_details?.email ?? "",
+          customerName: fullSession.customer_details?.name ?? fullSession.metadata?.customer_name ?? null,
+          productId,
+          productName,
+          quantity: lineItem?.quantity ?? 1,
+          amountTotal: fullSession.amount_total ?? 0,
+          currency: fullSession.currency ?? "usd",
+          paymentStatus: fullSession.payment_status ?? "paid",
+          cardBrand: paymentMethodDetails?.card?.brand ?? null,
+          cardLast4: paymentMethodDetails?.card?.last4 ?? null,
+        });
+        console.log(`[Webhook] Order saved for session ${fullSession.id}`);
+      } catch (err) {
+        console.error("[Webhook] Failed to save order:", err);
+      }
+    }
+    res.json({ received: true });
+  });
+
   // ── PDF Receipt download ──────────────────────────────────────────────────
   app.get("/api/receipt/:sessionId", async (req, res) => {
     try {

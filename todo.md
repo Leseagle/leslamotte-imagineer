@@ -243,3 +243,14 @@
 - [x] Add "Download Receipt (PDF)" button to OrderSuccess page with loading state
 - [x] Style PDF with Les LaMotte branding (gold header, order details, footer)
 - [x] 58 tests passing
+
+## Order History Page (Round 27)
+- [x] Add orders table to Drizzle schema (stripeSessionId, userId, productName, amountTotal, currency, createdAt)
+- [x] Generate and apply Drizzle migration
+- [x] Add saveOrder DB helper
+- [x] Add Stripe webhook handler (checkout.session.completed) to save orders
+- [x] Add shop.listMyOrders tRPC procedure (protected, returns user's orders)
+- [x] Build /orders page with order list, date, product, amount, status, re-download receipt button
+- [x] Register /orders route in App.tsx
+- [x] Add Orders link in Navbar (visible to logged-in users only)
+- [x] Write vitest tests for orders (10 new tests, 68 total passing)

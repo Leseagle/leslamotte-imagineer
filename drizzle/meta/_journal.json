@@ -57,6 +57,13 @@
       "when": 1773456968500,
       "tag": "0007_fearless_puck",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1773494475916,
+      "tag": "0008_serious_thunderbolt",
+      "breakpoints": true
     }
   ]
 }
