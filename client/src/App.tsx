@@ -29,6 +29,7 @@ import MusicStore from "./pages/MusicStore";
 import RadioPage from "./pages/Radio";
 import Shop from "./pages/Shop";
 import NewsletterPopup from "./components/NewsletterPopup";
+import OrderSuccess from "./pages/OrderSuccess";
 
 function Router() {
   return (
@@ -58,6 +59,7 @@ function Router() {
         <Route path="/film"         component={Film} />
         <Route path="/film-inquiry"  component={FilmInquiry} />
         <Route path="/admin/film-inquiries" component={AdminFilmInquiries} />
+        <Route path="/order-success"    component={OrderSuccess} />
         <Route path="/404"       component={NotFound} />
         <Route                   component={NotFound} />
       </Switch>

@@ -1,6 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
-import { Music, ExternalLink, ShoppingCart, Headphones, Radio, Award, Play } from "lucide-react";
+import { Music, ExternalLink, ShoppingCart, Headphones, Radio, Award, Play, CreditCard, Loader2 } from "lucide-react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 const ALBUMS = [
   {
@@ -20,6 +22,8 @@ const ALBUMS = [
       { name: "Amazon", url: "https://www.amazon.com/s?k=Les+LaMotte+Sunrise", icon: "🛒" },
       { name: "iTunes", url: "https://music.apple.com/search?term=Les+LaMotte", icon: "🛒" },
     ],
+    stripeProductId: "album-sunrise",
+    price: "$9.99",
   },
   {
     title: "Gospel Inspirations",
@@ -35,6 +39,8 @@ const ALBUMS = [
     buyLinks: [
       { name: "Amazon", url: "https://www.amazon.com/s?k=Les+LaMotte+Gospel", icon: "🛒" },
     ],
+    stripeProductId: "album-gospel",
+    price: "$9.99",
   },
   {
     title: "Country Roads & Faith",
@@ -50,6 +56,8 @@ const ALBUMS = [
     buyLinks: [
       { name: "Amazon", url: "https://www.amazon.com/s?k=Les+LaMotte+Country", icon: "🛒" },
     ],
+    stripeProductId: "album-country",
+    price: "$9.99",
   },
 ];
 
@@ -80,6 +88,40 @@ function useReveal() {
 function RevealSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useReveal();
   return <div ref={ref} className={`reveal-section ${className}`}>{children}</div>;
+}
+
+function BuyDirectButton({ productId, label = "Buy Direct" }: { productId: string; label?: string }) {
+  const [loading, setLoading] = useState(false);
+  const createCheckout = trpc.shop.createCheckout.useMutation();
+
+  const handleBuy = async () => {
+    setLoading(true);
+    try {
+      toast.info("Redirecting to secure checkout…");
+      const { url } = await createCheckout.mutateAsync({
+        productId,
+        origin: window.location.origin,
+        quantity: 1,
+      });
+      window.open(url, "_blank");
+    } catch {
+      toast.error("Could not open checkout. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleBuy}
+      disabled={loading}
+      className="inline-flex items-center gap-1.5 px-4 py-2 rounded font-sans text-xs font-semibold tracking-wide transition-all duration-200 disabled:opacity-60"
+      style={{ background: "oklch(0.82 0.1 75)", color: "oklch(0.12 0.008 60)" }}
+    >
+      {loading ? <Loader2 size={11} className="animate-spin" /> : <CreditCard size={11} />}
+      {loading ? "Opening…" : label}
+    </button>
+  );
 }
 
 export default function MusicStore() {
@@ -284,19 +326,22 @@ export default function MusicStore() {
                           <div className="font-sans text-xs tracking-widest uppercase mb-2" style={{ color: "var(--color-gold)" }}>
                             Purchase
                           </div>
-                          <div className="flex flex-wrap gap-2">
+                          <div className="flex flex-wrap gap-2 items-center">
+                            {/* Buy Direct via Stripe */}
+                            <BuyDirectButton productId={album.stripeProductId} label={`Buy Direct — ${album.price}`} />
+                            {/* External buy links */}
                             {album.buyLinks.map((link) => (
                               <a
                                 key={link.name}
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded font-sans text-xs font-medium transition-all duration-200"
-                                style={{ background: "var(--color-cta)", color: "#fff" }}
-                                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.85"; }}
-                                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded border font-sans text-xs font-medium transition-all duration-200"
+                                style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
+                                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--color-gold)"; (e.currentTarget as HTMLElement).style.color = "var(--color-gold)"; }}
+                                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)"; (e.currentTarget as HTMLElement).style.color = "var(--color-muted)"; }}
                               >
-                                <ShoppingCart size={11} /> Buy on {link.name}
+                                <ShoppingCart size={11} /> {link.name}
                               </a>
                             ))}
                           </div>

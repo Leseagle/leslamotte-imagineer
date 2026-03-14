@@ -1,6 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
-import { ShoppingCart, Star, Package, Mail, Bell } from "lucide-react";
+import { ShoppingCart, Star, Package, Mail, Bell, CreditCard, Loader2 } from "lucide-react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 const PRODUCTS = [
   {
@@ -16,7 +18,9 @@ const PRODUCTS = [
       "Suitable for ages 12 and up",
       "Finished size: approximately 12\" × 8\" × 9\"",
     ],
-    status: "notify", // "available" | "notify" | "coming-soon"
+    price: "$29.99",
+    stripeProductId: "christmas-cabin-kit",
+    status: "available", // "available" | "notify" | "coming-soon"
     badge: "New Christmas Product",
     category: "Holiday",
     notifyUrl: "mailto:les@leslamotte.com?subject=DIY Christmas Cabin Kit - Notify Me",
@@ -59,6 +63,40 @@ function useReveal() {
 function RevealSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useReveal();
   return <div ref={ref} className={`reveal-section ${className}`}>{children}</div>;
+}
+
+function BuyDirectButton({ productId, label = "Buy Direct" }: { productId: string; label?: string }) {
+  const [loading, setLoading] = useState(false);
+  const createCheckout = trpc.shop.createCheckout.useMutation();
+
+  const handleBuy = async () => {
+    setLoading(true);
+    try {
+      toast.info("Redirecting to secure checkout…");
+      const { url } = await createCheckout.mutateAsync({
+        productId,
+        origin: window.location.origin,
+        quantity: 1,
+      });
+      window.open(url, "_blank");
+    } catch (err) {
+      toast.error("Could not open checkout. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleBuy}
+      disabled={loading}
+      className="inline-flex items-center gap-2 px-6 py-3 rounded font-sans text-sm font-semibold tracking-wide transition-all duration-200 disabled:opacity-60"
+      style={{ background: "var(--color-cta)", color: "#fff" }}
+    >
+      {loading ? <Loader2 size={14} className="animate-spin" /> : <CreditCard size={14} />}
+      {loading ? "Opening Checkout…" : label}
+    </button>
+  );
 }
 
 export default function Shop() {
@@ -211,13 +249,28 @@ export default function Shop() {
                         </div>
                       </div>
                     ) : (
-                      <Link
-                        href="/contact"
-                        className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200 w-fit"
-                        style={{ background: "var(--color-cta)", color: "#fff" }}
-                      >
-                        <ShoppingCart size={14} /> Order Now
-                      </Link>
+                      <div>
+                        {/* Price */}
+                        <div className="flex items-baseline gap-2 mb-5">
+                          <span className="font-display text-3xl tracking-wider" style={{ color: "var(--color-gold)" }}>
+                            {product.price}
+                          </span>
+                          <span className="font-sans text-xs tracking-wide uppercase" style={{ color: "var(--color-muted)" }}>USD</span>
+                        </div>
+                        <div className="flex flex-wrap gap-3">
+                          <BuyDirectButton productId={product.stripeProductId} label="Buy Direct — Secure Checkout" />
+                          <Link
+                            href="/contact"
+                            className="inline-flex items-center gap-2 px-6 py-3 rounded border font-sans text-sm font-medium transition-all duration-200"
+                            style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
+                          >
+                            <Mail size={14} /> Ask a Question
+                          </Link>
+                        </div>
+                        <p className="font-sans text-xs mt-3" style={{ color: "var(--color-muted)" }}>
+                          Secure checkout powered by Stripe. Test card: 4242 4242 4242 4242
+                        </p>
+                      </div>
                     )}
                   </div>
                 </div>

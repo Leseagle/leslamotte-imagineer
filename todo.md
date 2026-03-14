@@ -221,3 +221,13 @@
 - [x] Display production types in AdminFilmInquiries detail modal and table row
 - [x] Update email notification to include production types
 - [x] Update vitest tests for production types (58 tests passing)
+
+## Stripe Integration (Round 24)
+- [ ] Scaffold Stripe via webdev_add_feature
+- [ ] Add STRIPE_SECRET_KEY and VITE_STRIPE_PUBLISHABLE_KEY secrets
+- [ ] Create Stripe checkout session tRPC procedure
+- [ ] Add Stripe webhook handler for order fulfillment
+- [ ] Wire Buy Now buttons on Shop page (DIY Christmas Cabin Kit)
+- [ ] Wire Buy Now buttons on Music Store page (albums/songs)
+- [ ] Add order success and cancel pages
+- [ ] Write vitest tests for checkout procedures

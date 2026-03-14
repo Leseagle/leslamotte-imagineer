@@ -1,4 +1,6 @@
 import { z } from "zod";
+import Stripe from "stripe";
+import { STRIPE_PRODUCTS } from "./stripeProducts";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
@@ -327,6 +329,61 @@ export const appRouter = router({
         await updateFilmInquiryNotes(input.id, input.notes.trim() || null);
         return { success: true };
       }),
+  }),
+
+  // ── Stripe Checkout ─────────────────────────────────────────────────────
+  shop: router({
+    createCheckout: publicProcedure
+      .input(z.object({
+        productId: z.string(),
+        origin: z.string().url(),
+        quantity: z.number().int().min(1).max(10).default(1),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const product = STRIPE_PRODUCTS[input.productId];
+        if (!product) throw new Error("Product not found");
+
+        const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" });
+
+        const session = await stripe.checkout.sessions.create({
+          mode: "payment",
+          line_items: [{
+            price_data: {
+              currency: product.currency,
+              unit_amount: product.priceInCents,
+              product_data: {
+                name: product.name,
+                description: product.description,
+              },
+            },
+            quantity: input.quantity,
+          }],
+          customer_email: ctx.user?.email ?? undefined,
+          client_reference_id: ctx.user?.id?.toString() ?? undefined,
+          metadata: {
+            product_id: product.id,
+            user_id: ctx.user?.id?.toString() ?? "guest",
+            customer_email: ctx.user?.email ?? "guest",
+            customer_name: ctx.user?.name ?? "guest",
+          },
+          allow_promotion_codes: true,
+          success_url: `${input.origin}/order-success?product=${encodeURIComponent(product.name)}`,
+          cancel_url: `${input.origin}${product.category === "music" ? "/music-store" : "/shop"}`,
+        });
+
+        return { url: session.url! };
+      }),
+
+    listProducts: publicProcedure.query(() => {
+      return Object.values(STRIPE_PRODUCTS).map((p) => ({
+        id: p.id,
+        name: p.name,
+        description: p.description,
+        priceInCents: p.priceInCents,
+        currency: p.currency,
+        category: p.category,
+      }));
+    }),
   }),
 });
 
