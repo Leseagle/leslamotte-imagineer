@@ -271,3 +271,13 @@
 - [x] Create client/public/sitemap.xml with all 16 public routes, priorities, and change frequencies
 - [x] Create client/public/robots.txt — allows all crawlers, blocks /admin/ and private routes, references sitemap
 - [x] Both files verified accessible at /sitemap.xml and /robots.txt
+
+## Performance Optimisation (Round 31)
+- [x] Route-level code splitting: all 25 pages now lazy-loaded with React.lazy + Suspense
+- [x] Vite manualChunks: bundle split into vendor-react, vendor-tiptap, vendor-radix, vendor-trpc, vendor-misc + per-page chunks
+- [x] Main bundle reduced from 1,671 KB to 126 KB (92% reduction for initial load)
+- [x] TipTap editor isolated to vendor-tiptap chunk (338 KB) — only loads on admin blog pages
+- [x] Hero background image preloaded via <link rel="preload"> in index.html
+- [x] CDN preconnect added for CloudFront asset delivery
+- [x] Google Fonts made non-render-blocking (media="print" onload swap pattern)
+- [x] 74 tests still passing

@@ -167,6 +167,38 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    // Increase warning threshold (we now split chunks)
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          // ── React core ──────────────────────────────────────────────────
+          if (id.includes("node_modules/react") || id.includes("node_modules/react-dom")) {
+            return "vendor-react";
+          }
+          // ── TipTap editor (admin-only, very heavy ~300 KB) ───────────────
+          if (id.includes("@tiptap") || id.includes("prosemirror")) {
+            return "vendor-tiptap";
+          }
+          // ── Recharts (chart library) ─────────────────────────────────────
+          if (id.includes("recharts") || id.includes("d3-")) {
+            return "vendor-charts";
+          }
+          // ── Radix UI primitives ──────────────────────────────────────────
+          if (id.includes("@radix-ui")) {
+            return "vendor-radix";
+          }
+          // ── tRPC + TanStack Query ────────────────────────────────────────
+          if (id.includes("@trpc") || id.includes("@tanstack")) {
+            return "vendor-trpc";
+          }
+          // ── Remaining node_modules ───────────────────────────────────────
+          if (id.includes("node_modules")) {
+            return "vendor-misc";
+          }
+        },
+      },
+    },
   },
   server: {
     host: true,
