@@ -123,7 +123,7 @@ function DeleteDialog({
             onClick={onConfirm}
             disabled={isPending}
             className="font-sans text-sm px-4 py-2 rounded-lg flex items-center gap-2 transition-opacity disabled:opacity-50"
-            style={{ background: "var(--color-secondary)", color: "#fff" }}
+            style={{ background: "oklch(0.38 0.12 10)", color: "#fff" }}
           >
             {isPending && <Loader2 size={14} className="animate-spin" />}
             Delete Post
@@ -212,7 +212,7 @@ export default function AdminBlog() {
       <div className="min-h-screen flex flex-col items-center justify-center gap-4" style={{ background: "var(--color-background)" }}>
         <Shield size={40} style={{ color: "var(--color-gold)" }} />
         <p className="font-sans" style={{ color: "var(--color-muted-foreground)" }}>Sign in to access the blog admin panel.</p>
-        <a href={getLoginUrl()} className="font-sans text-sm px-5 py-2 rounded-lg" style={{ background: "var(--color-secondary)", color: "#fff" }}>
+        <a href={getLoginUrl()} className="font-sans text-sm px-5 py-2 rounded-lg" style={{ background: "oklch(0.38 0.12 10)", color: "#fff" }}>
           Sign In
         </a>
       </div>
@@ -222,7 +222,7 @@ export default function AdminBlog() {
   if (user?.role !== "admin") {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4" style={{ background: "var(--color-background)" }}>
-        <Shield size={40} style={{ color: "#c0392b" }} />
+        <Shield size={40} style={{ color: "oklch(0.65 0.2 25)" }} />
         <p className="font-display text-2xl" style={{ color: "var(--color-foreground)" }}>Access Denied</p>
         <p className="font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>This page is restricted to administrators.</p>
         <Link href="/" className="font-sans text-sm" style={{ color: "var(--color-gold)" }}>← Back to site</Link>
@@ -248,7 +248,7 @@ export default function AdminBlog() {
           <Link
             href="/admin/blog/new"
             className="flex items-center gap-2 font-sans text-sm px-4 py-2 rounded-lg transition-opacity hover:opacity-90"
-            style={{ background: "var(--color-gold)", color: "var(--color-background)" }}
+            style={{ background: "var(--color-gold)", color: "oklch(0.06 0.004 60)" }}
           >
             <Plus size={15} /> New Post
           </Link>
@@ -258,9 +258,9 @@ export default function AdminBlog() {
       <div className="max-w-6xl mx-auto px-6 py-8 space-y-6">
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <StatCard icon={FileText} label="Total Posts" value={stats.total} color="var(--color-gold)" />
-          <StatCard icon={Eye} label="Published" value={stats.published} color="#27ae60" />
-          <StatCard icon={EyeOff} label="Drafts" value={stats.drafts} color="#4682c8" />
+          <StatCard icon={FileText} label="Total Posts" value={stats.total} color="oklch(0.82 0.1 75)" />
+          <StatCard icon={Eye} label="Published" value={stats.published} color="oklch(0.65 0.15 145)" />
+          <StatCard icon={EyeOff} label="Drafts" value={stats.drafts} color="oklch(0.65 0.1 220)" />
         </div>
 
         {/* Toolbar */}
@@ -290,9 +290,9 @@ export default function AdminBlog() {
                 onClick={() => setFilterStatus(status)}
                 className="font-sans text-xs px-3 py-1.5 rounded-full capitalize transition-colors"
                 style={{
-                  background: filterStatus === status ? "rgba(212,168,67,0.15)" : "transparent",
+                  background: filterStatus === status ? "oklch(0.82 0.1 75 / 0.15)" : "transparent",
                   color: filterStatus === status ? "var(--color-gold)" : "var(--color-muted-foreground)",
-                  border: filterStatus === status ? "1px solid rgba(212,168,67,0.3)" : "1px solid transparent",
+                  border: filterStatus === status ? "1px solid oklch(0.82 0.1 75 / 0.3)" : "1px solid transparent",
                 }}
               >
                 {status}
@@ -324,7 +324,7 @@ export default function AdminBlog() {
             ).map(({ label, field }) => (
               <div
                 key={label}
-                className={`flex items-center gap-1 ${field ? "cursor-pointer select-none hover:text-[color:var(--color-gold)]" : ""}`}
+                className={`flex items-center gap-1 ${field ? "cursor-pointer select-none hover:text-[oklch(0.82_0.1_75)]" : ""}`}
                 onClick={() => field && toggleSort(field)}
               >
                 {label}
@@ -345,7 +345,7 @@ export default function AdminBlog() {
                 {search ? "No posts match your search." : "No posts yet. Create your first post!"}
               </p>
               {!search && (
-                <Link href="/admin/blog/new" className="font-sans text-sm px-4 py-2 rounded-lg" style={{ background: "var(--color-gold)", color: "var(--color-background)" }}>
+                <Link href="/admin/blog/new" className="font-sans text-sm px-4 py-2 rounded-lg" style={{ background: "var(--color-gold)", color: "oklch(0.06 0.004 60)" }}>
                   + New Post
                 </Link>
               )}
@@ -358,7 +358,7 @@ export default function AdminBlog() {
                 style={{
                   gridTemplateColumns: "2.5fr 1fr 1.2fr 80px 100px",
                   borderBottom: i < displayedRows.length - 1 ? "1px solid var(--color-border)" : "none",
-                  background: i % 2 === 0 ? "transparent" : "rgba(18,17,16,0.5)",
+                  background: i % 2 === 0 ? "transparent" : "oklch(0.07 0.003 60 / 0.5)",
                 }}
               >
                 {/* Title */}
@@ -376,8 +376,8 @@ export default function AdminBlog() {
                   <span
                     className="font-sans text-xs px-2 py-0.5 rounded"
                     style={{
-                      background: "rgba(212,168,67,0.08)",
-                      border: "1px solid rgba(212,168,67,0.15)",
+                      background: "oklch(0.82 0.1 75 / 0.08)",
+                      border: "1px solid oklch(0.82 0.1 75 / 0.15)",
                       color: "var(--color-gold-dim)",
                     }}
                   >
@@ -395,9 +395,9 @@ export default function AdminBlog() {
                   <span
                     className="font-sans text-xs px-2 py-0.5 rounded"
                     style={{
-                      background: post.published ? "rgba(39,174,96,0.12)" : "rgba(70,130,200,0.12)",
-                      border: `1px solid ${post.published ? "rgba(39,174,96,0.3)" : "rgba(70,130,200,0.3)"}`,
-                      color: post.published ? "#27ae60" : "#4682c8",
+                      background: post.published ? "oklch(0.65 0.15 145 / 0.12)" : "oklch(0.65 0.1 220 / 0.12)",
+                      border: `1px solid ${post.published ? "oklch(0.65 0.15 145 / 0.3)" : "oklch(0.65 0.1 220 / 0.3)"}`,
+                      color: post.published ? "oklch(0.65 0.15 145)" : "oklch(0.65 0.1 220)",
                     }}
                   >
                     {post.published ? "Live" : "Draft"}
@@ -412,8 +412,8 @@ export default function AdminBlog() {
                     disabled={togglePublish.isPending}
                     className="p-1.5 rounded transition-colors hover:opacity-80 disabled:opacity-40"
                     style={{
-                      color: post.published ? "#c0392b" : "#27ae60",
-                      background: post.published ? "rgba(192,57,43,0.08)" : "rgba(39,174,96,0.08)",
+                      color: post.published ? "oklch(0.65 0.2 25)" : "oklch(0.65 0.15 145)",
+                      background: post.published ? "oklch(0.65 0.2 25 / 0.08)" : "oklch(0.65 0.15 145 / 0.08)",
                     }}
                     title={post.published ? "Unpublish" : "Publish"}
                   >
@@ -424,7 +424,7 @@ export default function AdminBlog() {
                   <Link
                     href={`/admin/blog/edit/${post.id}`}
                     className="p-1.5 rounded transition-colors hover:opacity-80"
-                    style={{ color: "var(--color-gold)", background: "rgba(212,168,67,0.08)" }}
+                    style={{ color: "var(--color-gold)", background: "oklch(0.82 0.1 75 / 0.08)" }}
                     title="Edit post"
                   >
                     <PenSquare size={14} />
@@ -434,7 +434,7 @@ export default function AdminBlog() {
                   <button
                     onClick={() => setDeleteTarget(post)}
                     className="p-1.5 rounded transition-colors hover:opacity-80"
-                    style={{ color: "#c0392b", background: "rgba(192,57,43,0.08)" }}
+                    style={{ color: "oklch(0.65 0.2 25)", background: "oklch(0.65 0.2 25 / 0.08)" }}
                     title="Delete post"
                   >
                     <Trash2 size={14} />

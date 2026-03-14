@@ -15,17 +15,6 @@ const NAV_LINKS = [
   { label: "Members",     href: "/members" },
 ];
 
-// CSS-variable-based class helpers — no inline oklch, safe in all browsers
-const navLinkClass = (isActive: boolean) =>
-  `relative px-3 py-2 font-sans text-sm font-medium tracking-wide transition-colors duration-200 ${
-    isActive ? "nav-link-active" : "nav-link-idle"
-  }`;
-
-const mobileNavLinkClass = (isActive: boolean) =>
-  `block px-3 py-3 font-sans text-sm font-medium tracking-wide rounded transition-colors ${
-    isActive ? "nav-link-active nav-link-active-bg" : "nav-link-idle nav-link-idle-hover"
-  }`;
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -61,23 +50,25 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group shrink-0">
           <div
-            className="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300 nav-logo-glow"
+            className="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300 group-hover:shadow-[0_0_16px_oklch(0.82_0.1_75/0.5)]"
             style={{ borderColor: "var(--color-gold)" }}
           >
-            {/* Vitruvian Man SVG logo — hex colours for universal SVG attribute support */}
+            {/* Vitruvian Man SVG logo */}
             <svg
               viewBox="0 0 40 40"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               className="w-7 h-7"
             >
-              <circle cx="20" cy="8" r="3" stroke="#d4a843" strokeWidth="1.2" fill="none"/>
-              <line x1="20" y1="11" x2="20" y2="26" stroke="#d4a843" strokeWidth="1.2"/>
-              <line x1="11" y1="16" x2="29" y2="16" stroke="#d4a843" strokeWidth="1.2"/>
-              <line x1="20" y1="26" x2="13" y2="36" stroke="#d4a843" strokeWidth="1.2"/>
-              <line x1="20" y1="26" x2="27" y2="36" stroke="#d4a843" strokeWidth="1.2"/>
-              <line x1="11" y1="14" x2="20" y2="18" stroke="#d4a843" strokeWidth="0.8" opacity="0.5"/>
-              <line x1="29" y1="14" x2="20" y2="18" stroke="#d4a843" strokeWidth="0.8" opacity="0.5"/>
+              {/* Simplified Vitruvian-style figure */}
+              <circle cx="20" cy="8" r="3" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2" fill="none"/>
+              <line x1="20" y1="11" x2="20" y2="26" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
+              <line x1="11" y1="16" x2="29" y2="16" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
+              <line x1="20" y1="26" x2="13" y2="36" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
+              <line x1="20" y1="26" x2="27" y2="36" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
+              {/* Diagonal arms */}
+              <line x1="11" y1="14" x2="20" y2="18" stroke="oklch(0.82 0.1 75)" strokeWidth="0.8" opacity="0.5"/>
+              <line x1="29" y1="14" x2="20" y2="18" stroke="oklch(0.82 0.1 75)" strokeWidth="0.8" opacity="0.5"/>
             </svg>
           </div>
           <div className="hidden sm:block">
@@ -102,7 +93,13 @@ export default function Navbar() {
             <li ref={adminRef} className="relative">
               <button
                 onClick={() => setAdminOpen((o) => !o)}
-                className={`${navLinkClass(location.startsWith("/admin"))} flex items-center gap-1.5`}
+                className={`
+                  relative px-3 py-2 font-sans text-sm font-medium tracking-wide transition-colors duration-200 flex items-center gap-1.5
+                  ${location.startsWith("/admin")
+                    ? "text-[oklch(0.82_0.1_75)]"
+                    : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)]"
+                  }
+                `}
               >
                 <Shield size={13} />
                 Admin
@@ -116,7 +113,12 @@ export default function Navbar() {
               </button>
               {adminOpen && (
                 <div
-                  className="absolute top-full left-0 mt-1 w-52 rounded border py-1 z-50 nav-dropdown"
+                  className="absolute top-full left-0 mt-1 w-52 rounded border py-1 z-50"
+                  style={{
+                    background: "oklch(0.09 0.005 60)",
+                    borderColor: "var(--color-border)",
+                    boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
+                  }}
                 >
                   <Link
                     href="/admin/subscribers"
@@ -170,7 +172,16 @@ export default function Navbar() {
             const isActive = location === link.href;
             return (
               <li key={link.href}>
-                <Link href={link.href} className={navLinkClass(isActive)}>
+                <Link
+                  href={link.href}
+                  className={`
+                    relative px-3 py-2 font-sans text-sm font-medium tracking-wide transition-colors duration-200
+                    ${isActive
+                      ? "text-[oklch(0.82_0.1_75)]"
+                      : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)]"
+                    }
+                  `}
+                >
                   {link.label}
                   {isActive && (
                     <span
@@ -186,7 +197,13 @@ export default function Navbar() {
             <li>
               <Link
                 href="/orders"
-                className={`${navLinkClass(location === "/orders")} flex items-center gap-1.5`}
+                className={`
+                  relative px-3 py-2 font-sans text-sm font-medium tracking-wide transition-colors duration-200 flex items-center gap-1.5
+                  ${location === "/orders"
+                    ? "text-[oklch(0.82_0.1_75)]"
+                    : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)]"
+                  }
+                `}
               >
                 <ShoppingBag size={13} />
                 Orders
@@ -215,15 +232,25 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {menuOpen && (
         <div
-          className="lg:hidden border-t nav-mobile-menu"
-          style={{ borderColor: "var(--color-border)" }}
+          className="lg:hidden border-t"
+          style={{
+            background: "oklch(0.06 0.004 60 / 0.98)",
+            borderColor: "var(--color-border)",
+            backdropFilter: "blur(12px)",
+          }}
         >
           <ul className="container py-4 flex flex-col gap-1">
             {isAdmin && (
               <li>
                 <Link
                   href="/admin/subscribers"
-                  className={`flex items-center gap-2 ${mobileNavLinkClass(location === "/admin/subscribers")}`}
+                  className={`
+                    flex items-center gap-2 px-3 py-3 font-sans text-sm font-medium tracking-wide rounded transition-colors
+                    ${location === "/admin/subscribers"
+                      ? "text-[oklch(0.82_0.1_75)] bg-[oklch(0.82_0.1_75/0.08)]"
+                      : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)] hover:bg-[oklch(1_0_0/0.04)]"
+                    }
+                  `}
                 >
                   <Shield size={14} /> Admin
                 </Link>
@@ -233,7 +260,16 @@ export default function Navbar() {
               const isActive = location === link.href;
               return (
                 <li key={link.href}>
-                  <Link href={link.href} className={mobileNavLinkClass(isActive)}>
+                  <Link
+                    href={link.href}
+                    className={`
+                      block px-3 py-3 font-sans text-sm font-medium tracking-wide rounded transition-colors
+                      ${isActive
+                        ? "text-[oklch(0.82_0.1_75)] bg-[oklch(0.82_0.1_75/0.08)]"
+                        : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)] hover:bg-[oklch(1_0_0/0.04)]"
+                      }
+                    `}
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -243,7 +279,13 @@ export default function Navbar() {
               <li>
                 <Link
                   href="/orders"
-                  className={`flex items-center gap-2 ${mobileNavLinkClass(location === "/orders")}`}
+                  className={`
+                    flex items-center gap-2 px-3 py-3 font-sans text-sm font-medium tracking-wide rounded transition-colors
+                    ${location === "/orders"
+                      ? "text-[oklch(0.82_0.1_75)] bg-[oklch(0.82_0.1_75/0.08)]"
+                      : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)] hover:bg-[oklch(1_0_0/0.04)]"
+                    }
+                  `}
                 >
                   <ShoppingBag size={14} /> My Orders
                 </Link>

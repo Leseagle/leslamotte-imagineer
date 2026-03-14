@@ -105,7 +105,7 @@ export default function Portfolio() {
         className="py-20 text-center relative overflow-hidden"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,67,0.05) 0%, transparent 70%), #121110",
+            "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.05) 0%, transparent 70%), oklch(0.07 0.004 60)",
           borderBottom: "1px solid var(--color-border)",
         }}
       >
@@ -132,7 +132,7 @@ export default function Portfolio() {
       <section
         className="py-8 border-b sticky top-20 z-10"
         style={{
-          background: "rgba(14,13,11,0.95)",
+          background: "oklch(0.06 0.004 60 / 0.95)",
           borderColor: "var(--color-border)",
           backdropFilter: "blur(12px)",
         }}
@@ -145,15 +145,15 @@ export default function Portfolio() {
                 onClick={() => setActiveCategory(cat)}
                 className={`font-sans text-sm px-4 py-2 rounded transition-all duration-200 ${
                   activeCategory === cat
-                    ? "text-[color:var(--color-background)]"
-                    : "hover:border-[color:rgba(212,168,67,0.5)]"
+                    ? "text-[oklch(0.06_0.004_60)]"
+                    : "hover:border-[oklch(0.82_0.1_75/0.5)]"
                 }`}
                 style={
                   activeCategory === cat
                     ? {
                         background: "var(--color-gold)",
                         border: "1px solid var(--color-gold)",
-                        color: "var(--color-background)",
+                        color: "oklch(0.06 0.004 60)",
                       }
                     : {
                         background: "transparent",
@@ -185,15 +185,15 @@ export default function Portfolio() {
                     className="h-44 flex items-center justify-center relative overflow-hidden"
                     style={{
                       background:
-                        "linear-gradient(135deg, #181614 0%, #201e1a 100%)",
+                        "linear-gradient(135deg, oklch(0.1 0.004 60) 0%, oklch(0.13 0.007 60) 100%)",
                       borderBottom: "1px solid var(--color-border)",
                     }}
                   >
                     <div
                       className="w-16 h-16 rounded-full flex items-center justify-center"
                       style={{
-                        background: "rgba(212,168,67,0.08)",
-                        border: "1px solid rgba(212,168,67,0.25)",
+                        background: "oklch(0.82 0.1 75 / 0.08)",
+                        border: "1px solid oklch(0.82 0.1 75 / 0.25)",
                       }}
                     >
                       <Icon size={28} style={{ color: "var(--color-gold)" }} />
@@ -202,7 +202,7 @@ export default function Portfolio() {
                     <div
                       className="absolute top-3 right-3 font-sans text-xs px-2 py-1 rounded"
                       style={{
-                        background: "rgba(14,13,11,0.8)",
+                        background: "oklch(0.06 0.004 60 / 0.8)",
                         color: "var(--color-gold-dim)",
                         border: "1px solid var(--color-border)",
                       }}
@@ -259,7 +259,7 @@ export default function Portfolio() {
       <section
         className="py-16 text-center reveal"
         style={{
-          background: "#121110",
+          background: "oklch(0.07 0.004 60)",
           borderTop: "1px solid var(--color-border)",
         }}
       >

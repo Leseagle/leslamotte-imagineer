@@ -123,12 +123,12 @@ const PLATFORMS = [
 ];
 
 const CATEGORY_COLORS: Record<string, string> = {
-  "Motivation": "var(--color-gold)",
-  "Faith & Creativity": "#5b8dd9",
-  "SolarTrek": "#2ecc71",
-  "Publishing": "#d4756a",
-  "Entrepreneurship": "#4db8c8",
-  "Q&A": "var(--color-gold)",
+  "Motivation": "oklch(0.82 0.1 75)",
+  "Faith & Creativity": "oklch(0.7 0.1 260)",
+  "SolarTrek": "oklch(0.7 0.12 150)",
+  "Publishing": "oklch(0.75 0.1 10)",
+  "Entrepreneurship": "oklch(0.75 0.08 200)",
+  "Q&A": "oklch(0.82 0.1 75)",
 };
 
 // Fallback RGB colors for Safari < 16.4
@@ -166,7 +166,7 @@ function RevealSection({ children, className = "" }: { children: React.ReactNode
 }
 
 function EpisodeCard({ ep }: { ep: typeof EPISODES[0] }) {
-  const categoryColor = CATEGORY_COLORS[ep.category] ?? "var(--color-gold)";
+  const categoryColor = CATEGORY_COLORS[ep.category] ?? "oklch(0.82 0.1 75)";
   const categoryColorRgb = CATEGORY_COLORS_RGB[ep.category] ?? "#d4a843";
 
   return (

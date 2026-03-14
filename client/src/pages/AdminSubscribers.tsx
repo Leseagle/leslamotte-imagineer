@@ -97,8 +97,8 @@ function StatCard({
       <div
         className="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
         style={{
-          background: accent ? `${accent}18` : "rgba(212,168,67,0.1)",
-          border: `1px solid ${accent ?? "rgba(212,168,67,0.3)"}`,
+          background: accent ? `${accent}18` : "oklch(0.82 0.1 75 / 0.1)",
+          border: `1px solid ${accent ?? "oklch(0.82 0.1 75 / 0.3)"}`,
         }}
       >
         <Icon size={20} style={{ color: accent ?? "var(--color-gold)" }} />
@@ -238,7 +238,7 @@ export default function AdminSubscribers() {
         style={{ background: "var(--color-background)" }}
       >
         <div className="text-center max-w-sm">
-          <AlertCircle size={40} className="mx-auto mb-4" style={{ color: "#c0392b" }} />
+          <AlertCircle size={40} className="mx-auto mb-4" style={{ color: "oklch(0.65 0.2 25)" }} />
           <h2 className="font-display text-2xl mb-3" style={{ color: "var(--color-foreground)" }}>
             ACCESS DENIED
           </h2>
@@ -261,7 +261,7 @@ export default function AdminSubscribers() {
         className="py-10 border-b"
         style={{
           background:
-            "linear-gradient(135deg, var(--color-card) 0%, #121110 100%)",
+            "linear-gradient(135deg, oklch(0.09 0.005 60) 0%, oklch(0.07 0.004 60) 100%)",
           borderColor: "var(--color-border)",
         }}
       >
@@ -318,19 +318,19 @@ export default function AdminSubscribers() {
             icon={UserCheck}
             label="Active"
             value={statsLoading ? "—" : (stats?.active ?? 0)}
-            accent="#27ae60"
+            accent="oklch(0.65 0.15 145)"
           />
           <StatCard
             icon={UserX}
             label="Inactive"
             value={statsLoading ? "—" : (stats?.inactive ?? 0)}
-            accent="#c0392b"
+            accent="oklch(0.65 0.2 25)"
           />
           <StatCard
             icon={TrendingUp}
             label="This Month"
             value={statsLoading ? "—" : (stats?.thisMonth ?? 0)}
-            accent="#5b8dd9"
+            accent="oklch(0.7 0.15 220)"
           />
         </div>
 
@@ -355,7 +355,7 @@ export default function AdminSubscribers() {
                 color: "var(--color-foreground)",
               }}
               onFocus={(e) => {
-                e.currentTarget.style.borderColor = "rgba(212,168,67,0.5)";
+                e.currentTarget.style.borderColor = "oklch(0.82 0.1 75 / 0.5)";
               }}
               onBlur={(e) => {
                 e.currentTarget.style.borderColor = "var(--color-border)";
@@ -371,9 +371,9 @@ export default function AdminSubscribers() {
                 onClick={() => setFilterStatus(status)}
                 className="px-3 py-1.5 rounded font-sans text-xs font-medium capitalize transition-all"
                 style={{
-                  background: filterStatus === status ? "rgba(212,168,67,0.15)" : "transparent",
+                  background: filterStatus === status ? "oklch(0.82 0.1 75 / 0.15)" : "transparent",
                   color: filterStatus === status ? "var(--color-gold)" : "var(--color-muted-foreground)",
-                  border: filterStatus === status ? "1px solid rgba(212,168,67,0.3)" : "1px solid transparent",
+                  border: filterStatus === status ? "1px solid oklch(0.82 0.1 75 / 0.3)" : "1px solid transparent",
                 }}
               >
                 {status}
@@ -396,7 +396,7 @@ export default function AdminSubscribers() {
             className="grid font-sans text-xs font-semibold tracking-widest uppercase px-4 py-3"
             style={{
               gridTemplateColumns: "2fr 1.2fr 1fr 1.2fr 80px 80px",
-              background: "#141210",
+              background: "oklch(0.08 0.004 60)",
               borderBottom: "1px solid var(--color-border)",
               color: "var(--color-muted-foreground)",
             }}
@@ -414,7 +414,7 @@ export default function AdminSubscribers() {
             ).map(({ label, field }) => (
               <div
                 key={label}
-                className={`flex items-center gap-1 ${field ? "cursor-pointer select-none hover:text-[color:var(--color-gold)]" : ""}`}
+                className={`flex items-center gap-1 ${field ? "cursor-pointer select-none hover:text-[oklch(0.82_0.1_75)]" : ""}`}
                 onClick={() => field && toggleSort(field)}
               >
                 {label}
@@ -444,7 +444,7 @@ export default function AdminSubscribers() {
                   gridTemplateColumns: "2fr 1.2fr 1fr 1.2fr 80px 80px 80px",
                   borderBottom:
                     i < displayedRows.length - 1 ? "1px solid var(--color-border)" : "none",
-                  background: i % 2 === 0 ? "transparent" : "rgba(18,17,16,0.5)",
+                  background: i % 2 === 0 ? "transparent" : "oklch(0.07 0.003 60 / 0.5)",
                   opacity: sub.active ? 1 : 0.55,
                 }}
               >
@@ -470,8 +470,8 @@ export default function AdminSubscribers() {
                   <span
                     className="font-sans text-xs px-2 py-0.5 rounded"
                     style={{
-                      background: "rgba(212,168,67,0.08)",
-                      border: "1px solid rgba(212,168,67,0.15)",
+                      background: "oklch(0.82 0.1 75 / 0.08)",
+                      border: "1px solid oklch(0.82 0.1 75 / 0.15)",
                       color: "var(--color-gold-dim)",
                     }}
                   >
@@ -494,10 +494,10 @@ export default function AdminSubscribers() {
                     className="font-sans text-xs px-2 py-0.5 rounded"
                     style={{
                       background: sub.active
-                        ? "rgba(39,174,96,0.12)"
-                        : "rgba(192,57,43,0.12)",
-                      border: `1px solid ${sub.active ? "rgba(39,174,96,0.3)" : "rgba(192,57,43,0.3)"}`,
-                      color: sub.active ? "#27ae60" : "#c0392b",
+                        ? "oklch(0.65 0.15 145 / 0.12)"
+                        : "oklch(0.65 0.2 25 / 0.12)",
+                      border: `1px solid ${sub.active ? "oklch(0.65 0.15 145 / 0.3)" : "oklch(0.65 0.2 25 / 0.3)"}`,
+                      color: sub.active ? "oklch(0.65 0.15 145)" : "oklch(0.65 0.2 25)",
                     }}
                   >
                     {sub.active ? "Active" : "Inactive"}
@@ -510,9 +510,9 @@ export default function AdminSubscribers() {
                     className="font-sans text-xs px-2 py-0.5 rounded"
                     style={{
                       background: sub.marketingConsent
-                        ? "rgba(212,168,67,0.1)"
-                        : "rgba(120,118,114,0.15)",
-                      border: `1px solid ${sub.marketingConsent ? "rgba(212,168,67,0.3)" : "rgba(120,118,114,0.2)"}`,
+                        ? "oklch(0.82 0.1 75 / 0.1)"
+                        : "oklch(0.5 0.004 60 / 0.15)",
+                      border: `1px solid ${sub.marketingConsent ? "oklch(0.82 0.1 75 / 0.3)" : "oklch(0.5 0.004 60 / 0.2)"}`,
                       color: sub.marketingConsent ? "var(--color-gold)" : "var(--color-muted-foreground)",
                     }}
                     title={sub.marketingConsent ? "Opted in to marketing emails" : "Has not opted in to marketing emails"}
@@ -532,7 +532,7 @@ export default function AdminSubscribers() {
                     disabled={deactivate.isPending || reactivate.isPending}
                     className="flex items-center gap-1 font-sans text-xs transition-colors disabled:opacity-40"
                     style={{
-                      color: sub.active ? "#c0392b" : "#27ae60",
+                      color: sub.active ? "oklch(0.65 0.2 25)" : "oklch(0.65 0.15 145)",
                     }}
                     title={sub.active ? "Deactivate subscriber" : "Reactivate subscriber"}
                   >

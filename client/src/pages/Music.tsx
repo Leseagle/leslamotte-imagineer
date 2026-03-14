@@ -68,7 +68,7 @@ export default function Music() {
         className="py-20 text-center relative overflow-hidden"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(107,26,36,0.08) 0%, transparent 70%), #121110",
+            "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.38 0.12 10 / 0.08) 0%, transparent 70%), oklch(0.07 0.004 60)",
           borderBottom: "1px solid var(--color-border)",
         }}
       >
@@ -99,9 +99,9 @@ export default function Music() {
               <div
                 className="aspect-square rounded-xl flex items-center justify-center max-w-sm mx-auto w-full relative"
                 style={{
-                  background: "linear-gradient(135deg, #181614 0%, #221f1b 100%)",
-                  border: "1px solid rgba(212,168,67,0.3)",
-                  boxShadow: "0 0 60px rgba(212,168,67,0.1)",
+                  background: "linear-gradient(135deg, oklch(0.1 0.004 60) 0%, oklch(0.14 0.008 60) 100%)",
+                  border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+                  boxShadow: "0 0 60px oklch(0.82 0.1 75 / 0.1)",
                 }}
               >
                 {/* Decorative corner accents */}
@@ -132,7 +132,7 @@ export default function Music() {
                   </div>
                   <div className="mt-4 flex justify-center gap-1">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={14} fill="var(--color-gold)" style={{ color: "var(--color-gold)" }} />
+                      <Star key={i} size={14} fill="oklch(0.82 0.1 75)" style={{ color: "var(--color-gold)" }} />
                     ))}
                   </div>
                   <div className="gold-badge mt-4 inline-block">9 Award-Winning Songs</div>
@@ -185,7 +185,7 @@ export default function Music() {
       <section
         className="py-16"
         style={{
-          background: "#121110",
+          background: "oklch(0.07 0.004 60)",
           borderTop: "1px solid var(--color-border)",
           borderBottom: "1px solid var(--color-border)",
         }}
@@ -252,8 +252,8 @@ export default function Music() {
                   <div
                     className="w-12 h-12 rounded-full flex items-center justify-center shrink-0"
                     style={{
-                      background: "rgba(212,168,67,0.1)",
-                      border: "1px solid rgba(212,168,67,0.3)",
+                      background: "oklch(0.82 0.1 75 / 0.1)",
+                      border: "1px solid oklch(0.82 0.1 75 / 0.3)",
                     }}
                   >
                     <Award size={22} style={{ color: "var(--color-gold)" }} />
@@ -292,7 +292,7 @@ export default function Music() {
       <section
         className="py-16 reveal"
         style={{
-          background: "#121110",
+          background: "oklch(0.07 0.004 60)",
           borderTop: "1px solid var(--color-border)",
         }}
       >
