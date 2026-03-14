@@ -281,3 +281,6 @@
 - [x] CDN preconnect added for CloudFront asset delivery
 - [x] Google Fonts made non-render-blocking (media="print" onload swap pattern)
 - [x] 74 tests still passing
+
+## Vite HMR Fix (Round 32)
+- [x] Configure Vite HMR clientPort/protocol to suppress WebSocket connection error in Manus proxy environment

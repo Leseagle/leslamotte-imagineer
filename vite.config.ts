@@ -202,6 +202,14 @@ export default defineConfig({
   },
   server: {
     host: true,
+    hmr: {
+      // Disable HMR WebSocket over the Manus proxy tunnel to suppress
+      // the "failed to connect to websocket" console error. The proxy
+      // does not forward WebSocket upgrade requests on the same port,
+      // so HMR cannot work here; a full page refresh is used instead.
+      clientPort: 443,
+      protocol: "wss",
+    },
     allowedHosts: [
       ".manuspre.computer",
       ".manus.computer",
