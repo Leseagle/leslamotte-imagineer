@@ -95,6 +95,11 @@ export default function Home() {
   const statsRef = useRef<HTMLDivElement | null>(null);
   const [statsActive, setStatsActive] = useState(false);
 
+  // Set page title for SEO
+  useEffect(() => {
+    document.title = "Les LaMotte — Speaker, Author & Imagineer";
+  }, []);
+
   // Reveal-on-scroll for general sections
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>(
