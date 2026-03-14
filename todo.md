@@ -292,3 +292,9 @@
 - [x] CSS variables already had hex fallbacks in :root + @supports (color: oklch) pattern
 - [x] backdrop-filter already had -webkit- prefix; aspect-ratio already had @supports fallback
 - [x] 74 tests passing, 0 TypeScript errors, production build clean
+
+## SEO — Title & Heading Fixes (Round 34)
+- [x] Install react-helmet-async and add HelmetProvider to main.tsx
+- [x] Add Helmet to Home.tsx with extended title (56 chars, within 30–60 target): "Les LaMotte — Motivational Speaker, Author & Imagineer"
+- [x] Confirmed H1 ("LES LAMOTTE") and H2 ("SPEAKER · AUTHOR · DESIGNER · IMAGINEER") already exist in Home.tsx
+- [x] Removed redundant useEffect document.title in favour of Helmet

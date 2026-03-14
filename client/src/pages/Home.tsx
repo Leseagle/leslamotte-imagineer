@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
+import { Helmet } from "react-helmet-async";
 import { ArrowRight, BookOpen, Music, Zap, Award, Star } from "lucide-react";
 import { useCountUp } from "@/hooks/useCountUp";
 
@@ -95,10 +96,7 @@ export default function Home() {
   const statsRef = useRef<HTMLDivElement | null>(null);
   const [statsActive, setStatsActive] = useState(false);
 
-  // Set page title for SEO
-  useEffect(() => {
-    document.title = "Les LaMotte — Speaker, Author & Imagineer";
-  }, []);
+
 
   // Reveal-on-scroll for general sections
   useEffect(() => {
@@ -136,6 +134,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
+      <Helmet>
+        <title>Les LaMotte — Motivational Speaker, Author &amp; Imagineer</title>
+        <meta name="description" content="Les LaMotte — speaker, author, and Imagineer. Explore his books, music, SolarTrek program, and film work." />
+      </Helmet>
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section
         className="relative min-h-screen flex items-center film-grain"
