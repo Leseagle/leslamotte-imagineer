@@ -9,6 +9,7 @@ const FOOTER_LINKS = [
   { label: "Q&A Radio",      href: "/radio" },
   { label: "Portfolio",      href: "/portfolio" },
   { label: "SolarTrek",      href: "/solartrek" },
+  { label: "Film",           href: "/film" },
   { label: "Shop",           href: "/shop" },
   { label: "Blog",           href: "/blog" },
   { label: "Speaking",       href: "/speaking" },

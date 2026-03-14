@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "SolarTrek",      href: "/solartrek" },
   { label: "Q&A Radio",      href: "/radio" },
   { label: "Blog",           href: "/blog" },
+  { label: "Film",           href: "/film" },
   { label: "Shop",           href: "/shop" },
   { label: "Speaking",       href: "/speaking" },
   { label: "Contact",        href: "/contact" },

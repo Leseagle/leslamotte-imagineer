@@ -175,3 +175,9 @@
 - [x] Add Admin Blog link to admin dropdown in Navbar
 - [x] Wire all routes in App.tsx
 - [x] Add TipTap prose styles to index.css
+
+## Film Page (Round 17)
+- [x] Build Film page (/film) with on-brand dark design
+- [x] Add Film link to navbar
+- [x] Add Film link to footer
+- [x] Wire /film route in App.tsx

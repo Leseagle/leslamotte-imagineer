@@ -1,0 +1,471 @@
+import { useEffect, useRef, useState } from "react";
+import { Film as FilmIcon, Play, Award, Clapperboard, ExternalLink, ChevronRight, Star, Users, Camera } from "lucide-react";
+
+// ── Scroll-reveal hook (inline for isolation) ──────────────────────────────
+function useReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) { setVisible(true); return; }
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } }, { threshold: 0.12 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return { ref, visible };
+}
+
+// ── Data ───────────────────────────────────────────────────────────────────
+const FEATURED_FILM = {
+  title: "Sonrise: A New Tomorrow",
+  year: "2023",
+  role: "Executive Producer",
+  genre: "Inspirational Drama",
+  runtime: "92 min",
+  logline:
+    "A sweeping inspirational drama that follows the journey of a community rediscovering hope, faith, and the courage to imagine a better tomorrow — brought to life through Les LaMotte's vision as Executive Producer.",
+  description:
+    "Sonrise: A New Tomorrow is the flagship film project from Les LaMotte, blending cinematic storytelling with the motivational spirit that has defined his career across music, literature, and design. The film explores themes of resilience, creativity, and the transformative power of believing in what is possible.",
+  imdbUrl: "https://www.imdb.com/name/nm3527984/",
+  youtubeId: null,
+};
+
+const FILM_CREDITS = [
+  {
+    title: "Sonrise: A New Tomorrow",
+    year: "2023",
+    role: "Executive Producer",
+    genre: "Inspirational Drama",
+    status: "Completed",
+    description:
+      "A feature-length inspirational drama exploring themes of hope, community, and the courage to dream. Les served as Executive Producer, overseeing the full production from concept to completion.",
+  },
+  {
+    title: "Imagineer Your Future",
+    year: "2022",
+    role: "Executive Producer / Director",
+    genre: "Motivational Documentary",
+    status: "Completed",
+    description:
+      "A motivational documentary short that distills Les's philosophy of imagineering — the art of combining imagination with engineering to create real-world results. Features interviews, music, and original design work.",
+  },
+  {
+    title: "SolarTrek: The Journey",
+    year: "2021",
+    role: "Executive Producer",
+    genre: "Documentary",
+    status: "Completed",
+    description:
+      "A documentary following the SolarTrek initiative, capturing the workshops, community impact, and the inspiring stories of participants who built their own solar energy systems.",
+  },
+  {
+    title: "The Walt Disney Legacy",
+    year: "2019",
+    role: "Industrial Film Consultant",
+    genre: "Industrial / Corporate",
+    status: "Completed",
+    description:
+      "Contributed as a creative consultant on major industrial film projects connected to the Walt Disney theme park legacy, drawing on decades of experience in design and creative production.",
+  },
+  {
+    title: "4th of July Celebration",
+    year: "2021",
+    role: "Director / Producer",
+    genre: "Event Film",
+    status: "Completed",
+    description:
+      "A high-definition 1080p event film capturing a patriotic 4th of July celebration, showcasing Les's versatility as a filmmaker and his commitment to documenting community moments.",
+  },
+  {
+    title: "Akademia Executive Award Reel",
+    year: "2019",
+    role: "Producer",
+    genre: "Award Reel",
+    status: "Completed",
+    description:
+      "A professionally produced award reel celebrating Les LaMotte's Akademia Executive Award recognition as a Singer-Songwriter, combining performance footage with biographical narrative.",
+  },
+];
+
+const PRODUCTION_SERVICES = [
+  {
+    icon: Clapperboard,
+    title: "Executive Production",
+    description:
+      "Full executive production oversight for feature films, documentaries, and industrial films — from development through distribution.",
+  },
+  {
+    icon: Camera,
+    title: "Industrial Film",
+    description:
+      "Corporate and industrial film production with decades of experience working alongside major brands and theme park projects.",
+  },
+  {
+    icon: FilmIcon,
+    title: "Documentary Production",
+    description:
+      "Compelling documentary storytelling that captures real human journeys, community impact, and inspirational narratives.",
+  },
+  {
+    icon: Users,
+    title: "Creative Consulting",
+    description:
+      "Strategic creative consulting for film and video projects, bringing a unique cross-disciplinary perspective from music, design, and literature.",
+  },
+];
+
+const STATS = [
+  { value: "20+", label: "Years in Film" },
+  { value: "10+", label: "Productions" },
+  { value: "3", label: "Award Wins" },
+  { value: "4", label: "Genres" },
+];
+
+// ── Component ──────────────────────────────────────────────────────────────
+export default function Film() {
+  const heroReveal = useReveal();
+  const creditsReveal = useReveal();
+  const servicesReveal = useReveal();
+  const statsReveal = useReveal();
+  const ctaReveal = useReveal();
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0a] text-white">
+
+      {/* ── Hero ─────────────────────────────────────────────────────────── */}
+      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+        {/* Background gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#1a0a00] via-[#0a0a0a] to-[#0a0a12]" />
+        {/* Film grain overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.04] pointer-events-none"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E")`,
+            backgroundSize: "256px 256px",
+          }}
+        />
+        {/* Decorative film strip lines */}
+        <div className="absolute left-0 top-0 bottom-0 w-12 flex flex-col justify-around opacity-10">
+          {Array.from({ length: 20 }).map((_, i) => (
+            <div key={i} className="h-6 mx-2 bg-[#c9a84c] rounded-sm" />
+          ))}
+        </div>
+        <div className="absolute right-0 top-0 bottom-0 w-12 flex flex-col justify-around opacity-10">
+          {Array.from({ length: 20 }).map((_, i) => (
+            <div key={i} className="h-6 mx-2 bg-[#c9a84c] rounded-sm" />
+          ))}
+        </div>
+
+        <div
+          ref={heroReveal.ref}
+          className="relative z-10 text-center px-6 max-w-4xl mx-auto"
+          style={{
+            opacity: heroReveal.visible ? 1 : 0,
+            transform: heroReveal.visible ? "translateY(0)" : "translateY(32px)",
+            transition: "opacity 0.9s ease, transform 0.9s ease",
+          }}
+        >
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 border border-[#c9a84c]/40 text-[#c9a84c] text-xs tracking-[0.2em] uppercase px-4 py-2 rounded-full mb-8">
+            <FilmIcon size={12} />
+            Executive Producer · Filmmaker · Creative Visionary
+          </div>
+
+          <h1
+            className="font-display uppercase text-white leading-none mb-6"
+            style={{ fontSize: "clamp(3.5rem, 10vw, 8rem)", letterSpacing: "-0.02em" }}
+          >
+            Film &amp;{" "}
+            <span className="text-[#c9a84c]">Cinema</span>
+          </h1>
+
+          <p className="font-serif italic text-xl md:text-2xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
+            "Storytelling is the most powerful tool we have — film gives that story a heartbeat."
+          </p>
+
+          <div className="flex flex-wrap gap-4 justify-center">
+            <a
+              href={FEATURED_FILM.imdbUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#c9a84c] text-[#0a0a0a] font-semibold text-sm tracking-widest uppercase px-8 py-4 hover:bg-[#e0be6e] transition-colors"
+            >
+              <ExternalLink size={16} />
+              View on IMDb
+            </a>
+            <a
+              href="#credits"
+              className="inline-flex items-center gap-2 border border-[#c9a84c]/50 text-[#c9a84c] font-semibold text-sm tracking-widest uppercase px-8 py-4 hover:border-[#c9a84c] hover:bg-[#c9a84c]/10 transition-colors"
+            >
+              Film Credits
+              <ChevronRight size={16} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Stats Bar ────────────────────────────────────────────────────── */}
+      <section
+        ref={statsReveal.ref}
+        className="border-y border-[#c9a84c]/20 bg-[#0f0f0f]"
+        style={{
+          opacity: statsReveal.visible ? 1 : 0,
+          transform: statsReveal.visible ? "translateY(0)" : "translateY(20px)",
+          transition: "opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s",
+        }}
+      >
+        <div className="max-w-5xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <div
+                className="font-display text-[#c9a84c] mb-1"
+                style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
+              >
+                {s.value}
+              </div>
+              <div className="text-white/50 text-xs tracking-[0.15em] uppercase">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Featured Film ─────────────────────────────────────────────────── */}
+      <section className="py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            {/* Poster placeholder */}
+            <div className="relative aspect-[2/3] max-w-sm mx-auto md:mx-0">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#1a0e00] to-[#0a0a0a] border border-[#c9a84c]/20 flex flex-col items-center justify-center gap-4">
+                <Clapperboard size={64} className="text-[#c9a84c]/40" />
+                <div className="text-center px-6">
+                  <div className="font-display text-white text-2xl uppercase tracking-wider mb-2">
+                    {FEATURED_FILM.title}
+                  </div>
+                  <div className="text-[#c9a84c] text-sm tracking-widest uppercase">{FEATURED_FILM.year}</div>
+                </div>
+              </div>
+              {/* Gold corner accents */}
+              <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#c9a84c]" />
+              <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-[#c9a84c]" />
+              <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-[#c9a84c]" />
+              <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-[#c9a84c]" />
+            </div>
+
+            {/* Info */}
+            <div>
+              <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-4">Featured Production</div>
+              <h2
+                className="font-display text-white uppercase leading-none mb-4"
+                style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
+              >
+                {FEATURED_FILM.title}
+              </h2>
+
+              <div className="flex flex-wrap gap-3 mb-6">
+                {[FEATURED_FILM.year, FEATURED_FILM.role, FEATURED_FILM.genre, FEATURED_FILM.runtime].map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-xs tracking-widest uppercase border border-[#c9a84c]/30 text-[#c9a84c]/80 px-3 py-1"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <p className="text-white/60 leading-relaxed mb-4">{FEATURED_FILM.logline}</p>
+              <p className="text-white/50 text-sm leading-relaxed mb-8">{FEATURED_FILM.description}</p>
+
+              <a
+                href={FEATURED_FILM.imdbUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[#c9a84c] text-sm tracking-widest uppercase border-b border-[#c9a84c]/40 pb-1 hover:border-[#c9a84c] transition-colors"
+              >
+                View on IMDb <ExternalLink size={14} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Film Credits ──────────────────────────────────────────────────── */}
+      <section id="credits" className="py-24 px-6 bg-[#0d0d0d]">
+        <div
+          ref={creditsReveal.ref}
+          className="max-w-6xl mx-auto"
+          style={{
+            opacity: creditsReveal.visible ? 1 : 0,
+            transform: creditsReveal.visible ? "translateY(0)" : "translateY(32px)",
+            transition: "opacity 0.8s ease, transform 0.8s ease",
+          }}
+        >
+          <div className="flex items-end justify-between mb-12">
+            <div>
+              <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-3">Filmography</div>
+              <h2
+                className="font-display text-white uppercase leading-none"
+                style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
+              >
+                Film Credits
+              </h2>
+            </div>
+            <div className="hidden md:block h-px flex-1 bg-[#c9a84c]/20 ml-8 mb-3" />
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {FILM_CREDITS.map((film, i) => (
+              <div
+                key={film.title}
+                className="border border-[#c9a84c]/15 bg-[#0f0f0f] p-6 hover:border-[#c9a84c]/40 transition-colors group"
+                style={{
+                  opacity: creditsReveal.visible ? 1 : 0,
+                  transform: creditsReveal.visible ? "translateY(0)" : "translateY(20px)",
+                  transition: `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`,
+                }}
+              >
+                <div className="flex items-start justify-between mb-3">
+                  <div>
+                    <h3 className="font-display text-white text-xl uppercase tracking-wide group-hover:text-[#c9a84c] transition-colors">
+                      {film.title}
+                    </h3>
+                    <div className="text-[#c9a84c] text-xs tracking-widest uppercase mt-1">{film.role}</div>
+                  </div>
+                  <div className="text-right shrink-0 ml-4">
+                    <div className="text-white/40 text-sm">{film.year}</div>
+                    <div className="text-xs text-green-400/70 mt-1">{film.status}</div>
+                  </div>
+                </div>
+                <div className="text-[#c9a84c]/50 text-xs tracking-widest uppercase mb-3">{film.genre}</div>
+                <p className="text-white/50 text-sm leading-relaxed">{film.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Production Services ───────────────────────────────────────────── */}
+      <section className="py-24 px-6">
+        <div
+          ref={servicesReveal.ref}
+          className="max-w-6xl mx-auto"
+          style={{
+            opacity: servicesReveal.visible ? 1 : 0,
+            transform: servicesReveal.visible ? "translateY(0)" : "translateY(32px)",
+            transition: "opacity 0.8s ease, transform 0.8s ease",
+          }}
+        >
+          <div className="text-center mb-16">
+            <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-3">What Les Brings</div>
+            <h2
+              className="font-display text-white uppercase leading-none"
+              style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
+            >
+              Production Expertise
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PRODUCTION_SERVICES.map((svc, i) => (
+              <div
+                key={svc.title}
+                className="border border-[#c9a84c]/15 p-6 text-center hover:border-[#c9a84c]/40 transition-colors"
+                style={{
+                  opacity: servicesReveal.visible ? 1 : 0,
+                  transform: servicesReveal.visible ? "translateY(0)" : "translateY(20px)",
+                  transition: `opacity 0.6s ease ${i * 0.1}s, transform 0.6s ease ${i * 0.1}s`,
+                }}
+              >
+                <div className="w-12 h-12 border border-[#c9a84c]/30 flex items-center justify-center mx-auto mb-4">
+                  <svc.icon size={22} className="text-[#c9a84c]" />
+                </div>
+                <h3 className="font-display text-white text-lg uppercase tracking-wide mb-3">{svc.title}</h3>
+                <p className="text-white/50 text-sm leading-relaxed">{svc.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Awards Callout ────────────────────────────────────────────────── */}
+      <section className="py-16 px-6 bg-[#0d0d0d] border-y border-[#c9a84c]/15">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+          <div className="shrink-0 w-20 h-20 border-2 border-[#c9a84c] flex items-center justify-center">
+            <Award size={36} className="text-[#c9a84c]" />
+          </div>
+          <div>
+            <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-2">Recognition</div>
+            <h3 className="font-display text-white text-2xl uppercase tracking-wide mb-2">
+              Akademia Executive Award Winner
+            </h3>
+            <p className="text-white/50 text-sm leading-relaxed">
+              Les LaMotte is an Akademia Award-winning creative executive, recognized for his outstanding contributions
+              to music, film, and the arts — a testament to a career built on imagination and excellence.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── YouTube / Watch Section ───────────────────────────────────────── */}
+      <section className="py-24 px-6">
+        <div className="max-w-6xl mx-auto text-center">
+          <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-3">Watch</div>
+          <h2
+            className="font-display text-white uppercase leading-none mb-6"
+            style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
+          >
+            On YouTube
+          </h2>
+          <p className="text-white/50 max-w-xl mx-auto mb-10 leading-relaxed">
+            Watch Les LaMotte's film productions, music videos, event coverage, and motivational content on his
+            official YouTube channel.
+          </p>
+          <a
+            href="https://www.youtube.com/c/LesLaMotteImagineer"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 bg-[#c9a84c] text-[#0a0a0a] font-semibold text-sm tracking-widest uppercase px-10 py-4 hover:bg-[#e0be6e] transition-colors"
+          >
+            <Play size={16} fill="currentColor" />
+            Watch on YouTube
+          </a>
+        </div>
+      </section>
+
+      {/* ── CTA ──────────────────────────────────────────────────────────── */}
+      <section
+        ref={ctaReveal.ref}
+        className="py-24 px-6 bg-gradient-to-b from-[#0d0d0d] to-[#0a0a0a] border-t border-[#c9a84c]/15"
+        style={{
+          opacity: ctaReveal.visible ? 1 : 0,
+          transform: ctaReveal.visible ? "translateY(0)" : "translateY(32px)",
+          transition: "opacity 0.8s ease, transform 0.8s ease",
+        }}
+      >
+        <div className="max-w-3xl mx-auto text-center">
+          <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-4">Collaborate</div>
+          <h2
+            className="font-display text-white uppercase leading-none mb-6"
+            style={{ fontSize: "clamp(2rem, 6vw, 4rem)" }}
+          >
+            Let's Make Something
+            <br />
+            <span className="text-[#c9a84c]">Extraordinary</span>
+          </h2>
+          <p className="text-white/50 leading-relaxed mb-10 max-w-xl mx-auto">
+            Whether you're looking for an executive producer, creative consultant, or a visionary partner to bring
+            your film project to life — Les LaMotte brings decades of cross-disciplinary expertise to every
+            production.
+          </p>
+          <a
+            href="/contact"
+            className="inline-flex items-center gap-2 bg-[#5c1a1a] text-white font-semibold text-sm tracking-widest uppercase px-10 py-4 hover:bg-[#7a2222] transition-colors"
+          >
+            Start a Conversation
+            <ChevronRight size={16} />
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
