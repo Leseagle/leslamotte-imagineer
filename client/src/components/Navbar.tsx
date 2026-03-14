@@ -4,18 +4,18 @@ import { Menu, X, Shield, ChevronDown, Mail, InboxIcon, BookOpen, Film as FilmIc
 import { useAuth } from "@/_core/hooks/useAuth";
 
 const NAV_LINKS = [
-  { label: "Home",           href: "/" },
-  { label: "Books",          href: "/books" },
-  { label: "Music",          href: "/music" },
-  { label: "Music Store",    href: "/music-store" },
-  { label: "Portfolio",      href: "/portfolio" },
-  { label: "Q&A Radio",      href: "/radio" },
-  { label: "Blog",           href: "/blog" },
-  { label: "Film",           href: "/film" },
-  { label: "Shop",           href: "/shop" },
-  { label: "Speaking",       href: "/speaking" },
-  { label: "Contact",        href: "/contact" },
-  { label: "Members",        href: "/members" },
+  { label: "Home",        href: "/" },
+  { label: "Speaking",    href: "/speaking" },
+  { label: "Author",      href: "/books" },
+  { label: "Music",       href: "/music" },
+  { label: "Portfolio",   href: "/portfolio" },
+  { label: "Media",       href: "/radio" },
+  { label: "Film",        href: "/film" },
+  { label: "Music Store", href: "/music-store" },
+  { label: "Blog",        href: "/blog" },
+  { label: "Shop",        href: "/shop" },
+  { label: "Contact",     href: "/contact" },
+  { label: "Members",     href: "/members" },
 ];
 
 export default function Navbar() {
