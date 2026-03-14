@@ -139,7 +139,9 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    /* Use CSS variable directly — @apply bg-background compiles oklch to #010100 at build time */
+    background-color: var(--color-background);
+    color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

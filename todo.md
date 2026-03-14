@@ -298,3 +298,9 @@
 - [x] Add Helmet to Home.tsx with extended title (56 chars, within 30–60 target): "Les LaMotte — Motivational Speaker, Author & Imagineer"
 - [x] Confirmed H1 ("LES LAMOTTE") and H2 ("SPEAKER · AUTHOR · DESIGNER · IMAGINEER") already exist in Home.tsx
 - [x] Removed redundant useEffect document.title in favour of Helmet
+
+## Black Screen Fix (Round 35)
+- [x] Diagnosed: Tailwind v4 compiled @apply bg-background to hardcoded #010100 (pure black) at build time
+- [x] Fixed: replaced @apply bg-background/text-foreground on body with explicit CSS variable references (background-color: var(--color-background); color: var(--color-foreground))
+- [x] Verified: built CSS now shows body{background-color:var(--color-background)} instead of hardcoded black
+- [x] 74 tests passing
