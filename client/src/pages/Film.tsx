@@ -455,7 +455,7 @@ export default function Film() {
                 className="group font-serif italic text-[#c9a84c] tracking-wide text-center hover:text-[#e0be6e] transition-colors"
                 style={{ fontSize: "clamp(1rem, 2.2vw, 1.35rem)" }}
               >
-                Film Adaptation Inquiry —{" "}
+                Film & Television Adaptation Opportunity —{" "}
                 <span className="not-italic font-display uppercase tracking-widest text-white/80 group-hover:text-white transition-colors"
                   style={{ fontSize: "0.85em" }}
                 >
