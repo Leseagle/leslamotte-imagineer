@@ -69,6 +69,7 @@ export const filmInquiries = mysqlTable("film_inquiries", {
   email: varchar("email", { length: 320 }).notNull(),
   website: varchar("website", { length: 500 }),
   message: text("message"),
+  priority: boolean("priority").notNull().default(false),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

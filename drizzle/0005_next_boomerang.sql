@@ -1,0 +1,1 @@
+ALTER TABLE `film_inquiries` ADD `priority` boolean DEFAULT false NOT NULL;

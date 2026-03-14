@@ -326,7 +326,8 @@ export async function listAllFilmInquiries(search?: string) {
   const query = db
     .select()
     .from(filmInquiries)
-    .orderBy(desc(filmInquiries.createdAt));
+    // Priority items first, then newest
+    .orderBy(desc(filmInquiries.priority), desc(filmInquiries.createdAt));
   if (search && search.trim()) {
     const term = `%${search.trim()}%`;
     return query.where(
@@ -339,6 +340,12 @@ export async function listAllFilmInquiries(search?: string) {
     );
   }
   return query;
+}
+
+export async function toggleFilmInquiryPriority(id: number, priority: boolean) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(filmInquiries).set({ priority }).where(eq(filmInquiries.id, id));
 }
 
 export async function getFilmInquiryStats() {

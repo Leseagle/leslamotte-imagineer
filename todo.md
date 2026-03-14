@@ -194,3 +194,11 @@
 - [x] Add Film Inquiries to admin nav dropdown
 - [x] Set les@leslamotte.com and alamotte1956@gmail.com as admin (auto-promoted on every login)
 - [x] Existing DB user promoted to admin role directly
+
+## Film Inquiry Priority Flag (Round 20)
+- [x] Add priority boolean column to film_inquiries table (default false)
+- [x] Generate and apply Drizzle migration
+- [x] Add toggleFilmInquiryPriority DB helper
+- [x] Add filmInquiry.adminTogglePriority tRPC procedure
+- [x] Update AdminFilmInquiries UI: priority flag button, visual indicator, sort priority-first
+- [x] Update vitest tests for priority toggle (51 tests passing)

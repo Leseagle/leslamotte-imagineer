@@ -39,6 +39,7 @@ vi.mock("./db", () => ({
   ]),
   getFilmInquiryStats: vi.fn().mockResolvedValue({ total: 1, thisWeek: 1, thisMonth: 1 }),
   deleteFilmInquiry: vi.fn().mockResolvedValue(undefined),
+  toggleFilmInquiryPriority: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock("./_core/notification", () => ({
@@ -205,5 +206,35 @@ describe("filmInquiry.adminDelete", () => {
   it("rejects non-admin users", async () => {
     const caller = appRouter.createCaller(createUserCtx());
     await expect(caller.filmInquiry.adminDelete({ id: 1 })).rejects.toThrow();
+  });
+});
+
+// ── filmInquiry.adminTogglePriority ───────────────────────────────────────────
+
+describe("filmInquiry.adminTogglePriority", () => {
+  it("allows admin to mark an inquiry as priority", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.filmInquiry.adminTogglePriority({ id: 1, priority: true });
+    expect(result).toEqual({ success: true });
+  });
+
+  it("allows admin to remove priority from an inquiry", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.filmInquiry.adminTogglePriority({ id: 1, priority: false });
+    expect(result).toEqual({ success: true });
+  });
+
+  it("rejects non-admin users", async () => {
+    const caller = appRouter.createCaller(createUserCtx());
+    await expect(
+      caller.filmInquiry.adminTogglePriority({ id: 1, priority: true })
+    ).rejects.toThrow();
+  });
+
+  it("rejects unauthenticated requests", async () => {
+    const caller = appRouter.createCaller(createPublicCtx());
+    await expect(
+      caller.filmInquiry.adminTogglePriority({ id: 1, priority: true })
+    ).rejects.toThrow();
   });
 });
