@@ -406,29 +406,59 @@ export default function Film() {
         </div>
       </section>
 
-      {/* ── YouTube / Watch Section ───────────────────────────────────────── */}
+      {/* ── Film Adaptation Potential Video ──────────────────────────────── */}
       <section className="py-24 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-3">Watch</div>
-          <h2
-            className="font-display text-white uppercase leading-none mb-6"
-            style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
-          >
-            On YouTube
-          </h2>
-          <p className="text-white/50 max-w-xl mx-auto mb-10 leading-relaxed">
-            Watch Les LaMotte's film productions, music videos, event coverage, and motivational content on his
-            official YouTube channel.
-          </p>
-          <a
-            href="https://www.youtube.com/c/LesLaMotteImagineer"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-[#c9a84c] text-[#0a0a0a] font-semibold text-sm tracking-widest uppercase px-10 py-4 hover:bg-[#e0be6e] transition-colors"
-          >
-            <Play size={16} fill="currentColor" />
-            Watch on YouTube
-          </a>
+        <div className="max-w-5xl mx-auto">
+          {/* Section label */}
+          <div className="text-center mb-12">
+            <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-3">Featured Presentation</div>
+            <h2
+              className="font-display text-white uppercase leading-none mb-4"
+              style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)" }}
+            >
+              Film Adaptation Potential —{" "}
+              <span className="text-[#c9a84c]">Imagineer Your Future</span>
+            </h2>
+            <div className="w-16 h-px bg-[#c9a84c]/40 mx-auto" />
+          </div>
+
+          {/* Video embed with gold border frame */}
+          <div className="relative">
+            {/* Gold corner accents */}
+            <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-[#c9a84c] z-10" />
+            <div className="absolute -top-2 -right-2 w-8 h-8 border-t-2 border-r-2 border-[#c9a84c] z-10" />
+            <div className="absolute -bottom-2 -left-2 w-8 h-8 border-b-2 border-l-2 border-[#c9a84c] z-10" />
+            <div className="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-[#c9a84c] z-10" />
+
+            {/* Responsive iframe container */}
+            <div
+              className="relative w-full border border-[#c9a84c]/20"
+              style={{ paddingBottom: "56.25%" /* 16:9 */ }}
+            >
+              <iframe
+                src="https://app.heygen.com/embeds/557dd06ac6834ffeabf136305feebcef"
+                title="Film Adaptation Potential — Imagineer Your Future"
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                className="absolute inset-0 w-full h-full"
+                style={{ border: "none" }}
+              />
+            </div>
+          </div>
+
+          {/* YouTube link below */}
+          <div className="text-center mt-10">
+            <p className="text-white/40 text-sm mb-4">Explore more productions on Les's official channel</p>
+            <a
+              href="https://www.youtube.com/c/LesLaMotteImagineer"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-[#c9a84c]/40 text-[#c9a84c] text-sm tracking-widest uppercase px-8 py-3 hover:border-[#c9a84c] hover:bg-[#c9a84c]/10 transition-colors"
+            >
+              <Play size={14} fill="currentColor" />
+              Watch on YouTube
+            </a>
+          </div>
         </div>
       </section>
 

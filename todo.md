@@ -181,3 +181,6 @@
 - [x] Add Film link to navbar
 - [x] Add Film link to footer
 - [x] Wire /film route in App.tsx
+
+## Film Page Video Embed (Round 18)
+- [x] Add HeyGen video "Film Adaptation Potential — Imagineer Your Future" to Film page
