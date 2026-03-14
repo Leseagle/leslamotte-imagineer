@@ -189,14 +189,14 @@ export default function Film() {
               href={FEATURED_FILM.imdbUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#c9a84c] text-[#0a0a0a] font-semibold text-sm tracking-widest uppercase px-8 py-4 hover:bg-[#e0be6e] transition-colors"
+              className="btn-outline-gold"
             >
               <ExternalLink size={16} />
               View on IMDb
             </a>
             <a
               href="#credits"
-              className="inline-flex items-center gap-2 border border-[#c9a84c]/50 text-[#c9a84c] font-semibold text-sm tracking-widest uppercase px-8 py-4 hover:border-[#c9a84c] hover:bg-[#c9a84c]/10 transition-colors"
+              className="btn-outline-gold"
             >
               Film Credits
               <ChevronRight size={16} />
@@ -474,7 +474,7 @@ export default function Film() {
               href="https://www.youtube.com/c/LesLaMotteImagineer"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-[#c9a84c]/40 text-[#c9a84c] text-sm tracking-widest uppercase px-8 py-3 hover:border-[#c9a84c] hover:bg-[#c9a84c]/10 transition-colors"
+              className="btn-outline-gold"
             >
               <Play size={14} fill="currentColor" />
               Watch on YouTube
@@ -510,7 +510,7 @@ export default function Film() {
           </p>
           <a
             href="/contact"
-            className="inline-flex items-center gap-2 bg-[#5c1a1a] text-white font-semibold text-sm tracking-widest uppercase px-10 py-4 hover:bg-[#7a2222] transition-colors"
+            className="btn-outline-gold"
           >
             Start a Conversation
             <ChevronRight size={16} />

@@ -90,8 +90,7 @@ function BuyDirectButton({ productId, label = "Buy Direct" }: { productId: strin
     <button
       onClick={handleBuy}
       disabled={loading}
-      className="inline-flex items-center gap-2 px-6 py-3 rounded font-sans text-sm font-semibold tracking-wide transition-all duration-200 disabled:opacity-60"
-      style={{ background: "var(--color-cta)", color: "#fff" }}
+      className="btn-outline-gold disabled:opacity-60"
     >
       {loading ? <Loader2 size={14} className="animate-spin" /> : <CreditCard size={14} />}
       {loading ? "Opening Checkout…" : label}
@@ -234,15 +233,13 @@ export default function Shop() {
                         <div className="flex flex-wrap gap-3">
                           <a
                             href={product.notifyUrl}
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded font-sans text-sm font-semibold tracking-wide transition-all duration-200"
-                            style={{ background: "var(--color-cta)", color: "#fff" }}
+                            className="btn-outline-gold"
                           >
                             <Bell size={14} /> Notify Me
                           </a>
                           <Link
                             href="/contact"
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded border font-sans text-sm font-medium transition-all duration-200"
-                            style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
+                            className="btn-outline-gold"
                           >
                             <Mail size={14} /> Ask a Question
                           </Link>
@@ -261,8 +258,7 @@ export default function Shop() {
                           <BuyDirectButton productId={product.stripeProductId} label="Buy Direct — Secure Checkout" />
                           <Link
                             href="/contact"
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded border font-sans text-sm font-medium transition-all duration-200"
-                            style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
+                            className="btn-outline-gold"
                           >
                             <Mail size={14} /> Ask a Question
                           </Link>
@@ -333,8 +329,7 @@ export default function Shop() {
             </p>
             <Link
               href="/#newsletter"
-              className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
-              style={{ background: "var(--color-cta)", color: "#fff" }}
+              className="btn-outline-gold"
             >
               Subscribe to Newsletter
             </Link>

@@ -36,6 +36,7 @@ import {
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { sendContactNotification, sendFilmInquiryNotification } from "./email";
+import { invokeLLM } from "./_core/llm";
 
 export const appRouter = router({
   system: systemRouter,
@@ -440,6 +441,63 @@ export const appRouter = router({
       if (ctx.user.role !== "admin") throw new Error("Unauthorized");
       return listAllOrders();
     }),
+  }),
+
+  // ── AI Assistant ─────────────────────────────────────────────────────────
+  assistant: router({
+    chat: publicProcedure
+      .input(
+        z.object({
+          message: z.string().min(1).max(1000),
+          history: z
+            .array(
+              z.object({
+                role: z.enum(["user", "assistant"]),
+                content: z.string(),
+              })
+            )
+            .max(20)
+            .default([]),
+        })
+      )
+      .mutation(async ({ input }) => {
+        const SYSTEM_PROMPT = `You are a friendly, knowledgeable assistant for Les LaMotte's website (LesLaMotte.com). Your role is to help visitors learn about Les and his work, and guide them toward the right resources.
+
+About Les LaMotte:
+- Les LaMotte is an author, speaker, musician, entrepreneur, and Imagineer based in the United States.
+- He is the author of "Imagineer Your Future" — a book about discovering your passion and building the life you were designed to live.
+- He is a musician who released the album "Sonrise: A New Tomorrow" featuring 9 original songs.
+- He is the founder of SolarTrek, a project that teaches people to build solar chargers and off-grid energy systems.
+- He is an entrepreneur who built Xtra Lite Displays starting with just $14 and grew it into a multi-million dollar company.
+- He is a professional speaker available for keynotes, corporate events, leadership conferences, church events, and school engagements.
+- He hosts "The Imagineer Podcast" featuring conversations about creativity, entrepreneurship, and living with purpose.
+- He offers film/video production services and documentary work.
+- His Members area provides exclusive content: downloadable resources, video masterclasses, chord charts, and community access.
+- His books, music, and courses are available in the Shop.
+- Contact email: les@leslamotte.com
+- Website: LesLaMotte.com
+
+Guidelines:
+- Be warm, encouraging, and concise. Keep responses under 3 short paragraphs.
+- If someone asks about booking Les for speaking, direct them to the Speaking page or les@leslamotte.com.
+- If someone asks about film/video production, direct them to the Film page or les@leslamotte.com.
+- If someone asks about purchasing books or music, direct them to the Shop.
+- If someone asks a question you cannot confidently answer, say so honestly and suggest they email les@leslamotte.com.
+- Never make up facts. If unsure, refer to les@leslamotte.com.
+- Do not discuss competitors, politics, or anything unrelated to Les and his work.`;
+
+        const messages: Array<{ role: "system" | "user" | "assistant"; content: string }> = [
+          { role: "system", content: SYSTEM_PROMPT },
+          ...input.history.map((m) => ({ role: m.role as "user" | "assistant", content: m.content })),
+          { role: "user", content: input.message },
+        ];
+
+        const response = await invokeLLM({ messages });
+        const rawContent = response.choices?.[0]?.message?.content;
+        const reply = (typeof rawContent === "string" ? rawContent : null) ?? "I'm sorry, I had trouble generating a response. Please email les@leslamotte.com for assistance.";
+
+        return { reply };
+      }),
   }),
 });
 

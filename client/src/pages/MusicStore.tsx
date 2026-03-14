@@ -115,8 +115,7 @@ function BuyDirectButton({ productId, label = "Buy Direct" }: { productId: strin
     <button
       onClick={handleBuy}
       disabled={loading}
-      className="inline-flex items-center gap-1.5 px-4 py-2 rounded font-sans text-xs font-semibold tracking-wide transition-all duration-200 disabled:opacity-60"
-      style={{ background: "oklch(0.82 0.1 75)", color: "oklch(0.12 0.008 60)" }}
+      className="btn-outline-gold text-xs px-4 py-2 disabled:opacity-60"
     >
       {loading ? <Loader2 size={11} className="animate-spin" /> : <CreditCard size={11} />}
       {loading ? "Opening…" : label}
@@ -180,18 +179,10 @@ export default function MusicStore() {
                   href={platform.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col items-center gap-3 p-5 rounded-lg border transition-all duration-300 hover:-translate-y-1"
+                  className="group flex flex-col items-center gap-3 p-5 rounded-lg border transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-gold)]/40 hover:shadow-[0_8px_24px_rgba(212,168,67,0.15)]"
                   style={{
                     borderColor: "var(--color-border)",
                     background: "var(--color-surface)",
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = platform.color;
-                    (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 24px ${platform.color}22`;
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                    (e.currentTarget as HTMLElement).style.boxShadow = "none";
                   }}
                 >
                   <Play size={20} style={{ color: platform.color }} />
@@ -314,8 +305,7 @@ export default function MusicStore() {
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border font-sans text-xs transition-all duration-200 hover:border-[oklch(0.82_0.1_75)] hover:text-[oklch(0.82_0.1_75)]"
-                                style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
+                                className="btn-outline-gold text-xs px-3 py-1.5"
                               >
                                 <Play size={10} /> {link.name}
                               </a>
@@ -336,10 +326,7 @@ export default function MusicStore() {
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded border font-sans text-xs font-medium transition-all duration-200"
-                                style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
-                                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--color-gold)"; (e.currentTarget as HTMLElement).style.color = "var(--color-gold)"; }}
-                                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)"; (e.currentTarget as HTMLElement).style.color = "var(--color-muted)"; }}
+                                className="btn-outline-gold text-xs px-4 py-2"
                               >
                                 <ShoppingCart size={11} /> {link.name}
                               </a>
@@ -369,15 +356,13 @@ export default function MusicStore() {
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
                 href="/speaking"
-                className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
-                style={{ background: "var(--color-cta)", color: "#fff" }}
+                className="btn-outline-gold"
               >
                 Book Les to Perform
               </Link>
               <Link
                 href="/music"
-                className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
-                style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
+                className="btn-outline-gold"
               >
                 Music & Awards
               </Link>

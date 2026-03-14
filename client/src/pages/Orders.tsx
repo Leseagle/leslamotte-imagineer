@@ -66,7 +66,7 @@ function DownloadButton({ sessionId, productName }: { sessionId: string; product
     <button
       onClick={handleDownload}
       disabled={loading}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#c9a84c]/40 text-[#c9a84c] hover:bg-[#c9a84c]/10 hover:border-[#c9a84c]/70 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+      className="btn-outline-gold text-xs px-3 py-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
       title={`Download receipt for ${productName}`}
     >
       {loading ? (
@@ -180,7 +180,7 @@ export default function Orders() {
           </p>
           <a
             href={getLoginUrl()}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#c9a84c] text-black font-semibold rounded-lg hover:bg-[#e0be6a] transition-colors"
+            className="btn-outline-gold"
           >
             Sign In
           </a>
@@ -234,14 +234,14 @@ export default function Orders() {
             <div className="flex flex-wrap justify-center gap-3">
               <Link
                 href="/books"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#c9a84c] text-black font-semibold rounded-lg hover:bg-[#e0be6a] transition-colors text-sm"
+                className="btn-outline-gold"
               >
                 <ExternalLink className="w-4 h-4" />
                 Explore Books
               </Link>
               <Link
                 href="/music-store"
-                className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#c9a84c]/40 text-[#c9a84c] font-semibold rounded-lg hover:bg-[#c9a84c]/10 transition-colors text-sm"
+                className="btn-outline-gold"
               >
                 <ExternalLink className="w-4 h-4" />
                 Music Store

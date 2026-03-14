@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useLocation } from "wouter";
@@ -213,7 +213,7 @@ export default function AdminFilmInquiries() {
           </div>
           <button
             onClick={exportCSV}
-            className="inline-flex items-center gap-2 border border-[#c9a84c]/40 text-[#c9a84c] text-xs tracking-widest uppercase px-5 py-2.5 hover:border-[#c9a84c] hover:bg-[#c9a84c]/10 transition-colors"
+            className="btn-outline-gold text-xs px-5 py-2.5"
           >
             Export CSV
           </button>
@@ -514,7 +514,7 @@ export default function AdminFilmInquiries() {
             <div className="flex flex-wrap gap-3 mt-6">
               <a
                 href={`mailto:${previewItem.email}?subject=Re: Film Adaptation Inquiry`}
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-[#5c1a1a] text-white text-xs tracking-widest uppercase px-4 py-3 hover:bg-[#7a2222] transition-colors"
+                className="btn-outline-gold flex-1 justify-center text-xs px-4 py-3"
               >
                 <Mail size={13} />
                 Reply
@@ -524,10 +524,10 @@ export default function AdminFilmInquiries() {
                   togglePriority.mutate({ id: previewItem.id, priority: !previewItem.priority });
                   setPreview(null);
                 }}
-                className={`inline-flex items-center gap-2 text-xs tracking-widest uppercase px-4 py-3 border transition-colors ${
+                className={`btn-outline-gold text-xs px-4 py-3 ${
                   previewItem.priority
-                    ? "border-red-700/50 text-red-400 hover:bg-red-900/20"
-                    : "border-[#c9a84c]/30 text-[#c9a84c] hover:bg-[#c9a84c]/10"
+                    ? "!border-red-700/50 !text-red-400 hover:!bg-red-900/20"
+                    : ""
                 }`}
               >
                 <Flag size={12} fill={previewItem.priority ? "currentColor" : "none"} />
@@ -535,7 +535,7 @@ export default function AdminFilmInquiries() {
               </button>
               <button
                 onClick={() => setPreview(null)}
-                className="border border-white/20 text-white/60 text-xs tracking-widest uppercase px-4 py-3 hover:border-white/40 transition-colors"
+                className="btn-outline-gold text-xs px-4 py-3 !border-white/20 !text-white/60 hover:!border-white/40"
               >
                 Close
               </button>

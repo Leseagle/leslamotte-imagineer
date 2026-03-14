@@ -400,21 +400,10 @@ function MemberDashboard({ userName }: { userName: string }) {
                   {res.desc}
                 </p>
                 <button
-                  className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded font-sans text-xs font-semibold tracking-wide transition-all"
-                  style={{
-                    background: "oklch(0.82 0.1 75 / 0.1)",
-                    border: "1px solid oklch(0.82 0.1 75 / 0.3)",
-                    color: "var(--color-gold)",
+                  className="btn-outline-gold w-full justify-center text-xs px-4 py-2"
+                  onClick={() => {
+                    toast.info(`${res.title} — This resource will be available once Les uploads the files to the Members area.`);
                   }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.82 0.1 75 / 0.2)";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.82 0.1 75 / 0.1)";
-                  }}
-                   onClick={() => {
-                     toast.info(`${res.title} — This resource will be available once Les uploads the files to the Members area.`);
-                   }}
                 >
                   <Download size={12} /> Download {res.type}
                 </button>

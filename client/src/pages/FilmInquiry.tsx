@@ -207,7 +207,7 @@ export default function FilmInquiry() {
               </p>
               <a
                 href="/film"
-                className="inline-flex items-center gap-2 border border-[#c9a84c]/40 text-[#c9a84c] text-sm tracking-widest uppercase px-8 py-3 hover:border-[#c9a84c] hover:bg-[#c9a84c]/10 transition-colors"
+                className="btn-outline-gold"
               >
                 <Film size={14} />
                 Back to Film
@@ -375,7 +375,7 @@ export default function FilmInquiry() {
                     <button
                       type="submit"
                       disabled={submit.isPending}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#5c1a1a] text-white font-semibold text-sm tracking-widest uppercase px-12 py-4 hover:bg-[#7a2222] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="btn-outline-gold w-full sm:w-auto justify-center disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {submit.isPending ? (
                         <>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X, Mail, Sparkles } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import AssistantChatBot from "./AssistantChatBot";
 
 const STORAGE_KEY = "les_newsletter_popup_dismissed";
 const DISMISS_DAYS = 30;
@@ -33,6 +34,7 @@ export default function NewsletterPopup() {
   const [email, setEmail] = useState("");
   const [marketingConsent, setMarketingConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error" | "duplicate">("idle");
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
@@ -44,7 +46,11 @@ export default function NewsletterPopup() {
         setStatus("success");
       }
       dismissPopup();
-      setTimeout(() => closePopup(), 3000);
+      // Close popup after a short delay, then open the assistant
+      setTimeout(() => {
+        closePopup();
+        setTimeout(() => setAssistantOpen(true), 500);
+      }, 2500);
     },
     onError: () => {
       setStatus("error");
@@ -93,9 +99,10 @@ export default function NewsletterPopup() {
     return () => document.removeEventListener("keydown", onKey);
   }, [mounted]);
 
-  if (!mounted) return null;
+  if (!mounted && !assistantOpen) return null;
 
   return (
+    <>
     <div
       ref={overlayRef}
       onClick={handleOverlayClick}
@@ -315,5 +322,10 @@ export default function NewsletterPopup() {
         />
       </div>
     </div>
+      <AssistantChatBot
+        open={assistantOpen}
+        onClose={() => setAssistantOpen(false)}
+      />
+    </>
   );
 }

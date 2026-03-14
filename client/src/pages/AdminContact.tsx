@@ -5,7 +5,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 import {
   Shield, Search, Download, Trash2, Mail, Calendar,
-  MessageSquare, User, ChevronUp, ChevronDown, X, Eye,
+  MessageSquare, ChevronUp, ChevronDown, X, Eye,
   InboxIcon,
 } from "lucide-react";
 
@@ -200,7 +200,7 @@ function MessageModal({
         <div className="flex gap-3 mt-6">
           <a
             href={`mailto:${submission.email}?subject=Re: ${encodeURIComponent(submission.subject ?? "Your message")}`}
-            className="btn-cta text-sm px-4 py-2"
+            className="btn-outline-gold text-sm px-4 py-2"
           >
             <Mail size={14} /> Reply via Email
           </a>
@@ -314,7 +314,7 @@ export default function AdminContact() {
         >
           SIGN IN REQUIRED
         </h1>
-        <a href={getLoginUrl()} className="btn-cta">
+        <a href={getLoginUrl()} className="btn-outline-gold">
           Sign In
         </a>
       </div>
@@ -391,7 +391,7 @@ export default function AdminContact() {
                   `contact-submissions-${new Date().toISOString().slice(0, 10)}.csv`
                 )
               }
-              className="btn-cta text-sm px-4 py-2"
+              className="btn-outline-gold text-sm px-4 py-2"
               disabled={rows.length === 0}
             >
               <Download size={14} /> Export CSV
@@ -487,15 +487,7 @@ export default function AdminContact() {
                       <th
                         key={key}
                         onClick={() => toggleSort(key)}
-                        className="text-left px-4 py-3 font-sans text-xs uppercase tracking-widest cursor-pointer select-none transition-colors"
-                        style={{ color: "var(--color-muted-foreground)" }}
-                        onMouseEnter={(e) =>
-                          ((e.target as HTMLElement).style.color = "var(--color-gold)")
-                        }
-                        onMouseLeave={(e) =>
-                          ((e.target as HTMLElement).style.color =
-                            "var(--color-muted-foreground)")
-                        }
+                        className="text-left px-4 py-3 font-sans text-xs uppercase tracking-widest cursor-pointer select-none transition-colors text-muted-foreground hover:text-[var(--color-gold)]"
                       >
                         {label}
                         <SortIcon field={key} />
@@ -595,16 +587,7 @@ export default function AdminContact() {
                       <td className="px-4 py-3">
                         <button
                           onClick={() => setConfirmDelete(row.id)}
-                          className="p-1.5 rounded transition-colors"
-                          style={{ color: "var(--color-muted-foreground)" }}
-                          onMouseEnter={(e) =>
-                            ((e.currentTarget as HTMLElement).style.color =
-                              "var(--color-destructive)")
-                          }
-                          onMouseLeave={(e) =>
-                            ((e.currentTarget as HTMLElement).style.color =
-                              "var(--color-muted-foreground)")
-                          }
+                          className="p-1.5 rounded transition-colors text-muted-foreground hover:text-destructive"
                           aria-label="Delete submission"
                           title="Delete"
                         >
@@ -662,8 +645,7 @@ export default function AdminContact() {
               <button
                 onClick={() => deleteMutation.mutate({ id: confirmRow.id })}
                 disabled={deleteMutation.isPending}
-                className="btn-cta text-sm px-5 py-2"
-                style={{ background: "var(--color-destructive)" }}
+                className="btn-outline-gold text-sm px-5 py-2 !border-red-700/50 !text-red-400 hover:!bg-red-900/20"
               >
                 {deleteMutation.isPending ? "Deleting…" : "Delete"}
               </button>

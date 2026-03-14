@@ -13,7 +13,6 @@ import {
   Search,
   FileText,
   BookOpen,
-  TrendingUp,
   Shield,
   ChevronUp,
   ChevronDown,

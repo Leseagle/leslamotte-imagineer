@@ -171,14 +171,8 @@ function EpisodeCard({ ep }: { ep: typeof EPISODES[0] }) {
 
   return (
     <div
-      className="group rounded-lg border p-6 transition-all duration-300"
+      className="group rounded-lg border p-6 transition-all duration-300 hover:border-[rgba(212,168,67,0.4)]"
       style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(212, 168, 67, 0.4)";
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLDivElement).style.borderColor = "var(--color-border)";
-      }}
     >
       <div className="flex flex-col sm:flex-row sm:items-center gap-4">
         <div className="shrink-0 text-center sm:text-left">
@@ -217,18 +211,7 @@ function EpisodeCard({ ep }: { ep: typeof EPISODES[0] }) {
             href={ep.listenUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded border font-sans text-xs font-medium transition-all duration-200"
-            style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
-            onMouseEnter={(e) => {
-              const el = e.currentTarget as HTMLAnchorElement;
-              el.style.borderColor = "var(--color-gold)";
-              el.style.color = "var(--color-gold)";
-            }}
-            onMouseLeave={(e) => {
-              const el = e.currentTarget as HTMLAnchorElement;
-              el.style.borderColor = "var(--color-border)";
-              el.style.color = "var(--color-muted)";
-            }}
+            className="btn-outline-gold text-xs px-4 py-2"
           >
             <Play size={11} /> Listen
           </a>
@@ -298,8 +281,7 @@ export default function RadioPage() {
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border font-sans text-xs font-medium transition-all duration-200"
-                style={{ borderColor: p.color, color: p.color, background: `${p.color}11` }}
+                className="btn-outline-gold text-xs px-4 py-2"
               >
                 <Headphones size={12} /> {p.name}
               </a>
@@ -362,8 +344,7 @@ export default function RadioPage() {
                       href={EPISODES[0].listenUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded font-sans text-sm font-semibold tracking-wide transition-all duration-200"
-                      style={{ background: "var(--color-cta)", color: "#fff" }}
+                      className="btn-outline-gold"
                     >
                       <Play size={14} fill="currentColor" /> Listen Now
                     </a>
@@ -404,20 +385,7 @@ export default function RadioPage() {
               <button
                 onClick={handleLoadMore}
                 disabled={isLoading}
-                className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-                style={{
-                  borderColor: "var(--color-gold)",
-                  color: "var(--color-gold)",
-                  background: "transparent",
-                }}
-                onMouseEnter={(e) => {
-                  if (!isLoading) {
-                    (e.currentTarget as HTMLButtonElement).style.background = "rgba(212, 168, 67, 0.08)";
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background = "transparent";
-                }}
+                className="btn-outline-gold disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
                   <>
@@ -477,15 +445,13 @@ export default function RadioPage() {
               <div className="flex flex-wrap gap-4 justify-center">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
-                  style={{ background: "var(--color-cta)", color: "#fff" }}
+                  className="btn-outline-gold"
                 >
                   <ExternalLink size={14} /> Pitch Your Story
                 </Link>
                 <a
                   href="mailto:les@leslamotte.com"
-                  className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
-                  style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
+                  className="btn-outline-gold"
                 >
                   Email Les Directly
                 </a>

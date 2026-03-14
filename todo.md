@@ -254,3 +254,9 @@
 - [x] Register /orders route in App.tsx
 - [x] Add Orders link in Navbar (visible to logged-in users only)
 - [x] Write vitest tests for orders (10 new tests, 68 total passing)
+
+## AI Assistant Chat Bot (Round 28)
+- [x] Add assistant.chat tRPC procedure with Les LaMotte knowledge base system prompt
+- [x] Build AssistantChatBot floating popup component with AI responses and quick replies
+- [x] Wire AssistantChatBot to trigger after newsletter signup popup submission
+- [x] Write vitest tests for assistant.chat (5 tests, 74 total passing)
