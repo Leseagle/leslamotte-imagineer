@@ -244,10 +244,10 @@ export default function Home() {
               style={{ animation: "hero-fade-in 0.9s 0.55s ease both", opacity: 0 }}
             >
               <Link href="/books" className="btn-outline-gold">
-                Explore Books
+                Explore Books <ArrowRight size={18} />
               </Link>
               <Link href="/music" className="btn-outline-gold">
-                Hear the Music
+                Hear the Music <ArrowRight size={18} />
               </Link>
             </div>
           </div>
