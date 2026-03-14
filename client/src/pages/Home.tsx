@@ -10,7 +10,7 @@ const MARQUEE_ITEMS = [
   "★ 2019 Akademia Executive Award — Singer/Songwriter",
   "✦ ASCAP Multi-Award Winning Songwriter",
   "★ Nine Multi-Award Winning Original Songs — Sonrise A New Tomorrow",
-  "✦ Motivational Speaker · Author · Designer · Imagineer",
+  "✦ Speaker · Author · Designer · Imagineer",
   "★ 25 Patented Products · 36 Countries",
   "✦ SolarTrek — DIY Solar Energy Since 2010",
   "★ 2007 Hollywood Music Awards — Worship Artist of the Year",
@@ -18,7 +18,7 @@ const MARQUEE_ITEMS = [
   "★ 2019 Akademia Executive Award — Singer/Songwriter",
   "✦ ASCAP Multi-Award Winning Songwriter",
   "★ Nine Multi-Award Winning Original Songs — Sonrise A New Tomorrow",
-  "✦ Motivational Speaker · Author · Designer · Imagineer",
+  "✦ Speaker · Author · Designer · Imagineer",
   "★ 25 Patented Products · 36 Countries",
   "✦ SolarTrek — DIY Solar Energy Since 2010",
 ];
@@ -231,8 +231,7 @@ export default function Home() {
                 opacity: 0,
               }}
             >
-              Motivational speaker, multi-award winning musician, author, and
-              designer — inspiring the world to{" "}
+              Speaker, author, designer, and Imagineer — inspiring the world to{" "}
               <em style={{ color: "var(--color-gold-dim)", fontFamily: "var(--font-serif)" }}>
                 Imagineer Your Future.
               </em>
@@ -368,7 +367,7 @@ export default function Home() {
                   className="font-display mb-4"
                   style={{ fontSize: "clamp(2rem, 4vw, 3rem)", color: "var(--color-foreground)" }}
                 >
-                  IMAGINEER · AUTHOR · MUSICIAN
+                  SPEAKER · AUTHOR · DESIGNER · IMAGINEER
                 </h2>
 
                 <blockquote className="pull-quote mb-6">
@@ -381,10 +380,9 @@ export default function Home() {
                   className="font-sans text-sm leading-relaxed mb-4"
                   style={{ color: "var(--color-muted-foreground)" }}
                 >
-                  An outstanding motivational speaker, writer, Imagineer, designer,
-                  and multi-award winning ASCAP singer/songwriter. Les possesses a
-                  charisma all his own — an expert generalist and connector of
-                  people.
+                  An outstanding motivational speaker, author, designer, and Imagineer — Les LaMotte possesses a
+                  charisma all his own. An expert generalist, connector of
+                  people, and multi-award winning ASCAP singer/songwriter.
                 </p>
 
                 <p
@@ -427,10 +425,10 @@ export default function Home() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {[
-                  { title: "Author", desc: "7 published books spanning motivation, music, solar energy, and history." },
-                  { title: "Musician", desc: "Multi-award winning ASCAP singer/songwriter with worldwide radio play." },
-                  { title: "Designer", desc: "25 patented products, brand identities, and creative portfolios." },
-                  { title: "Speaker", desc: "Inspiring audiences to discover their core passions and Imagineer their future." },
+                  { title: "Speaker", desc: "Inspiring audiences worldwide to discover their core passions and Imagineer their future." },
+                  { title: "Author", desc: "7 published books spanning motivation, solar energy, WWII history, and more." },
+                  { title: "Designer", desc: "25 patented products, brand identities, and award-winning creative portfolios." },
+                  { title: "Imagineer", desc: "Turning vision into reality — from $14 to $14 million, and inspiring others to do the same." },
                 ].map((item) => (
                   <div key={item.title}>
                     <h4
