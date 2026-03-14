@@ -175,7 +175,7 @@ export default function Home() {
               className="inline-flex items-center gap-2 mb-8"
               style={{ animation: "hero-fade-in 0.8s ease forwards", opacity: 0 }}
             >
-              <span className="gold-badge">Author · Musician · Designer · Imagineer</span>
+              <span className="gold-badge">Speaker · Author · Designer · Imagineer</span>
             </div>
 
             {/* Main headline */}
