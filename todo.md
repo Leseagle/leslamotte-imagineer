@@ -260,3 +260,9 @@
 - [x] Build AssistantChatBot floating popup component with AI responses and quick replies
 - [x] Wire AssistantChatBot to trigger after newsletter signup popup submission
 - [x] Write vitest tests for assistant.chat (5 tests, 74 total passing)
+
+## Newsletter Popup Session Fix (Round 29)
+- [x] Show popup on every new browser session (sessionStorage flag)
+- [x] Only suppress for 30 days after successful subscription (localStorage)
+- [x] Closing/dismissing without subscribing shows popup again next session
+- [x] 74 tests still passing

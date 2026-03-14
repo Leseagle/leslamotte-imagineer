@@ -3,28 +3,60 @@ import { X, Mail, Sparkles } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import AssistantChatBot from "./AssistantChatBot";
 
-const STORAGE_KEY = "les_newsletter_popup_dismissed";
-const DISMISS_DAYS = 30;
+// After a successful subscription, suppress for 30 days across sessions
+const SUBSCRIBED_KEY = "les_newsletter_subscribed";
+const SUPPRESS_DAYS = 30;
+// Per-session key: show once per browser session on the Home page
+const SESSION_KEY = "les_newsletter_popup_shown";
 const DELAY_MS = 3000;
 
-function shouldShowPopup(): boolean {
+function hasSubscribedRecently(): boolean {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return true;
+    const raw = localStorage.getItem(SUBSCRIBED_KEY);
+    if (!raw) return false;
     const { until } = JSON.parse(raw) as { until: number };
-    return Date.now() > until;
+    return Date.now() < until;
   } catch {
-    return true;
+    return false;
   }
 }
 
-function dismissPopup() {
+function markSubscribed() {
   try {
-    const until = Date.now() + DISMISS_DAYS * 24 * 60 * 60 * 1000;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ until }));
+    const until = Date.now() + SUPPRESS_DAYS * 24 * 60 * 60 * 1000;
+    localStorage.setItem(SUBSCRIBED_KEY, JSON.stringify({ until }));
   } catch {
     // ignore storage errors
   }
+}
+
+function hasShownThisSession(): boolean {
+  try {
+    return sessionStorage.getItem(SESSION_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markShownThisSession() {
+  try {
+    sessionStorage.setItem(SESSION_KEY, "1");
+  } catch {
+    // ignore
+  }
+}
+
+function shouldShowPopup(): boolean {
+  // Never show if user subscribed recently
+  if (hasSubscribedRecently()) return false;
+  // Only show once per browser session
+  if (hasShownThisSession()) return false;
+  return true;
+}
+
+function dismissPopup() {
+  // Just mark as shown this session — does NOT suppress future sessions
+  markShownThisSession();
 }
 
 export default function NewsletterPopup() {
@@ -45,7 +77,8 @@ export default function NewsletterPopup() {
       } else {
         setStatus("success");
       }
-      dismissPopup();
+      markSubscribed();
+      markShownThisSession();
       // Close popup after a short delay, then open the assistant
       setTimeout(() => {
         closePopup();
