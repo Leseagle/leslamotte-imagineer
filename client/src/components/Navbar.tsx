@@ -6,10 +6,9 @@ import { useAuth } from "@/_core/hooks/useAuth";
 const NAV_LINKS = [
   { label: "Home",           href: "/" },
   { label: "Books",          href: "/books" },
-  { label: "Music & Awards", href: "/music" },
+  { label: "Music",          href: "/music" },
   { label: "Music Store",    href: "/music-store" },
   { label: "Portfolio",      href: "/portfolio" },
-  { label: "SolarTrek",      href: "/solartrek" },
   { label: "Q&A Radio",      href: "/radio" },
   { label: "Blog",           href: "/blog" },
   { label: "Film",           href: "/film" },

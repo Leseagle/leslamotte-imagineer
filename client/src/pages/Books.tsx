@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ExternalLink, BookOpen, ArrowRight } from "lucide-react";
+import { ExternalLink, BookOpen, ArrowRight, Zap } from "lucide-react";
 import { Link } from "wouter";
 
 const BOOKS = [
@@ -309,6 +309,67 @@ export default function Books() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── SolarTrek Callout ── */}
+      <section
+        className="py-16 reveal"
+        style={{
+          background: "oklch(0.07 0.004 60)",
+          borderTop: "1px solid var(--color-border)",
+          borderBottom: "1px solid var(--color-border)",
+        }}
+      >
+        <div className="container">
+          <div
+            className="flex flex-col md:flex-row items-center gap-8 p-8 md:p-10 rounded-xl relative"
+            style={{
+              background: "var(--color-card)",
+              border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+              boxShadow: "0 0 40px oklch(0.82 0.1 75 / 0.06)",
+            }}
+          >
+            {/* Gold corner accents */}
+            <div className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
+            <div className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
+            <div className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
+            <div className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
+
+            {/* Icon */}
+            <div
+              className="flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center"
+              style={{
+                background: "oklch(0.82 0.1 75 / 0.1)",
+                border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+              }}
+            >
+              <Zap size={28} style={{ color: "var(--color-gold)" }} />
+            </div>
+
+            {/* Text */}
+            <div className="flex-1 text-center md:text-left">
+              <span className="gold-badge mb-3 inline-block">DIY Solar Energy</span>
+              <h3
+                className="font-display text-2xl mb-2"
+                style={{ color: "var(--color-foreground)" }}
+              >
+                EXPLORE SOLARTREK
+              </h3>
+              <p
+                className="font-sans text-sm leading-relaxed"
+                style={{ color: "var(--color-muted-foreground)" }}
+              >
+                The book comes to life with the full SolarTrek program — hands-on workshops,
+                kits, and DIY free energy solutions Les has been teaching since 2010.
+              </p>
+            </div>
+
+            {/* CTA */}
+            <Link href="/solartrek" className="btn-cta inline-flex flex-shrink-0">
+              Discover SolarTrek <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       </section>
