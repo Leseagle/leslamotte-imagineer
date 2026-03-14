@@ -266,3 +266,8 @@
 - [x] Only suppress for 30 days after successful subscription (localStorage)
 - [x] Closing/dismissing without subscribing shows popup again next session
 - [x] 74 tests still passing
+
+## SEO — Sitemap & Robots (Round 30)
+- [x] Create client/public/sitemap.xml with all 16 public routes, priorities, and change frequencies
+- [x] Create client/public/robots.txt — allows all crawlers, blocks /admin/ and private routes, references sitemap
+- [x] Both files verified accessible at /sitemap.xml and /robots.txt

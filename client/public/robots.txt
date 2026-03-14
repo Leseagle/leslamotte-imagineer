@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Block admin and private routes from indexing
+Disallow: /admin/
+Disallow: /order-success
+Disallow: /orders
+Disallow: /404
+
+Sitemap: https://leslamotte.com/sitemap.xml
