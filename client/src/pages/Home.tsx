@@ -243,8 +243,8 @@ export default function Home() {
               className="flex flex-col sm:flex-row gap-4 justify-center"
               style={{ animation: "hero-fade-in 0.9s 0.55s ease both", opacity: 0 }}
             >
-              <Link href="/books" className="btn-cta">
-                Explore Books <ArrowRight size={18} />
+              <Link href="/books" className="btn-outline-gold">
+                Explore Books
               </Link>
               <Link href="/music" className="btn-outline-gold">
                 Hear the Music
