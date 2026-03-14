@@ -27,6 +27,7 @@ import {
   getFilmInquiryStats,
   deleteFilmInquiry,
   toggleFilmInquiryPriority,
+  updateFilmInquiryNotes,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { sendContactNotification, sendFilmInquiryNotification } from "./email";
@@ -308,6 +309,14 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await toggleFilmInquiryPriority(input.id, input.priority);
+        return { success: true };
+      }),
+
+    adminSaveNotes: protectedProcedure
+      .input(z.object({ id: z.number(), notes: z.string().max(10000) }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        await updateFilmInquiryNotes(input.id, input.notes.trim() || null);
         return { success: true };
       }),
   }),

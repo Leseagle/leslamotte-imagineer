@@ -202,3 +202,12 @@
 - [x] Add filmInquiry.adminTogglePriority tRPC procedure
 - [x] Update AdminFilmInquiries UI: priority flag button, visual indicator, sort priority-first
 - [x] Update vitest tests for priority toggle (51 tests passing)
+
+## Film Inquiry Private Notes (Round 21)
+- [x] Add adminNotes text column to film_inquiries table
+- [x] Generate and apply Drizzle migration
+- [x] Add updateFilmInquiryNotes DB helper
+- [x] Add filmInquiry.adminSaveNotes tRPC procedure
+- [x] Update AdminFilmInquiries detail modal with inline notes editor (auto-save on blur)
+- [x] Show notes preview indicator in table row (note icon if notes exist)
+- [x] Update vitest tests for saveNotes procedure (56 tests passing)

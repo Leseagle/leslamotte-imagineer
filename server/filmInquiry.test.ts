@@ -40,6 +40,7 @@ vi.mock("./db", () => ({
   getFilmInquiryStats: vi.fn().mockResolvedValue({ total: 1, thisWeek: 1, thisMonth: 1 }),
   deleteFilmInquiry: vi.fn().mockResolvedValue(undefined),
   toggleFilmInquiryPriority: vi.fn().mockResolvedValue(undefined),
+  updateFilmInquiryNotes: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock("./_core/notification", () => ({
@@ -235,6 +236,46 @@ describe("filmInquiry.adminTogglePriority", () => {
     const caller = appRouter.createCaller(createPublicCtx());
     await expect(
       caller.filmInquiry.adminTogglePriority({ id: 1, priority: true })
+    ).rejects.toThrow();
+  });
+});
+
+// ── filmInquiry.adminSaveNotes ─────────────────────────────────────────────
+
+describe("filmInquiry.adminSaveNotes", () => {
+  it("allows admin to save notes on an inquiry", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.filmInquiry.adminSaveNotes({
+      id: 1,
+      notes: "Spoke with Jane on 3/14. She is interested in the rights for Imagineer. Follow up next week.",
+    });
+    expect(result).toEqual({ success: true });
+  });
+
+  it("allows admin to clear notes by saving empty string", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    const result = await caller.filmInquiry.adminSaveNotes({ id: 1, notes: "" });
+    expect(result).toEqual({ success: true });
+  });
+
+  it("rejects notes exceeding 10000 characters", async () => {
+    const caller = appRouter.createCaller(createAdminCtx());
+    await expect(
+      caller.filmInquiry.adminSaveNotes({ id: 1, notes: "x".repeat(10001) })
+    ).rejects.toThrow();
+  });
+
+  it("rejects non-admin users", async () => {
+    const caller = appRouter.createCaller(createUserCtx());
+    await expect(
+      caller.filmInquiry.adminSaveNotes({ id: 1, notes: "Some notes" })
+    ).rejects.toThrow();
+  });
+
+  it("rejects unauthenticated requests", async () => {
+    const caller = appRouter.createCaller(createPublicCtx());
+    await expect(
+      caller.filmInquiry.adminSaveNotes({ id: 1, notes: "Some notes" })
     ).rejects.toThrow();
   });
 });

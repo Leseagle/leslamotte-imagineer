@@ -43,6 +43,13 @@
       "when": 1773455654711,
       "tag": "0005_next_boomerang",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1773456075348,
+      "tag": "0006_organic_thunderbolt",
+      "breakpoints": true
     }
   ]
 }

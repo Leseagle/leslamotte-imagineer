@@ -1,18 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useLocation } from "wouter";
-import { Film, Search, Trash2, ExternalLink, Mail, Building2, Globe, Flag, AlertTriangle } from "lucide-react";
+import {
+  Film, Search, Trash2, ExternalLink, Mail, Building2, Globe,
+  Flag, AlertTriangle, StickyNote, Save, CheckCircle2, Loader2,
+} from "lucide-react";
 
 function StatCard({ label, value, highlight }: { label: string; value: number; highlight?: boolean }) {
   return (
     <div className={`border bg-[#0f0f0f] p-6 ${highlight ? "border-[#c9a84c]/40" : "border-[#c9a84c]/20"}`}>
       <div
         className="font-display mb-1"
-        style={{
-          fontSize: "clamp(1.8rem,4vw,2.8rem)",
-          color: highlight ? "#c9a84c" : "white",
-        }}
+        style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", color: highlight ? "#c9a84c" : "white" }}
       >
         {value}
       </div>
@@ -21,6 +21,98 @@ function StatCard({ label, value, highlight }: { label: string; value: number; h
   );
 }
 
+// ── Notes editor sub-component ─────────────────────────────────────────────
+function NotesEditor({ inquiryId, initialNotes }: { inquiryId: number; initialNotes: string | null }) {
+  const [notes, setNotes] = useState(initialNotes ?? "");
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const lastSaved = useRef(initialNotes ?? "");
+  const utils = trpc.useUtils();
+
+  const saveNotes = trpc.filmInquiry.adminSaveNotes.useMutation({
+    onMutate: () => setSaveState("saving"),
+    onSuccess: () => {
+      setSaveState("saved");
+      lastSaved.current = notes;
+      utils.filmInquiry.adminList.invalidate();
+      setTimeout(() => setSaveState("idle"), 2500);
+    },
+    onError: () => {
+      setSaveState("error");
+      setTimeout(() => setSaveState("idle"), 3000);
+    },
+  });
+
+  function handleSave() {
+    if (notes === lastSaved.current) return;
+    saveNotes.mutate({ id: inquiryId, notes });
+  }
+
+  // Auto-save on blur
+  function handleBlur() {
+    if (notes !== lastSaved.current) handleSave();
+  }
+
+  // Ctrl/Cmd+S shortcut
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+      e.preventDefault();
+      handleSave();
+    }
+  }
+
+  const isDirty = notes !== lastSaved.current;
+
+  return (
+    <div className="mt-4 border-t border-[#c9a84c]/10 pt-4">
+      <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center gap-2 text-[#c9a84c]/70 text-xs uppercase tracking-widest">
+          <StickyNote size={12} />
+          Private Notes
+        </div>
+        <div className="flex items-center gap-2">
+          {saveState === "saving" && (
+            <span className="flex items-center gap-1 text-white/40 text-xs">
+              <Loader2 size={11} className="animate-spin" /> Saving…
+            </span>
+          )}
+          {saveState === "saved" && (
+            <span className="flex items-center gap-1 text-emerald-400 text-xs">
+              <CheckCircle2 size={11} /> Saved
+            </span>
+          )}
+          {saveState === "error" && (
+            <span className="text-red-400 text-xs">Save failed — try again</span>
+          )}
+          {isDirty && saveState === "idle" && (
+            <button
+              onClick={handleSave}
+              className="flex items-center gap-1 text-[#c9a84c] text-xs hover:text-[#e0be6e] transition-colors"
+            >
+              <Save size={11} /> Save
+            </button>
+          )}
+        </div>
+      </div>
+
+      <textarea
+        value={notes}
+        onChange={(e) => { setNotes(e.target.value); setSaveState("idle"); }}
+        onBlur={handleBlur}
+        onKeyDown={handleKeyDown}
+        placeholder="Add private notes, conversation details, next steps…"
+        rows={5}
+        className="w-full bg-[#0a0a0a] border border-[#c9a84c]/15 text-white/80 placeholder-white/20 text-sm p-3 resize-y focus:outline-none focus:border-[#c9a84c]/40 transition-colors leading-relaxed"
+        style={{ minHeight: "100px", maxHeight: "300px" }}
+      />
+
+      <p className="text-white/20 text-xs mt-1">
+        Auto-saves on focus loss · Ctrl+S / ⌘S to save manually
+      </p>
+    </div>
+  );
+}
+
+// ── Main component ─────────────────────────────────────────────────────────
 export default function AdminFilmInquiries() {
   const { user, loading: authLoading } = useAuth();
   const [, navigate] = useLocation();
@@ -49,7 +141,6 @@ export default function AdminFilmInquiries() {
   });
 
   const togglePriority = trpc.filmInquiry.adminTogglePriority.useMutation({
-    // Optimistic update
     onMutate: async ({ id, priority }) => {
       await utils.filmInquiry.adminList.cancel();
       const prev = utils.filmInquiry.adminList.getData({ search: search || undefined });
@@ -59,13 +150,9 @@ export default function AdminFilmInquiries() {
       return { prev };
     },
     onError: (_err, _vars, ctx) => {
-      if (ctx?.prev) {
-        utils.filmInquiry.adminList.setData({ search: search || undefined }, ctx.prev);
-      }
+      if (ctx?.prev) utils.filmInquiry.adminList.setData({ search: search || undefined }, ctx.prev);
     },
-    onSettled: () => {
-      utils.filmInquiry.adminList.invalidate();
-    },
+    onSettled: () => utils.filmInquiry.adminList.invalidate(),
   });
 
   if (authLoading) {
@@ -81,17 +168,14 @@ export default function AdminFilmInquiries() {
     return null;
   }
 
-  // Apply client-side priority filter
-  const displayed = filterPriority
-    ? (inquiries ?? []).filter((i) => i.priority)
-    : (inquiries ?? []);
-
+  const displayed = filterPriority ? (inquiries ?? []).filter((i) => i.priority) : (inquiries ?? []);
   const priorityCount = (inquiries ?? []).filter((i) => i.priority).length;
+  const notesCount = (inquiries ?? []).filter((i) => i.adminNotes && i.adminNotes.trim()).length;
   const previewItem = inquiries?.find((i) => i.id === preview);
 
   function exportCSV() {
     if (!inquiries) return;
-    const header = "ID,Priority,First Name,Last Name,Company,Email,Website,Message,Date";
+    const header = "ID,Priority,First Name,Last Name,Company,Email,Website,Message,Notes,Date";
     const rows = inquiries.map((i) =>
       [
         i.id,
@@ -102,6 +186,7 @@ export default function AdminFilmInquiries() {
         `"${(i.email ?? "").replace(/"/g, '""')}"`,
         `"${(i.website ?? "").replace(/"/g, '""')}"`,
         `"${(i.message ?? "").replace(/"/g, '""')}"`,
+        `"${(i.adminNotes ?? "").replace(/"/g, '""')}"`,
         new Date(i.createdAt).toISOString(),
       ].join(",")
     );
@@ -144,7 +229,7 @@ export default function AdminFilmInquiries() {
           <StatCard label="Priority" value={priorityCount} highlight />
         </div>
 
-        {/* Search + Priority filter */}
+        {/* Search + filters */}
         <div className="flex flex-wrap items-center gap-3 mb-6">
           <div className="relative flex-1 max-w-md">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
@@ -176,6 +261,13 @@ export default function AdminFilmInquiries() {
             >
               Clear
             </button>
+          )}
+
+          {notesCount > 0 && (
+            <span className="flex items-center gap-1.5 text-white/30 text-xs ml-auto">
+              <StickyNote size={11} className="text-[#c9a84c]/50" />
+              {notesCount} {notesCount === 1 ? "inquiry has" : "inquiries have"} notes
+            </span>
           )}
         </div>
 
@@ -215,7 +307,7 @@ export default function AdminFilmInquiries() {
                   <th className="px-3 py-3 text-left text-[#c9a84c] text-xs tracking-[0.15em] uppercase font-medium w-10">
                     <Flag size={12} />
                   </th>
-                  {["Name", "Company", "Email", "Website", "Date", "Actions"].map((h) => (
+                  {["Name", "Company", "Email", "Website", "Notes", "Date", "Actions"].map((h) => (
                     <th key={h} className="px-4 py-3 text-left text-[#c9a84c] text-xs tracking-[0.15em] uppercase font-medium">
                       {h}
                     </th>
@@ -252,9 +344,7 @@ export default function AdminFilmInquiries() {
 
                     <td className="px-4 py-3 text-white font-medium">
                       <div className="flex items-center gap-2">
-                        {inq.priority && (
-                          <span className="inline-block w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
-                        )}
+                        {inq.priority && <span className="inline-block w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />}
                         {inq.firstName} {inq.lastName}
                       </div>
                     </td>
@@ -288,13 +378,30 @@ export default function AdminFilmInquiries() {
                           className="text-white/50 hover:text-white flex items-center gap-1 transition-colors"
                         >
                           <Globe size={11} />
-                          <span className="truncate max-w-[120px] inline-block">
+                          <span className="truncate max-w-[100px] inline-block">
                             {inq.website.replace(/^https?:\/\//, "")}
                           </span>
                           <ExternalLink size={10} />
                         </a>
                       ) : (
                         <span className="text-white/20">—</span>
+                      )}
+                    </td>
+                    {/* Notes indicator */}
+                    <td className="px-4 py-3">
+                      {inq.adminNotes && inq.adminNotes.trim() ? (
+                        <span
+                          title={inq.adminNotes.slice(0, 120) + (inq.adminNotes.length > 120 ? "…" : "")}
+                          className="flex items-center gap-1 text-[#c9a84c]/60 hover:text-[#c9a84c] transition-colors"
+                        >
+                          <StickyNote size={13} fill="currentColor" />
+                          <span className="text-xs text-white/30 truncate max-w-[80px] hidden md:inline">
+                            {inq.adminNotes.split("\n")[0].slice(0, 30)}
+                            {inq.adminNotes.length > 30 ? "…" : ""}
+                          </span>
+                        </span>
+                      ) : (
+                        <StickyNote size={13} className="text-white/10" />
                       )}
                     </td>
                     <td className="px-4 py-3 text-white/40 text-xs whitespace-nowrap">
@@ -317,16 +424,17 @@ export default function AdminFilmInquiries() {
         )}
       </div>
 
-      {/* Preview modal */}
+      {/* Detail / Notes modal */}
       {previewItem && (
         <div
-          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           onClick={() => setPreview(null)}
         >
           <div
-            className="bg-[#0f0f0f] border max-w-lg w-full p-8 relative"
+            className="bg-[#0f0f0f] border max-w-xl w-full p-8 relative overflow-y-auto"
             style={{
               borderColor: previewItem.priority ? "rgba(239,68,68,0.4)" : "rgba(201,168,76,0.3)",
+              maxHeight: "90vh",
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -336,7 +444,6 @@ export default function AdminFilmInquiries() {
             <div className="absolute -bottom-2 -left-2 w-6 h-6 border-b-2 border-l-2 border-[#c9a84c]" />
             <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-[#c9a84c]" />
 
-            {/* Priority badge */}
             {previewItem.priority && (
               <div className="flex items-center gap-2 bg-red-900/30 border border-red-700/40 text-red-300 text-xs tracking-widest uppercase px-3 py-1.5 rounded-full w-fit mb-4">
                 <Flag size={11} fill="currentColor" />
@@ -349,7 +456,8 @@ export default function AdminFilmInquiries() {
               {previewItem.firstName} {previewItem.lastName}
             </h3>
 
-            <div className="space-y-3 text-sm mb-6">
+            {/* Inquiry details */}
+            <div className="space-y-3 text-sm mb-4">
               {previewItem.company && (
                 <div className="flex gap-3">
                   <span className="text-[#c9a84c]/60 w-20 shrink-0">Company</span>
@@ -381,13 +489,17 @@ export default function AdminFilmInquiries() {
               </div>
               {previewItem.message && (
                 <div className="pt-3 border-t border-[#c9a84c]/10">
-                  <div className="text-[#c9a84c]/60 text-xs uppercase tracking-widest mb-2">Message</div>
+                  <div className="text-[#c9a84c]/60 text-xs uppercase tracking-widest mb-2">Inquiry Message</div>
                   <p className="text-white/70 leading-relaxed whitespace-pre-wrap">{previewItem.message}</p>
                 </div>
               )}
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            {/* ── Private Notes editor ─────────────────────────────── */}
+            <NotesEditor inquiryId={previewItem.id} initialNotes={previewItem.adminNotes ?? null} />
+
+            {/* Action buttons */}
+            <div className="flex flex-wrap gap-3 mt-6">
               <a
                 href={`mailto:${previewItem.email}?subject=Re: Film Adaptation Inquiry`}
                 className="flex-1 inline-flex items-center justify-center gap-2 bg-[#5c1a1a] text-white text-xs tracking-widest uppercase px-4 py-3 hover:bg-[#7a2222] transition-colors"

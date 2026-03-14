@@ -348,6 +348,12 @@ export async function toggleFilmInquiryPriority(id: number, priority: boolean) {
   await db.update(filmInquiries).set({ priority }).where(eq(filmInquiries.id, id));
 }
 
+export async function updateFilmInquiryNotes(id: number, adminNotes: string | null) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(filmInquiries).set({ adminNotes }).where(eq(filmInquiries.id, id));
+}
+
 export async function getFilmInquiryStats() {
   const db = await getDb();
   if (!db) return { total: 0, thisWeek: 0, thisMonth: 0 };
