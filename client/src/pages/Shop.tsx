@@ -211,13 +211,13 @@ export default function Shop() {
                         </div>
                       </div>
                     ) : (
-                      <a
-                        href="#"
+                      <Link
+                        href="/contact"
                         className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200 w-fit"
                         style={{ background: "var(--color-cta)", color: "#fff" }}
                       >
-                        <ShoppingCart size={14} /> Add to Cart
-                      </a>
+                        <ShoppingCart size={14} /> Order Now
+                      </Link>
                     )}
                   </div>
                 </div>

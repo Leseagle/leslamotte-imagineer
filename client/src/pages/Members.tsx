@@ -18,6 +18,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { toast } from "sonner";
 import { getLoginUrl } from "@/const";
 
 // ── Member Perks ───────────────────────────────────────────────────────────
@@ -411,9 +412,9 @@ function MemberDashboard({ userName }: { userName: string }) {
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.82 0.1 75 / 0.1)";
                   }}
-                  onClick={() => {
-                    alert(`Downloading: ${res.title}\n\nThis resource will be available once Les uploads the files to the Members area.`);
-                  }}
+                   onClick={() => {
+                     toast.info(`${res.title} — This resource will be available once Les uploads the files to the Members area.`);
+                   }}
                 >
                   <Download size={12} /> Download {res.type}
                 </button>
@@ -475,8 +476,8 @@ function MemberDashboard({ userName }: { userName: string }) {
                     className="flex items-center gap-2 font-sans text-xs font-semibold transition-colors"
                     style={{ color: "var(--color-gold)" }}
                     onClick={() => {
-                      alert(`Video: ${video.title}\n\nThis video will be available once Les uploads content to the Members area.`);
-                    }}
+                       toast.info(`${video.title} — This video will be available once Les uploads content to the Members area.`);
+                     }}
                   >
                     <Video size={12} /> Watch Now
                   </button>

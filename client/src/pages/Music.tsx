@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Music as MusicIcon, Award, Radio, ExternalLink, Star } from "lucide-react";
+import { Music as MusicIcon, Award, Radio, ExternalLink, Star, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
 const AWARDS = [
@@ -170,14 +170,12 @@ export default function Music() {
                 recognized by the Hollywood Music Awards and Akademia Music
                 Awards.
               </p>
-              <a
-                href="https://www.leslamotte.com/aboutus"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/music-store"
                 className="btn-cta inline-flex"
               >
-                Listen &amp; Learn More <ExternalLink size={16} />
-              </a>
+                Listen &amp; Learn More <ArrowRight size={16} />
+              </Link>
             </div>
           </div>
         </div>
