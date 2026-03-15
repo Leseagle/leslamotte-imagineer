@@ -249,3 +249,6 @@
 - [x] Update all CTA buttons across all pages to use gold-outline style
 - [x] Update form submit buttons to use gold-outline style
 - [x] Update newsletter popup and footer subscribe buttons to gold-outline style
+
+## Portfolio Filter Tabs Gold-Outline (Round 35)
+- [x] Update Portfolio category filter tabs to use btn-outline-gold style with gold-filled active state
