@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Film as FilmIcon, Play, Award, Clapperboard, ExternalLink, ChevronRight, Users, Camera } from "lucide-react";
 
 // ── Scroll-reveal hook (inline for isolation) ──────────────────────────────
@@ -131,7 +132,12 @@ export default function Film() {
   const ctaReveal = useReveal();
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <>
+      <Helmet>
+        <title>Film Adaptation — Les LaMotte’s Story on the Big Screen</title>
+        <meta name="description" content="Explore the film adaptation opportunity for Les LaMotte’s extraordinary life story — from $14 to $14 million, 25 patents, and a journey of faith and innovation." />
+      </Helmet>
+      <div className="min-h-screen bg-[#0a0a0a] text-white">
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
@@ -517,6 +523,7 @@ export default function Film() {
           </a>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Music as MusicIcon, Award, Radio, ExternalLink, Star, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
@@ -59,10 +60,15 @@ export default function Music() {
   }, []);
 
   return (
-    <div
-      className="min-h-screen pt-20"
-      style={{ background: "var(--color-background)" }}
-    >
+    <>
+      <Helmet>
+        <title>Music by Les LaMotte — ASCAP Songwriter &amp; Recording Artist</title>
+        <meta name="description" content="Discover the award-winning music of Les LaMotte — 9-time award-winning ASCAP songwriter, recording artist, and Q&amp;A Radio host." />
+      </Helmet>
+      <div
+        className="min-h-screen pt-20"
+        style={{ background: "var(--color-background)" }}
+      >
       {/* ── Page Header ── */}
       <section
         className="py-20 text-center relative overflow-hidden"
@@ -392,6 +398,7 @@ export default function Music() {
           </Link>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

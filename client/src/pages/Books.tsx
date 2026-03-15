@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { ExternalLink, BookOpen, ArrowRight, Zap } from "lucide-react";
 import { Link } from "wouter";
 
@@ -82,10 +83,15 @@ export default function Books() {
   const rest = BOOKS.filter((b) => !b.featured);
 
   return (
-    <div
-      className="min-h-screen pt-20"
-      style={{ background: "var(--color-background)" }}
-    >
+    <>
+      <Helmet>
+        <title>Books by Les LaMotte — Author &amp; Imagineer</title>
+        <meta name="description" content="Explore Les LaMotte’s books on motivation, solar energy, WWII history, and more. Seven published titles to inspire, educate, and empower." />
+      </Helmet>
+      <div
+        className="min-h-screen pt-20"
+        style={{ background: "var(--color-background)" }}
+      >
       {/* ── Page Header ── */}
       <section
         className="py-20 text-center relative overflow-hidden"
@@ -400,6 +406,7 @@ export default function Books() {
           </Link>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

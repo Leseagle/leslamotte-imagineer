@@ -253,3 +253,11 @@
 ## Open Graph Tags (Round 37)
 - [x] Add og:title, og:description, og:image, og:url, og:type to index.html
 - [x] Add Twitter Card meta tags to index.html
+
+## Per-Page Meta Descriptions (Round 38)
+- [x] Install react-helmet-async and wrap app in HelmetProvider
+- [x] Add unique meta description to Speaking page (152 chars)
+- [x] Add unique meta description to Books page (137 chars)
+- [x] Add unique meta description to Music page (126 chars)
+- [x] Add unique meta description to Film page (160 chars)
+- [x] Add unique meta description to Portfolio page (130 chars)

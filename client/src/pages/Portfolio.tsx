@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Layers, Package, Palette, Globe, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
@@ -96,10 +97,15 @@ export default function Portfolio() {
       : PROJECTS.filter((p) => p.category === activeCategory);
 
   return (
-    <div
-      className="min-h-screen pt-20"
-      style={{ background: "var(--color-background)" }}
-    >
+    <>
+      <Helmet>
+        <title>Portfolio — Les LaMotte Design &amp; Branding Work</title>
+        <meta name="description" content="Browse Les LaMotte’s design portfolio — branding, product design, marketing, and web projects spanning 20+ years of creative work." />
+      </Helmet>
+      <div
+        className="min-h-screen pt-20"
+        style={{ background: "var(--color-background)" }}
+      >
       {/* ── Page Header ── */}
       <section
         className="py-20 text-center relative overflow-hidden"
@@ -269,6 +275,7 @@ export default function Portfolio() {
           </Link>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

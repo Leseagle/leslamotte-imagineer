@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import {
   Mic,
@@ -186,10 +187,15 @@ ${form.message}`;
   };
 
   return (
-    <div
-      className="min-h-screen pt-20"
-      style={{ background: "var(--color-background)" }}
-    >
+    <>
+      <Helmet>
+        <title>Book Les LaMotte to Speak — Motivational Speaker &amp; Imagineer</title>
+        <meta name="description" content="Book Les LaMotte for your next event. Award-winning motivational speaker inspiring audiences to discover their core passions and Imagineer their future." />
+      </Helmet>
+      <div
+        className="min-h-screen pt-20"
+        style={{ background: "var(--color-background)" }}
+      >
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
       <section
         className="relative py-24 text-center overflow-hidden"
@@ -802,6 +808,7 @@ ${form.message}`;
           )}
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }
