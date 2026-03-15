@@ -64,7 +64,8 @@ export default function Music() {
     <>
       <Helmet>
         <title>Music by Les LaMotte — ASCAP Songwriter &amp; Recording Artist</title>
-        <meta name="description" content="Discover the award-winning music of Les LaMotte — 9-time award-winning ASCAP songwriter, recording artist, and Q&amp;A Radio host." />
+        <meta name="description" content="Discover the award-winning music of Les LaMotte — 9-time award-winning ASCAP songwriter, recording artist, and Q&amp;A host." />
+        <link rel="canonical" href="https://leslamotte.com/music" />
       </Helmet>
       <div
         className="min-h-screen pt-20"

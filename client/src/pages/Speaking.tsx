@@ -192,6 +192,7 @@ ${form.message}`;
       <Helmet>
         <title>Book Les LaMotte to Speak — Motivational Speaker &amp; Imagineer</title>
         <meta name="description" content="Book Les LaMotte for your next event. Award-winning motivational speaker inspiring audiences to discover their core passions and Imagineer their future." />
+        <link rel="canonical" href="https://leslamotte.com/speaking" />
       </Helmet>
       <div
         className="min-h-screen pt-20"

@@ -33,6 +33,7 @@ export default function Contact() {
       <Helmet>
         <title>Contact Les LaMotte — Get in Touch</title>
         <meta name="description" content="Reach out to Les LaMotte for speaking inquiries, media requests, book signings, or general questions. Les personally responds to every message." />
+        <link rel="canonical" href="https://leslamotte.com/contact" />
       </Helmet>
       <div className="min-h-screen pt-20" style={{ background: "var(--color-background)" }}>
       {/* Header */}

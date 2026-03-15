@@ -106,7 +106,7 @@ const EPISODES = [
   },
   {
     number: "EP 001",
-    title: "Welcome to Q&A Radio — The Imagineer Pilot",
+    title: "Welcome to Q&A — The Imagineer Pilot",
     description: "The very first episode: Les introduces himself, the show's mission, and what it means to be an Imagineer. A foundational listen for every new follower.",
     duration: "28 min",
     date: "Mar 2022",
@@ -269,8 +269,9 @@ export default function RadioPage() {
   return (
     <>
       <Helmet>
-        <title>Q&amp;A Radio — Les LaMotte Media &amp; Press</title>
-        <meta name="description" content="Listen to Q&amp;A Radio with Les LaMotte — candid conversations on faith, creativity, entrepreneurship, and living a purpose-driven life." />
+        <title>Q&amp;A — Les LaMotte Media &amp; Press</title>
+        <meta name="description" content="Listen to Q&amp;A with Les LaMotte — candid conversations on faith, creativity, entrepreneurship, and living a purpose-driven life." />
+        <link rel="canonical" href="https://leslamotte.com/radio" />
       </Helmet>
       <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
       {/* Page Hero */}
@@ -286,7 +287,7 @@ export default function RadioPage() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-sans tracking-widest uppercase mb-6"
             style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)", background: "rgba(212, 168, 67, 0.08)" }}
           >
-            <Radio size={12} /> Q&A Radio
+            <Radio size={12} /> Q&A
           </div>
           <h1 className="font-display text-5xl md:text-7xl lg:text-8xl tracking-wider mb-6" style={{ color: "var(--color-foreground)" }}>
             Q&A RADIO
@@ -301,7 +302,7 @@ export default function RadioPage() {
           <div className="flex flex-wrap gap-3 justify-center mb-6">
             <ShareButton
               url="https://leslamotte.com/radio"
-              title="Q&A Radio — Les LaMotte"
+              title="Q&A — Les LaMotte"
               description="Candid conversations on faith, creativity, entrepreneurship, and living a purpose-driven life."
             />
           </div>

@@ -6,7 +6,7 @@ const FOOTER_LINKS = [
   { label: "Books",          href: "/books" },
   { label: "Music & Awards", href: "/music" },
   { label: "Music Store",    href: "/music-store" },
-  { label: "Q&A Radio",      href: "/radio" },
+  { label: "Q&A",      href: "/radio" },
   { label: "Portfolio",      href: "/portfolio" },
   { label: "SolarTrek",      href: "/solartrek" },
   { label: "Film",           href: "/film" },

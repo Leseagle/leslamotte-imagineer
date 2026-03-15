@@ -87,7 +87,8 @@ export default function Books() {
     <>
       <Helmet>
         <title>Books by Les LaMotte — Author &amp; Imagineer</title>
-        <meta name="description" content="Explore Les LaMotte’s books on motivation, solar energy, WWII history, and more. Seven published titles to inspire, educate, and empower." />
+        <meta name="description" content="Explore Les LaMotte's books on motivation, solar energy, WWII history, and more. Seven published titles to inspire, educate, and empower." />
+        <link rel="canonical" href="https://leslamotte.com/books" />
       </Helmet>
       <div
         className="min-h-screen pt-20"

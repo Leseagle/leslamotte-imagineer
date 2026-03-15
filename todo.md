@@ -280,3 +280,18 @@
 ## Sitemap & Google Search Console (Round 41)
 - [x] Generate sitemap.xml for all public pages (12 URLs)
 - [x] Add sitemap reference to robots.txt
+
+## Canonical URL Tags (Round 42)
+- [ ] Add canonical link tag to Home page
+- [ ] Add canonical link tag to Speaking page
+- [ ] Add canonical link tag to Books page
+- [ ] Add canonical link tag to Music page
+- [ ] Add canonical link tag to Film page
+- [ ] Add canonical link tag to Portfolio page
+- [ ] Add canonical link tag to Contact page
+- [ ] Add canonical link tag to Radio/Media page
+- [ ] Add canonical link tag to Shop page
+- [ ] Add canonical link tag to MusicStore page
+
+## Rename Q&A Radio → Q&A (Round 43)
+- [x] Replace all occurrences of "Q&A Radio" with "Q&A" across all files
