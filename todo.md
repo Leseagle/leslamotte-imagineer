@@ -276,3 +276,7 @@
 - [x] Add ShareButton to Portfolio page
 - [x] Add ShareButton to Contact page
 - [x] Add ShareButton to Media (Radio) page
+
+## Sitemap & Google Search Console (Round 41)
+- [x] Generate sitemap.xml for all public pages (12 URLs)
+- [x] Add sitemap reference to robots.txt
