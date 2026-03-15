@@ -261,3 +261,7 @@
 - [x] Add unique meta description to Music page (126 chars)
 - [x] Add unique meta description to Film page (160 chars)
 - [x] Add unique meta description to Portfolio page (130 chars)
+
+## Contact & Media Meta Descriptions (Round 39)
+- [x] Add unique meta description to Contact page (143 chars)
+- [x] Add unique meta description to Media (Radio) page (133 chars)

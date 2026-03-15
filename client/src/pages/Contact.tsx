@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
@@ -27,7 +28,12 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen pt-20" style={{ background: "var(--color-background)" }}>
+    <>
+      <Helmet>
+        <title>Contact Les LaMotte — Get in Touch</title>
+        <meta name="description" content="Reach out to Les LaMotte for speaking inquiries, media requests, book signings, or general questions. Les personally responds to every message." />
+      </Helmet>
+      <div className="min-h-screen pt-20" style={{ background: "var(--color-background)" }}>
       {/* Header */}
       <section
         className="py-20 text-center relative overflow-hidden"
@@ -181,6 +187,7 @@ export default function Contact() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

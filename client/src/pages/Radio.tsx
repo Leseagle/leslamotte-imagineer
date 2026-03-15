@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { Radio, Mic, ExternalLink, Play, Clock, Calendar, Headphones, ChevronDown } from "lucide-react";
 
@@ -265,7 +266,12 @@ export default function RadioPage() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
+    <>
+      <Helmet>
+        <title>Q&amp;A Radio — Les LaMotte Media &amp; Press</title>
+        <meta name="description" content="Listen to Q&amp;A Radio with Les LaMotte — candid conversations on faith, creativity, entrepreneurship, and living a purpose-driven life." />
+      </Helmet>
+      <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
       {/* Page Hero */}
       <section className="relative pt-32 pb-20 overflow-hidden">
         <div
@@ -492,6 +498,7 @@ export default function RadioPage() {
           </div>
         </section>
       </RevealSection>
-    </div>
+      </div>
+    </>
   );
 }
