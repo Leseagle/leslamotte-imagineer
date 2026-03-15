@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import ShareButton from "@/components/ShareButton";
 import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
@@ -49,6 +50,9 @@ export default function Contact() {
           <p className="font-sans text-base" style={{ color: "var(--color-muted-foreground)" }}>
             Book Les to speak, inquire about workshops, or just say hello.
           </p>
+          <div className="mt-6">
+            <ShareButton url="https://leslamotte.com/contact" title="Contact Les LaMotte" description="Reach out to Les LaMotte for speaking inquiries, media requests, or general questions." />
+          </div>
         </div>
       </section>
 

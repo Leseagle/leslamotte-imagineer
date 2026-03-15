@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import ShareButton from "@/components/ShareButton";
 import { Link } from "wouter";
 import { Radio, Mic, ExternalLink, Play, Clock, Calendar, Headphones, ChevronDown } from "lucide-react";
 
@@ -297,6 +298,13 @@ export default function RadioPage() {
             Join Les LaMotte for in-depth conversations, listener Q&A sessions, and inspiring stories from the front lines of the Imagineer life.
           </p>
           {/* Subscribe Platforms */}
+          <div className="flex flex-wrap gap-3 justify-center mb-6">
+            <ShareButton
+              url="https://leslamotte.com/radio"
+              title="Q&A Radio — Les LaMotte"
+              description="Candid conversations on faith, creativity, entrepreneurship, and living a purpose-driven life."
+            />
+          </div>
           <div className="flex flex-wrap gap-3 justify-center">
             {PLATFORMS.map((p) => (
               <a

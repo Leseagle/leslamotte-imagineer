@@ -265,3 +265,14 @@
 ## Contact & Media Meta Descriptions (Round 39)
 - [x] Add unique meta description to Contact page (143 chars)
 - [x] Add unique meta description to Media (Radio) page (133 chars)
+
+## Social Share Button (Round 40)
+- [x] Build reusable ShareButton component (Facebook, Twitter/X, LinkedIn, copy link)
+- [x] Add ShareButton to Home page
+- [x] Add ShareButton to Speaking page
+- [x] Add ShareButton to Books page
+- [x] Add ShareButton to Music page
+- [x] Add ShareButton to Film page
+- [x] Add ShareButton to Portfolio page
+- [x] Add ShareButton to Contact page
+- [x] Add ShareButton to Media (Radio) page

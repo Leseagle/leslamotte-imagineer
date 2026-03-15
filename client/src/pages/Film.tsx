@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import ShareButton from "@/components/ShareButton";
 import { Film as FilmIcon, Play, Award, Clapperboard, ExternalLink, ChevronRight, Users, Camera } from "lucide-react";
 
 // ── Scroll-reveal hook (inline for isolation) ──────────────────────────────
@@ -207,6 +208,11 @@ export default function Film() {
               Film Credits
               <ChevronRight size={16} />
             </a>
+            <ShareButton
+              url="https://leslamotte.com/film"
+              title="Film Adaptation — Les LaMotte’s Story"
+              description="Explore the film adaptation opportunity for Les LaMotte’s extraordinary life story."
+            />
           </div>
         </div>
       </section>

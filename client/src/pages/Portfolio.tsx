@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import ShareButton from "@/components/ShareButton";
 import { Layers, Package, Palette, Globe, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
@@ -131,6 +132,9 @@ export default function Portfolio() {
             A lifetime of creative work — from patented product design to brand
             identities, album art, and marketing campaigns.
           </p>
+          <div className="mt-6">
+            <ShareButton url="https://leslamotte.com/portfolio" title="Portfolio — Les LaMotte Design Work" description="Browse Les LaMotte's design portfolio — branding, product design, marketing, and web projects." />
+          </div>
         </div>
       </section>
 

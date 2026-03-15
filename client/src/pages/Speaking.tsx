@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
+import ShareButton from "@/components/ShareButton";
 import { Link } from "wouter";
 import {
   Mic,
@@ -227,6 +228,9 @@ ${form.message}`;
           <button onClick={scrollToForm} className="btn-outline-gold">
             Request a Booking <ArrowRight size={18} />
           </button>
+          <div className="mt-4">
+            <ShareButton url="https://leslamotte.com/speaking" title="Book Les LaMotte to Speak" description="Award-winning motivational speaker inspiring audiences to discover their core passions and Imagineer their future." />
+          </div>
         </div>
       </section>
 

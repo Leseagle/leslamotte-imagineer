@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, BookOpen, Music, Zap, Award, Star } from "lucide-react";
+import ShareButton from "@/components/ShareButton";
 import { useCountUp } from "@/hooks/useCountUp";
 
 // ── Marquee items ──────────────────────────────────────────────────────────
@@ -253,6 +254,11 @@ export default function Home() {
               <Link href="/music" className="btn-outline-gold">
                 Hear the Music <ArrowRight size={18} />
               </Link>
+              <ShareButton
+                url="https://leslamotte.com"
+                title="Les LaMotte — Speaker, Author & Imagineer"
+                description="Discover the world of Les LaMotte — motivational speaker, author, designer, and Imagineer."
+              />
             </div>
           </div>
         </div>

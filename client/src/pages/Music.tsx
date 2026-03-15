@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
+import ShareButton from "@/components/ShareButton";
 import { Music as MusicIcon, Award, Radio, ExternalLink, Star, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
@@ -93,6 +94,9 @@ export default function Music() {
           >
             Multi-award winning worship music played on radio stations around the world.
           </p>
+          <div className="mt-6">
+            <ShareButton url="https://leslamotte.com/music" title="Music by Les LaMotte" description="Discover the award-winning music of Les LaMotte — 9-time ASCAP songwriter and recording artist." />
+          </div>
         </div>
       </section>
 

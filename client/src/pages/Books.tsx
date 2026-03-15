@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
+import ShareButton from "@/components/ShareButton";
 import { ExternalLink, BookOpen, ArrowRight, Zap } from "lucide-react";
 import { Link } from "wouter";
 
@@ -120,6 +121,9 @@ export default function Books() {
             From motivational memoir to DIY solar guides — Les LaMotte's books
             inspire, educate, and empower readers worldwide.
           </p>
+          <div className="mt-6">
+            <ShareButton url="https://leslamotte.com/books" title="Books by Les LaMotte" description="Explore Les LaMotte's books on motivation, solar energy, WWII history, and more." />
+          </div>
         </div>
       </section>
 
