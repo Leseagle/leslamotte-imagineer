@@ -218,7 +218,7 @@ ${form.message}`;
             "Every great movement starts with a single inspired person. Let Les
             help your audience become that person."
           </blockquote>
-          <button onClick={scrollToForm} className="btn-cta">
+          <button onClick={scrollToForm} className="btn-outline-gold">
             Request a Booking <ArrowRight size={18} />
           </button>
         </div>
@@ -772,7 +772,7 @@ ${form.message}`;
               <button
                 type="submit"
                 disabled={submitBooking.isPending}
-                className="btn-cta w-full justify-center"
+                className="btn-outline-gold w-full justify-center"
                 style={{ opacity: submitBooking.isPending ? 0.7 : 1 }}
               >
                 {submitBooking.isPending ? (

@@ -200,7 +200,7 @@ function MessageModal({
         <div className="flex gap-3 mt-6">
           <a
             href={`mailto:${submission.email}?subject=Re: ${encodeURIComponent(submission.subject ?? "Your message")}`}
-            className="btn-cta text-sm px-4 py-2"
+            className="btn-outline-gold text-sm px-4 py-2"
           >
             <Mail size={14} /> Reply via Email
           </a>
@@ -314,7 +314,7 @@ export default function AdminContact() {
         >
           SIGN IN REQUIRED
         </h1>
-        <a href={getLoginUrl()} className="btn-cta">
+        <a href={getLoginUrl()} className="btn-outline-gold">
           Sign In
         </a>
       </div>
@@ -391,7 +391,7 @@ export default function AdminContact() {
                   `contact-submissions-${new Date().toISOString().slice(0, 10)}.csv`
                 )
               }
-              className="btn-cta text-sm px-4 py-2"
+              className="btn-outline-gold text-sm px-4 py-2"
               disabled={rows.length === 0}
             >
               <Download size={14} /> Export CSV
@@ -662,7 +662,7 @@ export default function AdminContact() {
               <button
                 onClick={() => deleteMutation.mutate({ id: confirmRow.id })}
                 disabled={deleteMutation.isPending}
-                className="btn-cta text-sm px-5 py-2"
+                className="btn-outline-gold text-sm px-5 py-2"
                 style={{ background: "var(--color-destructive)" }}
               >
                 {deleteMutation.isPending ? "Deleting…" : "Delete"}

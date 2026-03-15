@@ -165,7 +165,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={submitContact.isPending}
-                    className="btn-cta w-full justify-center"
+                    className="btn-outline-gold w-full justify-center"
                   >
                     {submitContact.isPending ? "Sending…" : (<><Send size={16} /> Send Message</>)}
                   </button>

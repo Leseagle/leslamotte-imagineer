@@ -144,7 +144,7 @@ export default function Terms() {
             <Link href="/privacy" className="btn-outline-gold">
               Privacy Policy
             </Link>
-            <Link href="/contact" className="btn-cta">
+            <Link href="/contact" className="btn-outline-gold">
               Contact Us
             </Link>
           </div>

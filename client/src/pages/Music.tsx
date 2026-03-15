@@ -172,7 +172,7 @@ export default function Music() {
               </p>
               <Link
                 href="/music-store"
-                className="btn-cta inline-flex"
+                className="btn-outline-gold inline-flex"
               >
                 Listen &amp; Learn More <ArrowRight size={16} />
               </Link>
@@ -387,7 +387,7 @@ export default function Music() {
             The official Sonrise A New Tomorrow songbook — lyrics, chord charts,
             and the stories behind the music.
           </p>
-          <Link href="/books" className="btn-cta inline-flex">
+          <Link href="/books" className="btn-outline-gold inline-flex">
             View All Books
           </Link>
         </div>

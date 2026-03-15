@@ -277,7 +277,7 @@ export default function Portfolio() {
             Les brings decades of design experience to every project.
             Get in touch to discuss your needs.
           </p>
-          <Link href="/contact" className="btn-cta inline-flex">
+          <Link href="/contact" className="btn-outline-gold inline-flex">
             Contact Les <ArrowRight size={18} />
           </Link>
         </div>

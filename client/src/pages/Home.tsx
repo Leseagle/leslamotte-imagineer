@@ -452,7 +452,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <Link href="/contact" className="btn-cta inline-flex">
+              <Link href="/contact" className="btn-outline-gold inline-flex">
                 Book Les to Speak <ArrowRight size={18} />
               </Link>
             </div>
@@ -582,7 +582,7 @@ export default function Home() {
             passions and start building the life you were designed to live.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/books" className="btn-cta">
+            <Link href="/books" className="btn-outline-gold">
               Get the Book <ArrowRight size={18} />
             </Link>
             <Link href="/contact" className="btn-outline-gold">

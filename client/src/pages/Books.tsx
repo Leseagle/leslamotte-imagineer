@@ -217,7 +217,7 @@ export default function Books() {
                   href={featured.amazonUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-cta inline-flex"
+                  className="btn-outline-gold inline-flex"
                 >
                   Buy on Amazon <ExternalLink size={16} />
                 </a>
@@ -367,7 +367,7 @@ export default function Books() {
             </div>
 
             {/* CTA */}
-            <Link href="/solartrek" className="btn-cta inline-flex flex-shrink-0">
+            <Link href="/solartrek" className="btn-outline-gold inline-flex flex-shrink-0">
               Discover SolarTrek <ArrowRight size={16} />
             </Link>
           </div>
@@ -395,7 +395,7 @@ export default function Books() {
           >
             Book Les for your next event, conference, or workshop.
           </p>
-          <Link href="/contact" className="btn-cta inline-flex">
+          <Link href="/contact" className="btn-outline-gold inline-flex">
             Contact Les <ArrowRight size={18} />
           </Link>
         </div>

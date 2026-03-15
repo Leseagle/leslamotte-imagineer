@@ -143,10 +143,7 @@ export default function NewsletterSignup() {
             <button
               type="submit"
               disabled={status === "loading" || !email.trim()}
-              className="shrink-0 flex items-center gap-1.5 px-4 py-2.5 rounded-lg font-sans text-sm font-semibold tracking-wide transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ background: "oklch(0.38 0.12 10)", color: "oklch(0.95 0.005 75)", border: "1px solid oklch(0.45 0.12 10)" }}
-              onMouseEnter={(e) => { if (status !== "loading") (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.44 0.13 10)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.38 0.12 10)"; }}
+              className="btn-outline-gold shrink-0 px-4 py-2.5 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {status === "loading" ? <Loader2 size={15} className="animate-spin" /> : <><span>Subscribe</span><ArrowRight size={14} /></>}
             </button>

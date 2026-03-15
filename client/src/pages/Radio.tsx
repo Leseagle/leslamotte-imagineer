@@ -362,8 +362,7 @@ export default function RadioPage() {
                       href={EPISODES[0].listenUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded font-sans text-sm font-semibold tracking-wide transition-all duration-200"
-                      style={{ background: "var(--color-cta)", color: "#fff" }}
+                      className="btn-outline-gold px-6 py-2"
                     >
                       <Play size={14} fill="currentColor" /> Listen Now
                     </a>
@@ -477,8 +476,7 @@ export default function RadioPage() {
               <div className="flex flex-wrap gap-4 justify-center">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
-                  style={{ background: "var(--color-cta)", color: "#fff" }}
+                  className="btn-outline-gold px-8 py-3"
                 >
                   <ExternalLink size={14} /> Pitch Your Story
                 </Link>

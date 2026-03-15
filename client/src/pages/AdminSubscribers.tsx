@@ -223,7 +223,7 @@ export default function AdminSubscribers() {
           <h2 className="font-display text-2xl mb-3" style={{ color: "var(--color-foreground)" }}>
             SIGN IN REQUIRED
           </h2>
-          <a href={getLoginUrl()} className="btn-cta inline-flex">
+          <a href={getLoginUrl()} className="btn-outline-gold inline-flex">
             Sign In
           </a>
         </div>

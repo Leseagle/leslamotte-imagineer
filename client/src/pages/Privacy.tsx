@@ -129,7 +129,7 @@ export default function Privacy() {
             <Link href="/terms" className="btn-outline-gold">
               Terms of Service
             </Link>
-            <Link href="/contact" className="btn-cta">
+            <Link href="/contact" className="btn-outline-gold">
               Contact Us
             </Link>
           </div>

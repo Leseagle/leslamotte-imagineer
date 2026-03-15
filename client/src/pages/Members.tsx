@@ -212,7 +212,7 @@ function LoginGate() {
             community for those committed to building the life they were
             designed to live."
           </p>
-          <a href={getLoginUrl()} className="btn-cta inline-flex">
+          <a href={getLoginUrl()} className="btn-outline-gold inline-flex">
             Sign In to Access <ArrowRight size={18} />
           </a>
           <p className="font-sans text-xs mt-4" style={{ color: "var(--color-muted-foreground)" }}>
@@ -270,7 +270,7 @@ function LoginGate() {
             ))}
           </div>
           <div className="text-center mt-10">
-            <a href={getLoginUrl()} className="btn-cta inline-flex">
+            <a href={getLoginUrl()} className="btn-outline-gold inline-flex">
               Join the Imagineer Community <ArrowRight size={18} />
             </a>
           </div>
@@ -400,18 +400,7 @@ function MemberDashboard({ userName }: { userName: string }) {
                   {res.desc}
                 </p>
                 <button
-                  className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded font-sans text-xs font-semibold tracking-wide transition-all"
-                  style={{
-                    background: "oklch(0.82 0.1 75 / 0.1)",
-                    border: "1px solid oklch(0.82 0.1 75 / 0.3)",
-                    color: "var(--color-gold)",
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.82 0.1 75 / 0.2)";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.82 0.1 75 / 0.1)";
-                  }}
+                  className="btn-outline-gold w-full py-2 px-4 text-xs"
                    onClick={() => {
                      toast.info(`${res.title} — This resource will be available once Les uploads the files to the Members area.`);
                    }}

@@ -243,3 +243,9 @@
 - [x] Add "Download Receipt (PDF)" button to OrderSuccess page with loading state
 - [x] Style PDF with Les LaMotte branding (gold header, order details, footer)
 - [x] 58 tests passing
+
+## Gold-Outline Button Standardisation (Round 34)
+- [x] Define reusable gold-outline button CSS class in index.css
+- [x] Update all CTA buttons across all pages to use gold-outline style
+- [x] Update form submit buttons to use gold-outline style
+- [x] Update newsletter popup and footer subscribe buttons to gold-outline style

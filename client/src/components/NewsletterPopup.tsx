@@ -274,16 +274,7 @@ export default function NewsletterPopup() {
               <button
                 type="submit"
                 disabled={subscribe.isPending || !email.trim()}
-                className="w-full py-3 rounded-lg font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-                style={{ background: "oklch(0.38 0.12 10)", color: "#fff" }}
-                onMouseEnter={(e) => {
-                  if (!subscribe.isPending) {
-                    (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.44 0.12 10)";
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.38 0.12 10)";
-                }}
+                className="btn-outline-gold w-full py-3 justify-center disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {subscribe.isPending ? (
                   <span className="flex items-center justify-center gap-2">

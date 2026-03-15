@@ -90,8 +90,7 @@ function BuyDirectButton({ productId, label = "Buy Direct" }: { productId: strin
     <button
       onClick={handleBuy}
       disabled={loading}
-      className="inline-flex items-center gap-2 px-6 py-3 rounded font-sans text-sm font-semibold tracking-wide transition-all duration-200 disabled:opacity-60"
-      style={{ background: "var(--color-cta)", color: "#fff" }}
+      className="btn-outline-gold px-6 py-3 disabled:opacity-60"
     >
       {loading ? <Loader2 size={14} className="animate-spin" /> : <CreditCard size={14} />}
       {loading ? "Opening Checkout…" : label}
@@ -234,8 +233,7 @@ export default function Shop() {
                         <div className="flex flex-wrap gap-3">
                           <a
                             href={product.notifyUrl}
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded font-sans text-sm font-semibold tracking-wide transition-all duration-200"
-                            style={{ background: "var(--color-cta)", color: "#fff" }}
+                            className="btn-outline-gold px-6 py-3"
                           >
                             <Bell size={14} /> Notify Me
                           </a>
@@ -333,8 +331,7 @@ export default function Shop() {
             </p>
             <Link
               href="/#newsletter"
-              className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
-              style={{ background: "var(--color-cta)", color: "#fff" }}
+              className="btn-outline-gold px-8 py-3"
             >
               Subscribe to Newsletter
             </Link>

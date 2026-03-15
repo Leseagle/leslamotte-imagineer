@@ -101,7 +101,7 @@ export default function SolarTrek() {
                 href="https://www.amazon.com/Build-ENERGY-Solar-Charger-Yourself-ebook/dp/B09TX2DMFL"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-cta inline-flex"
+                className="btn-outline-gold inline-flex"
               >
                 Get the Book <ExternalLink size={16} />
               </a>
@@ -143,7 +143,7 @@ export default function SolarTrek() {
           <p className="font-sans text-sm mb-6" style={{ color: "var(--color-muted-foreground)" }}>
             Bring SolarTrek to your school, community, or organization. Contact Les to schedule a hands-on workshop.
           </p>
-          <Link href="/contact" className="btn-cta inline-flex">
+          <Link href="/contact" className="btn-outline-gold inline-flex">
             Contact Les <ArrowRight size={18} />
           </Link>
         </div>

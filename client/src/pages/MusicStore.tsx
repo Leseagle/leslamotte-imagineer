@@ -115,8 +115,7 @@ function BuyDirectButton({ productId, label = "Buy Direct" }: { productId: strin
     <button
       onClick={handleBuy}
       disabled={loading}
-      className="inline-flex items-center gap-1.5 px-4 py-2 rounded font-sans text-xs font-semibold tracking-wide transition-all duration-200 disabled:opacity-60"
-      style={{ background: "oklch(0.82 0.1 75)", color: "oklch(0.12 0.008 60)" }}
+      className="btn-outline-gold px-4 py-2 text-xs disabled:opacity-60"
     >
       {loading ? <Loader2 size={11} className="animate-spin" /> : <CreditCard size={11} />}
       {loading ? "Opening…" : label}
@@ -369,8 +368,7 @@ export default function MusicStore() {
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
                 href="/speaking"
-                className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
-                style={{ background: "var(--color-cta)", color: "#fff" }}
+                className="btn-outline-gold px-8 py-3"
               >
                 Book Les to Perform
               </Link>

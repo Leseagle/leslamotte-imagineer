@@ -62,8 +62,7 @@ export default function OrderSuccess() {
           <div className="flex flex-wrap gap-3 justify-center">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all"
-              style={{ background: "var(--color-cta)", color: "#fff" }}
+              className="btn-outline-gold px-6 py-3"
             >
               <ShoppingBag size={14} /> Visit Shop
             </Link>
@@ -269,16 +268,14 @@ export default function OrderSuccess() {
           {isMusic ? (
             <Link
               href="/music-store"
-              className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all"
-              style={{ background: "var(--color-cta)", color: "#fff" }}
+              className="btn-outline-gold px-8 py-3"
             >
               <Music size={14} /> Browse More Music <ArrowRight size={14} />
             </Link>
           ) : (
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all"
-              style={{ background: "var(--color-cta)", color: "#fff" }}
+              className="btn-outline-gold px-8 py-3"
             >
               <ShoppingBag size={14} /> Back to Shop <ArrowRight size={14} />
             </Link>
@@ -337,12 +334,7 @@ function DownloadReceiptButton({ sessionId }: { sessionId: string }) {
       <button
         onClick={handleDownload}
         disabled={downloading}
-        className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all disabled:opacity-60 disabled:cursor-not-allowed"
-        style={{
-          borderColor: "oklch(0.82 0.1 75)",
-          color: "oklch(0.82 0.1 75)",
-          background: "oklch(0.82 0.1 75 / 0.06)",
-        }}
+        className="btn-outline-gold px-8 py-3 disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {downloading ? (
           <Loader2 size={14} className="animate-spin" />
