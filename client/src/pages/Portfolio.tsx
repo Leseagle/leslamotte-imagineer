@@ -143,11 +143,24 @@ export default function Portfolio() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`btn-outline-gold px-4 py-2 text-sm ${
+                className={`font-sans text-sm px-4 py-2 rounded transition-all duration-200 ${
                   activeCategory === cat
-                    ? "!bg-[var(--color-gold)] !text-[oklch(0.06_0.004_60)]"
-                    : ""
+                    ? "text-[oklch(0.06_0.004_60)]"
+                    : "hover:border-[oklch(0.82_0.1_75/0.5)]"
                 }`}
+                style={
+                  activeCategory === cat
+                    ? {
+                        background: "var(--color-gold)",
+                        border: "1px solid var(--color-gold)",
+                        color: "oklch(0.06 0.004 60)",
+                      }
+                    : {
+                        background: "transparent",
+                        border: "1px solid var(--color-border)",
+                        color: "var(--color-muted-foreground)",
+                      }
+                }
               >
                 {cat}
               </button>
