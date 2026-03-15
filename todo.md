@@ -252,3 +252,7 @@
 
 ## Portfolio Filter Tabs Gold-Outline (Round 35)
 - [x] Update Portfolio category filter tabs to use btn-outline-gold style with gold-filled active state
+
+## Homepage SEO Fix (Round 36)
+- [x] Reduce meta keywords from 10 to 6 focused terms
+- [x] Shorten meta description to 114 characters (was 161)
