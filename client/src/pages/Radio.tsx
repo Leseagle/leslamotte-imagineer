@@ -124,15 +124,6 @@ const PLATFORMS = [
   { name: "iHeart Radio", url: "https://www.iheart.com/search/?keywords=Les+LaMotte", color: "#C6002B" },
 ];
 
-const CATEGORY_COLORS: Record<string, string> = {
-  "Motivation": "oklch(0.82 0.1 75)",
-  "Faith & Creativity": "oklch(0.7 0.1 260)",
-  "SolarTrek": "oklch(0.7 0.12 150)",
-  "Publishing": "oklch(0.75 0.1 10)",
-  "Entrepreneurship": "oklch(0.75 0.08 200)",
-  "Q&A": "oklch(0.82 0.1 75)",
-};
-
 // Fallback RGB colors for Safari < 16.4
 const CATEGORY_COLORS_RGB: Record<string, string> = {
   "Motivation": "#d4a843",
@@ -168,7 +159,6 @@ function RevealSection({ children, className = "" }: { children: React.ReactNode
 }
 
 function EpisodeCard({ ep }: { ep: typeof EPISODES[0] }) {
-  const categoryColor = CATEGORY_COLORS[ep.category] ?? "oklch(0.82 0.1 75)";
   const categoryColorRgb = CATEGORY_COLORS_RGB[ep.category] ?? "#d4a843";
 
   return (
@@ -247,11 +237,15 @@ export default function RadioPage() {
   const archiveEpisodes = EPISODES.slice(1);
   const [visibleCount, setVisibleCount] = useState(EPISODES_PER_PAGE);
   const [isLoading, setIsLoading] = useState(false);
+  const [sortOrder, setSortOrder] = useState<"latest" | "oldest">("latest");
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
-  const visibleEpisodes = archiveEpisodes.slice(0, visibleCount);
-  const hasMore = visibleCount < archiveEpisodes.length;
-  const remaining = archiveEpisodes.length - visibleCount;
+  const sortedEpisodes = sortOrder === "latest"
+    ? [...archiveEpisodes]
+    : [...archiveEpisodes].reverse();
+  const visibleEpisodes = sortedEpisodes.slice(0, visibleCount);
+  const hasMore = visibleCount < sortedEpisodes.length;
+  const remaining = sortedEpisodes.length - visibleCount;
 
   function handleLoadMore() {
     setIsLoading(true);
@@ -397,6 +391,23 @@ export default function RadioPage() {
               <div className="h-px flex-1 max-w-12" style={{ background: "var(--color-gold)" }} />
               <span className="font-sans text-xs tracking-widest uppercase" style={{ color: "var(--color-gold)" }}>Episode Archive</span>
               <div className="h-px flex-1 max-w-12" style={{ background: "var(--color-gold)" }} />
+            </div>
+            {/* Sort controls */}
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <button
+                onClick={() => { setSortOrder("latest"); setVisibleCount(EPISODES_PER_PAGE); }}
+                className={sortOrder === "latest" ? "btn-outline-gold px-4 py-2 text-xs" : "px-4 py-2 text-xs font-sans border rounded transition-colors"}
+                style={sortOrder !== "latest" ? { borderColor: "var(--color-border)", color: "var(--color-muted-foreground)", background: "transparent" } : {}}
+              >
+                Latest First
+              </button>
+              <button
+                onClick={() => { setSortOrder("oldest"); setVisibleCount(EPISODES_PER_PAGE); }}
+                className={sortOrder === "oldest" ? "btn-outline-gold px-4 py-2 text-xs" : "px-4 py-2 text-xs font-sans border rounded transition-colors"}
+                style={sortOrder !== "oldest" ? { borderColor: "var(--color-border)", color: "var(--color-muted-foreground)", background: "transparent" } : {}}
+              >
+                Oldest First
+              </button>
             </div>
             <p className="text-center font-sans text-xs mb-10" style={{ color: "var(--color-muted)" }}>
               Showing {visibleEpisodes.length} of {archiveEpisodes.length} episodes

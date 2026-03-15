@@ -23,11 +23,6 @@ export function useCountUp(target: number, duration = 2000, active = false) {
       return;
     }
 
-    const getNow = (): number =>
-      typeof performance !== "undefined" && typeof performance.now === "function"
-        ? performance.now()
-        : Date.now();
-
     const animate = (timestamp: number) => {
       if (startRef.current === null) startRef.current = timestamp;
       const elapsed = timestamp - startRef.current;
@@ -42,9 +37,6 @@ export function useCountUp(target: number, duration = 2000, active = false) {
       }
     };
 
-    // Use performance.now() for the initial timestamp to avoid issues
-    // with DOMHighResTimeStamp inconsistencies in older Safari
-    const startTime = getNow();
     const wrappedAnimate = (ts: number) => animate(ts);
     frameRef.current = requestAnimationFrame(wrappedAnimate);
 

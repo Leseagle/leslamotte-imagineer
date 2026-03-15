@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
-import { Music, ExternalLink, ShoppingCart, Headphones, Radio, Award, Play, CreditCard, Loader2 } from "lucide-react";
+import { Music, ExternalLink, ShoppingCart, Headphones, Award, Play, CreditCard, Loader2 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 

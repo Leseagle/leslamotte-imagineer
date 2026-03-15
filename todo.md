@@ -295,3 +295,13 @@
 
 ## Rename Q&A Radio → Q&A (Round 43)
 - [x] Replace all occurrences of "Q&A Radio" with "Q&A" across all files
+
+## Q&A Sort Filter (Round 44)
+- [x] Add Sort by Latest / Sort by Oldest controls to Q&A episode list
+
+## Full Link Audit & Fix (Round 45)
+- [ ] Audit all nav links, buttons, and CTAs across every page
+- [ ] Fix all dead links, broken routes, 401 errors, and placeholder buttons
+
+## Dead Code Removal (Round 46)
+- [x] Remove unused imports, unreachable routes, no-op handlers, and unused components

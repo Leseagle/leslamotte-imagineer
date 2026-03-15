@@ -5,7 +5,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 import {
   Shield, Search, Download, Trash2, Mail, Calendar,
-  MessageSquare, User, ChevronUp, ChevronDown, X, Eye,
+  MessageSquare, ChevronUp, ChevronDown, X, Eye,
   InboxIcon,
 } from "lucide-react";
 
@@ -243,8 +243,6 @@ export default function AdminContact() {
       setConfirmDelete(null);
     },
   });
-
-  const utils = trpc.useUtils();
 
   // Sort client-side
   const rows = useMemo(() => {
