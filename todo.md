@@ -305,3 +305,7 @@
 
 ## Dead Code Removal (Round 46)
 - [x] Remove unused imports, unreachable routes, no-op handlers, and unused components
+
+## 404 Not Found Page (Round 47)
+- [x] Create branded NotFound.tsx page with Return Home button
+- [x] Register as catch-all route in App.tsx (already wired)
