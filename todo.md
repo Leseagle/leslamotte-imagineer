@@ -249,3 +249,7 @@
 - [x] Update all CTA buttons across all pages to use gold-outline style
 - [x] Update form submit buttons to use gold-outline style
 - [x] Update newsletter popup and footer subscribe buttons to gold-outline style
+
+## Open Graph Tags (Round 37)
+- [x] Add og:title, og:description, og:image, og:url, og:type to index.html
+- [x] Add Twitter Card meta tags to index.html
