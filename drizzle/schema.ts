@@ -77,24 +77,3 @@ export const filmInquiries = mysqlTable("film_inquiries", {
 
 export type FilmInquiry = typeof filmInquiries.$inferSelect;
 export type InsertFilmInquiry = typeof filmInquiries.$inferInsert;
-
-// ── Orders ───────────────────────────────────────────────────────────────────────
-export const orders = mysqlTable("orders", {
-  id: int("id").autoincrement().primaryKey(),
-  stripeSessionId: varchar("stripeSessionId", { length: 255 }).notNull().unique(),
-  userId: int("userId"),                          // null = guest checkout
-  customerEmail: varchar("customerEmail", { length: 320 }).notNull(),
-  customerName: varchar("customerName", { length: 255 }),
-  productId: varchar("productId", { length: 100 }).notNull(),
-  productName: varchar("productName", { length: 255 }).notNull(),
-  quantity: int("quantity").notNull().default(1),
-  amountTotal: int("amountTotal").notNull(),       // cents
-  currency: varchar("currency", { length: 10 }).notNull().default("usd"),
-  paymentStatus: varchar("paymentStatus", { length: 50 }).notNull().default("paid"),
-  cardBrand: varchar("cardBrand", { length: 50 }),
-  cardLast4: varchar("cardLast4", { length: 4 }),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-});
-
-export type Order = typeof orders.$inferSelect;
-export type InsertOrder = typeof orders.$inferInsert;

@@ -223,7 +223,7 @@ export default function AdminSubscribers() {
           <h2 className="font-display text-2xl mb-3" style={{ color: "var(--color-foreground)" }}>
             SIGN IN REQUIRED
           </h2>
-          <a href={getLoginUrl()} className="btn-outline-gold inline-flex">
+          <a href={getLoginUrl()} className="btn-cta inline-flex">
             Sign In
           </a>
         </div>
@@ -290,14 +290,31 @@ export default function AdminSubscribers() {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => refetch()}
-                className="btn-outline-gold text-xs px-4 py-2"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg font-sans text-xs transition-all"
+                style={{
+                  background: "oklch(0.82 0.1 75 / 0.08)",
+                  border: "1px solid oklch(0.82 0.1 75 / 0.2)",
+                  color: "var(--color-gold)",
+                }}
               >
                 <RefreshCw size={13} /> Refresh
               </button>
               <button
                 onClick={() => exportToCSV(displayedRows)}
                 disabled={displayedRows.length === 0}
-                className="btn-outline-gold text-xs px-4 py-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg font-sans text-xs font-semibold tracking-wide transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                style={{
+                  background: "oklch(0.38 0.12 10)",
+                  border: "1px solid oklch(0.45 0.12 10)",
+                  color: "oklch(0.95 0.005 75)",
+                }}
+                onMouseEnter={(e) => {
+                  if (displayedRows.length > 0)
+                    (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.44 0.13 10)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.38 0.12 10)";
+                }}
               >
                 <Download size={13} /> Export CSV ({displayedRows.length})
               </button>

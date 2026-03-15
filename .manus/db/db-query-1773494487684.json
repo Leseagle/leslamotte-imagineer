@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE `orders` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`stripeSessionId` varchar(255) NOT NULL,\n\t`userId` int,\n\t`customerEmail` varchar(320) NOT NULL,\n\t`customerName` varchar(255),\n\t`productId` varchar(100) NOT NULL,\n\t`productName` varchar(255) NOT NULL,\n\t`quantity` int NOT NULL DEFAULT 1,\n\t`amountTotal` int NOT NULL,\n\t`currency` varchar(10) NOT NULL DEFAULT 'usd',\n\t`paymentStatus` varchar(50) NOT NULL DEFAULT 'paid',\n\t`cardBrand` varchar(50),\n\t`cardLast4` varchar(4),\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `orders_id` PRIMARY KEY(`id`),\n\tCONSTRAINT `orders_stripeSessionId_unique` UNIQUE(`stripeSessionId`)\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 27tCrNWdmQHZC2L.3a64367ba5b4 --database BEF25Ss4r8FxWcMNMrcGxy --execute CREATE TABLE `orders` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`stripeSessionId` varchar(255) NOT NULL,\n\t`userId` int,\n\t`customerEmail` varchar(320) NOT NULL,\n\t`customerName` varchar(255),\n\t`productId` varchar(100) NOT NULL,\n\t`productName` varchar(255) NOT NULL,\n\t`quantity` int NOT NULL DEFAULT 1,\n\t`amountTotal` int NOT NULL,\n\t`currency` varchar(10) NOT NULL DEFAULT 'usd',\n\t`paymentStatus` varchar(50) NOT NULL DEFAULT 'paid',\n\t`cardBrand` varchar(50),\n\t`cardLast4` varchar(4),\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `orders_id` PRIMARY KEY(`id`),\n\tCONSTRAINT `orders_stripeSessionId_unique` UNIQUE(`stripeSessionId`)\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 645
-}

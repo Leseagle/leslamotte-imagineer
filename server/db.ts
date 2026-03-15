@@ -1,6 +1,6 @@
 import { eq, desc, count, and, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, orders, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertOrder } from "../drizzle/schema";
+import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -389,41 +389,4 @@ export async function deleteFilmInquiry(id: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.delete(filmInquiries).where(eq(filmInquiries.id, id));
-}
-
-// ── Orders ────────────────────────────────────────────────────────────────────
-export async function saveOrder(order: InsertOrder) {
-  const db = await getDb();
-  if (!db) throw new Error("Database not available");
-  // Upsert — ignore duplicate session IDs (idempotent webhook handling)
-  await db
-    .insert(orders)
-    .values(order)
-    .onDuplicateKeyUpdate({ set: { paymentStatus: order.paymentStatus } });
-}
-
-export async function listOrdersByUserId(userId: number) {
-  const db = await getDb();
-  if (!db) throw new Error("Database not available");
-  return db
-    .select()
-    .from(orders)
-    .where(eq(orders.userId, userId))
-    .orderBy(desc(orders.createdAt));
-}
-
-export async function listOrdersByEmail(email: string) {
-  const db = await getDb();
-  if (!db) throw new Error("Database not available");
-  return db
-    .select()
-    .from(orders)
-    .where(eq(orders.customerEmail, email))
-    .orderBy(desc(orders.createdAt));
-}
-
-export async function listAllOrders() {
-  const db = await getDb();
-  if (!db) throw new Error("Database not available");
-  return db.select().from(orders).orderBy(desc(orders.createdAt));
 }

@@ -62,13 +62,15 @@ export default function OrderSuccess() {
           <div className="flex flex-wrap gap-3 justify-center">
             <Link
               href="/shop"
-              className="btn-outline-gold"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all"
+              style={{ background: "var(--color-cta)", color: "#fff" }}
             >
               <ShoppingBag size={14} /> Visit Shop
             </Link>
             <Link
               href="/contact"
-              className="btn-outline-gold"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all"
+              style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
             >
               Contact Us
             </Link>
@@ -267,21 +269,24 @@ export default function OrderSuccess() {
           {isMusic ? (
             <Link
               href="/music-store"
-              className="btn-outline-gold"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all"
+              style={{ background: "var(--color-cta)", color: "#fff" }}
             >
               <Music size={14} /> Browse More Music <ArrowRight size={14} />
             </Link>
           ) : (
             <Link
               href="/shop"
-              className="btn-outline-gold"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded font-sans text-sm font-semibold tracking-widest uppercase transition-all"
+              style={{ background: "var(--color-cta)", color: "#fff" }}
             >
               <ShoppingBag size={14} /> Back to Shop <ArrowRight size={14} />
             </Link>
           )}
           <Link
             href="/"
-              className="btn-outline-gold"
+            className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all"
+            style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
           >
             Return Home
           </Link>
@@ -332,7 +337,12 @@ function DownloadReceiptButton({ sessionId }: { sessionId: string }) {
       <button
         onClick={handleDownload}
         disabled={downloading}
-        className="btn-outline-gold disabled:opacity-60 disabled:cursor-not-allowed"
+        className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+        style={{
+          borderColor: "oklch(0.82 0.1 75)",
+          color: "oklch(0.82 0.1 75)",
+          background: "oklch(0.82 0.1 75 / 0.06)",
+        }}
       >
         {downloading ? (
           <Loader2 size={14} className="animate-spin" />

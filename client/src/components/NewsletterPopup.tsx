@@ -2,60 +2,28 @@ import { useEffect, useRef, useState } from "react";
 import { X, Mail, Sparkles } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
-// After a successful subscription, suppress for 30 days across sessions
-const SUBSCRIBED_KEY = "les_newsletter_subscribed";
-const SUPPRESS_DAYS = 30;
-// Per-session key: show once per browser session on the Home page
-const SESSION_KEY = "les_newsletter_popup_shown";
+const STORAGE_KEY = "les_newsletter_popup_dismissed";
+const DISMISS_DAYS = 30;
 const DELAY_MS = 3000;
 
-function hasSubscribedRecently(): boolean {
-  try {
-    const raw = localStorage.getItem(SUBSCRIBED_KEY);
-    if (!raw) return false;
-    const { until } = JSON.parse(raw) as { until: number };
-    return Date.now() < until;
-  } catch {
-    return false;
-  }
-}
-
-function markSubscribed() {
-  try {
-    const until = Date.now() + SUPPRESS_DAYS * 24 * 60 * 60 * 1000;
-    localStorage.setItem(SUBSCRIBED_KEY, JSON.stringify({ until }));
-  } catch {
-    // ignore storage errors
-  }
-}
-
-function hasShownThisSession(): boolean {
-  try {
-    return sessionStorage.getItem(SESSION_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function markShownThisSession() {
-  try {
-    sessionStorage.setItem(SESSION_KEY, "1");
-  } catch {
-    // ignore
-  }
-}
-
 function shouldShowPopup(): boolean {
-  // Never show if user subscribed recently
-  if (hasSubscribedRecently()) return false;
-  // Only show once per browser session
-  if (hasShownThisSession()) return false;
-  return true;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return true;
+    const { until } = JSON.parse(raw) as { until: number };
+    return Date.now() > until;
+  } catch {
+    return true;
+  }
 }
 
 function dismissPopup() {
-  // Just mark as shown this session — does NOT suppress future sessions
-  markShownThisSession();
+  try {
+    const until = Date.now() + DISMISS_DAYS * 24 * 60 * 60 * 1000;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ until }));
+  } catch {
+    // ignore storage errors
+  }
 }
 
 export default function NewsletterPopup() {
@@ -75,12 +43,8 @@ export default function NewsletterPopup() {
       } else {
         setStatus("success");
       }
-      markSubscribed();
-      markShownThisSession();
-      // Close popup after a short delay
-      setTimeout(() => {
-        closePopup();
-      }, 2500);
+      dismissPopup();
+      setTimeout(() => closePopup(), 3000);
     },
     onError: () => {
       setStatus("error");
@@ -297,7 +261,7 @@ export default function NewsletterPopup() {
                   >
                     {marketingConsent && (
                       <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                        <path d="M1 4L3.5 6.5L9 1" stroke="#0f0c09" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M1 4L3.5 6.5L9 1" stroke="#1a1410" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                     )}
                   </div>

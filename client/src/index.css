@@ -194,7 +194,7 @@
     .container { padding-left: 2rem; padding-right: 2rem; max-width: 1280px; }
   }
 
-  /* ── CTA Button (gold-outline style) ── */
+  /* ── CTA Button ── */
   .btn-cta {
     display: -webkit-inline-flex;
     display: inline-flex;
@@ -203,24 +203,25 @@
     -webkit-justify-content: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.65rem 1.75rem;
-    background: transparent;
-    color: var(--color-gold);
+    padding: 0.75rem 2rem;
+    background-color: var(--color-burgundy);
+    color: var(--color-foreground);
     font-family: var(--font-display);
-    font-size: 1rem;
+    font-size: 1.1rem;
     letter-spacing: 0.1em;
-    border: 1px solid var(--color-gold);
+    border: 1px solid rgba(107, 26, 36, 0.8);
     border-radius: var(--radius-sm);
     cursor: pointer;
-    -webkit-transition: background-color 0.2s, color 0.2s, -webkit-transform 0.15s;
-    transition: background-color 0.2s, color 0.2s, transform 0.15s;
+    -webkit-transition: background-color 0.2s, -webkit-transform 0.15s, box-shadow 0.2s;
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
     -webkit-appearance: none;
     appearance: none;
   }
   .btn-cta:hover {
-    background-color: rgba(212, 168, 67, 0.12);
+    background-color: #7d2030;
     -webkit-transform: translateY(-1px);
     transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(107, 26, 36, 0.4);
   }
   .btn-cta:active {
     -webkit-transform: translateY(0);
