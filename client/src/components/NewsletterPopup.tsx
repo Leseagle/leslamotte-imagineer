@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { X, Mail, Sparkles } from "lucide-react";
 import { trpc } from "@/lib/trpc";
-import AssistantChatBot from "./AssistantChatBot";
 
 // After a successful subscription, suppress for 30 days across sessions
 const SUBSCRIBED_KEY = "les_newsletter_subscribed";
@@ -66,7 +65,6 @@ export default function NewsletterPopup() {
   const [email, setEmail] = useState("");
   const [marketingConsent, setMarketingConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error" | "duplicate">("idle");
-  const [assistantOpen, setAssistantOpen] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
@@ -79,10 +77,9 @@ export default function NewsletterPopup() {
       }
       markSubscribed();
       markShownThisSession();
-      // Close popup after a short delay, then open the assistant
+      // Close popup after a short delay
       setTimeout(() => {
         closePopup();
-        setTimeout(() => setAssistantOpen(true), 500);
       }, 2500);
     },
     onError: () => {
@@ -132,10 +129,9 @@ export default function NewsletterPopup() {
     return () => document.removeEventListener("keydown", onKey);
   }, [mounted]);
 
-  if (!mounted && !assistantOpen) return null;
+  if (!mounted) return null;
 
   return (
-    <>
     <div
       ref={overlayRef}
       onClick={handleOverlayClick}
@@ -301,7 +297,7 @@ export default function NewsletterPopup() {
                   >
                     {marketingConsent && (
                       <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                        <path d="M1 4L3.5 6.5L9 1" stroke="#1a1410" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M1 4L3.5 6.5L9 1" stroke="#0f0c09" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                     )}
                   </div>
@@ -355,10 +351,5 @@ export default function NewsletterPopup() {
         />
       </div>
     </div>
-      <AssistantChatBot
-        open={assistantOpen}
-        onClose={() => setAssistantOpen(false)}
-      />
-    </>
   );
 }

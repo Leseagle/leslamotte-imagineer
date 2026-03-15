@@ -284,3 +284,9 @@
 
 ## Vite HMR Fix (Round 32)
 - [x] Configure Vite HMR clientPort/protocol to suppress WebSocket connection error in Manus proxy environment
+
+## Remove AI Chat Bot (Round 33)
+- [x] Remove AssistantChatBot component file
+- [x] Remove all imports and usages from NewsletterPopup and App.tsx
+- [x] Remove assistant.chat tRPC procedure from routers.ts
+- [x] Remove assistant vitest tests
