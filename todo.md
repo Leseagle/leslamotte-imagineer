@@ -325,3 +325,19 @@
 ## Author Image Gallery on Books Page (Round 52)
 - [x] Upload 3 author/book images to CDN
 - [x] Add image gallery under books in Author section of Books page
+- [x] Re-upload images with fresh CDN URLs (--webdev flag) and update Books.tsx
+- [x] Remove reveal animation class from Author Gallery (was blocking visibility)
+- [x] Make each gallery image clickable with appropriate links
+- [x] Fix test timeout: add email module mock to blog.contact.test.ts
+
+## Footer Link Audit & Fix (Round 53)
+- [x] Audit all footer links — all 13 nav links map to valid routes in App.tsx
+- [x] Privacy Policy (/privacy) and Terms of Service (/terms) pages confirmed present
+- [x] All footer links verified working (no dead links or 401 errors)
+
+## Footer Navigation Fix (Round 54)
+- [x] Replace wouter Link with native anchor tags + pushState in Footer.tsx
+- [x] Add handleNavClick helper: pushState + popstate event + scroll to top
+- [x] All 13 footer nav links now work in Manus preview panel and on published site
+- [x] Privacy Policy and Terms of Service bottom-bar links also fixed
+- [x] 58 tests still passing

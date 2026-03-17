@@ -342,7 +342,7 @@ export default function Books() {
           </div>
 
           {/* ── Author Image Gallery ── */}
-          <div className="mt-16 reveal">
+          <div className="mt-16">
             <div className="text-center mb-8">
               <h2
                 className="font-display text-2xl tracking-widest uppercase"
@@ -351,32 +351,86 @@ export default function Books() {
                 AUTHOR GALLERY
               </h2>
               <div className="gold-line mt-3 mx-auto" style={{ width: "50px" }} />
+              <p className="font-sans text-sm mt-3" style={{ color: "var(--color-muted-foreground)" }}>
+                Book covers, 3D renders, and author photography
+              </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="overflow-hidden rounded-xl" style={{ border: "1px solid var(--color-border)" }}>
-                <img
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/ImagineerFrontPageOnly1-10-2021_ffb802bd.jpeg"
-                  alt="Imagineer Your Future — front cover artwork"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  style={{ maxHeight: "420px" }}
-                />
-              </div>
-              <div className="overflow-hidden rounded-xl" style={{ border: "1px solid var(--color-border)" }}>
-                <img
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct_343ce2e5.webp"
-                  alt="Imagineer Your Future — 3D book render"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  style={{ maxHeight: "420px" }}
-                />
-              </div>
-              <div className="overflow-hidden rounded-xl" style={{ border: "1px solid var(--color-border)" }}>
-                <img
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/LesHollywoodTuxEyeF.remini-enhanced_d94b5e45.jpeg"
-                  alt="Les LaMotte — author photo"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  style={{ maxHeight: "420px" }}
-                />
-              </div>
+              {/* Book Front Cover */}
+              <a
+                href="https://bit.ly/Imagineer-Amazon"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block overflow-hidden rounded-xl"
+                style={{ border: "1px solid var(--color-border)" }}
+              >
+                <div className="overflow-hidden" style={{ maxHeight: "420px" }}>
+                  <img
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/ImagineerFrontPageOnly1-10-2021_5c82bf7d.jpeg"
+                    alt="Imagineer Your Future — front cover artwork"
+                    className="w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    style={{ height: "420px", objectPosition: "top" }}
+                  />
+                </div>
+                <div
+                  className="p-3 text-center"
+                  style={{ background: "var(--color-card)", borderTop: "1px solid var(--color-border)" }}
+                >
+                  <span className="font-sans text-xs" style={{ color: "var(--color-gold)" }}>
+                    Front Cover — Buy on Amazon
+                  </span>
+                </div>
+              </a>
+
+              {/* 3D Book Render */}
+              <a
+                href="https://heyzine.com/flip-book/d778f6532.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block overflow-hidden rounded-xl"
+                style={{ border: "1px solid var(--color-border)" }}
+              >
+                <div className="overflow-hidden" style={{ maxHeight: "420px" }}>
+                  <img
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct_526af30c.webp"
+                    alt="Imagineer Your Future — 3D book render"
+                    className="w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    style={{ height: "420px", objectFit: "contain", background: "oklch(0.1 0.004 60)" }}
+                  />
+                </div>
+                <div
+                  className="p-3 text-center"
+                  style={{ background: "var(--color-card)", borderTop: "1px solid var(--color-border)" }}
+                >
+                  <span className="font-sans text-xs" style={{ color: "var(--color-gold)" }}>
+                    3D Book Render — Read Flip Book
+                  </span>
+                </div>
+              </a>
+
+              {/* Author Photo */}
+              <a
+                href="/speaking"
+                className="group block overflow-hidden rounded-xl"
+                style={{ border: "1px solid var(--color-border)" }}
+              >
+                <div className="overflow-hidden" style={{ maxHeight: "420px" }}>
+                  <img
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/LesHollywoodTuxEyeF.remini-enhanced_d4f7145d.jpeg"
+                    alt="Les LaMotte — author photo"
+                    className="w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    style={{ height: "420px", objectPosition: "top" }}
+                  />
+                </div>
+                <div
+                  className="p-3 text-center"
+                  style={{ background: "var(--color-card)", borderTop: "1px solid var(--color-border)" }}
+                >
+                  <span className="font-sans text-xs" style={{ color: "var(--color-gold)" }}>
+                    Les LaMotte — Book a Speaking Event
+                  </span>
+                </div>
+              </a>
             </div>
           </div>
         </div>

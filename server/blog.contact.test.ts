@@ -59,6 +59,12 @@ vi.mock("./_core/notification", () => ({
   notifyOwner: vi.fn().mockResolvedValue(true),
 }));
 
+// Mock email module to prevent real HTTP calls in tests
+vi.mock("./email", () => ({
+  sendContactNotification: vi.fn().mockResolvedValue(true),
+  sendFilmInquiryNotification: vi.fn().mockResolvedValue(true),
+}));
+
 function createPublicCtx(): TrpcContext {
   return {
     user: null,

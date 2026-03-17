@@ -1,4 +1,3 @@
-import { Link } from "wouter";
 import NewsletterSignup from "./NewsletterSignup";
 
 const FOOTER_LINKS = [
@@ -6,7 +5,7 @@ const FOOTER_LINKS = [
   { label: "Books",          href: "/books" },
   { label: "Music & Awards", href: "/music" },
   { label: "Music Store",    href: "/music-store" },
-  { label: "Q&A",      href: "/radio" },
+  { label: "Q&A",            href: "/radio" },
   { label: "Portfolio",      href: "/portfolio" },
   { label: "SolarTrek",      href: "/solartrek" },
   { label: "Film",           href: "/film" },
@@ -16,6 +15,13 @@ const FOOTER_LINKS = [
   { label: "Contact",        href: "/contact" },
   { label: "Members",        href: "/members" },
 ];
+
+function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+  e.preventDefault();
+  window.history.pushState({}, "", href);
+  window.dispatchEvent(new PopStateEvent("popstate"));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
 export default function Footer() {
   return (
@@ -54,12 +60,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Brand */}
           <div>
-            <div
-              className="font-display text-2xl tracking-widest mb-1"
+            <a
+              href="/"
+              onClick={(e) => handleNavClick(e, "/")}
+              className="block font-display text-2xl tracking-widest mb-1 hover:opacity-80 transition-opacity"
               style={{ color: "var(--color-foreground)" }}
             >
               LES LAMOTTE
-            </div>
+            </a>
             <div
               className="font-serif italic text-base mb-4"
               style={{ color: "var(--color-gold)" }}
@@ -87,13 +95,14 @@ export default function Footer() {
             <ul className="grid grid-cols-2 gap-y-2 gap-x-4">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <a
                     href={link.href}
-                    className="font-sans text-sm transition-colors duration-200 hover:text-[oklch(0.82_0.1_75)]"
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className="font-sans text-sm transition-colors duration-200 hover:text-[oklch(0.82_0.1_75)] cursor-pointer"
                     style={{ color: "var(--color-muted-foreground)" }}
                   >
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -151,21 +160,23 @@ export default function Footer() {
             © {new Date().getFullYear()} Les LaMotte · Imagineer. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-4 justify-center sm:justify-end">
-            <Link
+            <a
               href="/privacy"
-              className="font-sans text-xs hover:text-[oklch(0.82_0.1_75)] transition-colors"
+              onClick={(e) => handleNavClick(e, "/privacy")}
+              className="font-sans text-xs hover:text-[oklch(0.82_0.1_75)] transition-colors cursor-pointer"
               style={{ color: "var(--color-muted-foreground)" }}
             >
               Privacy Policy
-            </Link>
+            </a>
             <span style={{ color: "var(--color-border)" }}>|</span>
-            <Link
+            <a
               href="/terms"
-              className="font-sans text-xs hover:text-[oklch(0.82_0.1_75)] transition-colors"
+              onClick={(e) => handleNavClick(e, "/terms")}
+              className="font-sans text-xs hover:text-[oklch(0.82_0.1_75)] transition-colors cursor-pointer"
               style={{ color: "var(--color-muted-foreground)" }}
             >
               Terms of Service
-            </Link>
+            </a>
             <span style={{ color: "var(--color-border)" }}>|</span>
             <p
               className="font-sans text-xs"
