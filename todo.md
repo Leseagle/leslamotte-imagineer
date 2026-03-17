@@ -312,3 +312,6 @@
 
 ## Flip-Book Link on Books Page (Round 48)
 - [x] Add HeyZine flip-book link to Books page Author section
+
+## Amazon bit.ly Button on Books Page (Round 49)
+- [x] Replace original Amazon button with bit.ly/Imagineer-Amazon; Read Flip Book button first, Buy on Amazon second
