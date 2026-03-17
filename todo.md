@@ -315,3 +315,6 @@
 
 ## Amazon bit.ly Button on Books Page (Round 49)
 - [x] Replace original Amazon button with bit.ly/Imagineer-Amazon; Read Flip Book button first, Buy on Amazon second
+
+## Update Book Card Amazon Links (Round 50)
+- [x] Replace all amazonUrl values in Books.tsx data array with bit.ly/Imagineer-Amazon

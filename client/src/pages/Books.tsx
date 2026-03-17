@@ -12,7 +12,7 @@ const BOOKS = [
     description:
       "A hybrid memoir, mentor guide, and spiritual roadmap that helps readers discover their core passions before making educational or business decisions. Les reveals insight from both his successes and failures — a compelling story that became a roadmap for modern dreamers.",
     featured: true,
-    amazonUrl: "https://www.amazon.com/stores/author/B08XH1MGHZ",
+    amazonUrl: "https://bit.ly/Imagineer-Amazon",
     formats: ["Hardcover", "Paperback", "Kindle"],
     quote:
       "This book will help you in seeking to discover your core passions before making educational or business decisions.",
@@ -24,7 +24,7 @@ const BOOKS = [
     description:
       "A step-by-step guide to building the SolarTrek kit — one of the best solar chargers available in terms of performance, price, and portability. Learn, prepare, and have your own free energy source.",
     featured: false,
-    amazonUrl: "https://www.amazon.com/Build-ENERGY-Solar-Charger-Yourself-ebook/dp/B09TX2DMFL",
+    amazonUrl: "https://bit.ly/Imagineer-Amazon",
     formats: ["Paperback", "Kindle"],
     quote: "One of the best solar chargers available today in terms of performance, price, and portability.",
   },
@@ -35,7 +35,7 @@ const BOOKS = [
     description:
       "The official songbook companion to Les's nine multi-award winning original songs from the Sonrise A New Tomorrow album. Lyrics, chord charts, and the stories behind the music.",
     featured: false,
-    amazonUrl: "https://www.amazon.com/stores/author/B08XH1MGHZ",
+    amazonUrl: "https://bit.ly/Imagineer-Amazon",
     formats: ["Paperback", "Kindle"],
     quote: "Nine Multi Award Winning Original Songs.",
   },
@@ -46,7 +46,7 @@ const BOOKS = [
     description:
       "Begin to use these simple principles and techniques to unlock your creative voice. A practical guide for aspiring writers and songwriters at every level.",
     featured: false,
-    amazonUrl: "https://www.amazon.com/stores/author/B08XH1MGHZ",
+    amazonUrl: "https://bit.ly/Imagineer-Amazon",
     formats: ["Paperback", "Kindle"],
     quote: "Simple principles that unlock your creative voice.",
   },
@@ -57,7 +57,7 @@ const BOOKS = [
     description:
       "The personal diary of Private First Class Lester Allen McPheron — a remarkable first-hand account of service during World War One, preserved and published by Les LaMotte.",
     featured: false,
-    amazonUrl: "https://www.amazon.com/stores/author/B08XH1MGHZ",
+    amazonUrl: "https://bit.ly/Imagineer-Amazon",
     formats: ["Paperback", "Kindle"],
     quote: "A remarkable first-hand account of service during World War One.",
   },
