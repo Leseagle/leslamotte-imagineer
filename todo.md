@@ -318,3 +318,10 @@
 
 ## Update Book Card Amazon Links (Round 50)
 - [x] Replace all amazonUrl values in Books.tsx data array with bit.ly/Imagineer-Amazon
+
+## Links Under Books in Author Section (Round 51)
+- [ ] Add Read Flip Book (heyzine.com) and Buy on Amazon (bit.ly/Imagineer-Amazon) buttons under each book card in the Author section
+
+## Author Image Gallery on Books Page (Round 52)
+- [x] Upload 3 author/book images to CDN
+- [x] Add image gallery under books in Author section of Books page

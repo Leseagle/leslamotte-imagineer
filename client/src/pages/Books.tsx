@@ -318,18 +318,66 @@ export default function Books() {
                       </span>
                     ))}
                   </div>
-                  <a
-                    href={book.amazonUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-sans text-sm font-medium transition-colors"
-                    style={{ color: "var(--color-gold)" }}
-                  >
-                    View on Amazon <ExternalLink size={14} />
-                  </a>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    <a
+                      href="https://heyzine.com/flip-book/d778f6532.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline-gold inline-flex text-xs px-3 py-1.5"
+                    >
+                      <BookOpen size={13} /> Read Flip Book
+                    </a>
+                    <a
+                      href={book.amazonUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline-gold inline-flex text-xs px-3 py-1.5"
+                    >
+                      Buy on Amazon <ExternalLink size={13} />
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* ── Author Image Gallery ── */}
+          <div className="mt-16 reveal">
+            <div className="text-center mb-8">
+              <h2
+                className="font-display text-2xl tracking-widest uppercase"
+                style={{ color: "var(--color-gold)" }}
+              >
+                AUTHOR GALLERY
+              </h2>
+              <div className="gold-line mt-3 mx-auto" style={{ width: "50px" }} />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="overflow-hidden rounded-xl" style={{ border: "1px solid var(--color-border)" }}>
+                <img
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/ImagineerFrontPageOnly1-10-2021_ffb802bd.jpeg"
+                  alt="Imagineer Your Future — front cover artwork"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  style={{ maxHeight: "420px" }}
+                />
+              </div>
+              <div className="overflow-hidden rounded-xl" style={{ border: "1px solid var(--color-border)" }}>
+                <img
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct_343ce2e5.webp"
+                  alt="Imagineer Your Future — 3D book render"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  style={{ maxHeight: "420px" }}
+                />
+              </div>
+              <div className="overflow-hidden rounded-xl" style={{ border: "1px solid var(--color-border)" }}>
+                <img
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/LesHollywoodTuxEyeF.remini-enhanced_d94b5e45.jpeg"
+                  alt="Les LaMotte — author photo"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  style={{ maxHeight: "420px" }}
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
