@@ -309,3 +309,6 @@
 ## 404 Not Found Page (Round 47)
 - [x] Create branded NotFound.tsx page with Return Home button
 - [x] Register as catch-all route in App.tsx (already wired)
+
+## Flip-Book Link on Books Page (Round 48)
+- [x] Add HeyZine flip-book link to Books page Author section

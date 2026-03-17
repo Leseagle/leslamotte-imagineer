@@ -224,14 +224,24 @@ export default function Books() {
                     </span>
                   ))}
                 </div>
-                <a
-                  href={featured.amazonUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline-gold inline-flex"
-                >
-                  Buy on Amazon <ExternalLink size={16} />
-                </a>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={featured.amazonUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline-gold inline-flex"
+                  >
+                    Buy on Amazon <ExternalLink size={16} />
+                  </a>
+                  <a
+                    href="https://heyzine.com/flip-book/d778f6532.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline-gold inline-flex"
+                  >
+                    <BookOpen size={16} /> Read Flip Book
+                  </a>
+                </div>
               </div>
             </div>
           </div>
