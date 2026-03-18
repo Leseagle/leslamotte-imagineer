@@ -148,14 +148,33 @@ export default function Books() {
               <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
               <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
 
-              {/* Book cover image */}
+              {/* Book cover image — clickable to purchase page */}
               <div className="max-w-xs mx-auto w-full">
-                <img
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/ImagineerFrontPageOnly1-10-2021_2e16e4b9.jpeg"
-                  alt="Imagineer Your Future — Les LaMotte"
-                  className="w-full rounded-lg shadow-2xl"
-                  style={{ border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}
-                />
+                <a
+                  href="https://bit.ly/Imagineer-Amazon"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Buy Imagineer Your Future on Amazon"
+                  className="block group relative"
+                >
+                  <img
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/ImagineerFrontPageOnly1-10-2021_2e16e4b9.jpeg"
+                    alt="Imagineer Your Future — Les LaMotte"
+                    className="w-full rounded-lg shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]"
+                    style={{ border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}
+                  />
+                  <div
+                    className="absolute inset-0 rounded-lg flex items-end justify-center pb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%)" }}
+                  >
+                    <span
+                      className="font-sans text-sm font-semibold px-4 py-2 rounded"
+                      style={{ background: "var(--color-gold)", color: "#000" }}
+                    >
+                      Buy on Amazon →
+                    </span>
+                  </div>
+                </a>
               </div>
 
               {/* Book details */}

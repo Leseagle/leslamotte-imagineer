@@ -345,3 +345,7 @@
 ## Featured Book Cover Image (Round 55)
 - [x] Upload Imagineer Your Future cover image to CDN
 - [x] Replace placeholder box in Books page featured section with actual cover image
+
+## Clickable Book Cover (Round 56)
+- [x] Wrap featured book cover image in link to bit.ly/Imagineer-Amazon
+- [x] Add hover overlay with "Buy on Amazon →" gold label and subtle scale animation
