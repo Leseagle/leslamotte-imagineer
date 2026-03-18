@@ -19,12 +19,12 @@ const BOOKS = [
   },
   {
     title: "Build Your \"FREE ENERGY\" Solar Charger!",
-    year: "2022",
+    year: 2019,
     genre: "DIY · Solar Energy · Technology",
     description:
       "A step-by-step guide to building the SolarTrek kit — one of the best solar chargers available in terms of performance, price, and portability. Learn, prepare, and have your own free energy source.",
     featured: false,
-    amazonUrl: "https://a.co/d/08TUaSdw",
+    amazonUrl: "https://a.co/d/0anIs54Y",
     formats: ["Paperback", "Kindle"],
     quote: "One of the best solar chargers available today in terms of performance, price, and portability.",
   },

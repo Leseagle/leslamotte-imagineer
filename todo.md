@@ -363,3 +363,6 @@
 ## Amazon Link Update (Round 59)
 - [x] Updated all Amazon links in Books.tsx to https://a.co/d/08TUaSdw (8 occurrences)
 - [x] Book cover image wrapper, hover overlay button, and Buy on Amazon button all link to new URL
+
+## Solar Charger Amazon Link (Round 60)
+- [x] Updated "Build Your FREE ENERGY Solar Charger" amazonUrl to https://a.co/d/0anIs54Y
