@@ -223,7 +223,7 @@ export default function Books() {
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <a
-                    href="https://heyzine.com/flip-book/d778f6532.html"
+                    href="https://heyzine.com/flip-book/df778f6532.html#page/1"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-outline-gold inline-flex"
@@ -317,7 +317,7 @@ export default function Books() {
                   </div>
                   <div className="flex flex-wrap gap-2 mt-2">
                     <a
-                      href="https://heyzine.com/flip-book/d778f6532.html"
+                      href="https://heyzine.com/flip-book/df778f6532.html#page/1"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-outline-gold inline-flex text-xs px-3 py-1.5"
@@ -381,7 +381,7 @@ export default function Books() {
 
               {/* 3D Book Render */}
               <a
-                href="https://heyzine.com/flip-book/d778f6532.html"
+                href="https://heyzine.com/flip-book/df778f6532.html#page/1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group block overflow-hidden rounded-xl"

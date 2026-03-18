@@ -353,3 +353,9 @@
 ## 3D Book Cover on Books Page (Round 57)
 - [x] Upload IYF-3DBookConstruct.webp to CDN
 - [x] Replace flat cover image with 3D book render in featured box on Books page
+
+## Flip-Book URL Update (Round 58)
+- [x] Updated all 3 flip-book links in Books.tsx to https://heyzine.com/flip-book/df778f6532.html#page/1
+
+## Flip-Book URL Update (Round 58)
+- [x] Updated all 3 flip-book links in Books.tsx to https://heyzine.com/flip-book/df778f6532.html#page/1
