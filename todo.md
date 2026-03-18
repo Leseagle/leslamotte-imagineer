@@ -415,3 +415,11 @@
 ## Tighten Books Page Spacing (Round 70)
 - [x] Reduce padding between BOOKS title hero section and featured/grid content below (py-20 → py-8, featured py-20 → py-6)
 - [x] Fix stray JSX > character causing esbuild error (was stale log; tsc confirms 0 errors)
+
+## White Screen Fix (Round 71)
+- [x] Diagnosed white screen: stale esbuild error log from before server restart; tsc reports 0 errors; page renders correctly after server restart
+
+## Functional Share Button (Round 72)
+- [x] Found ShareButton component — already had Facebook/Twitter/LinkedIn + Copy link logic
+- [x] Fixed dropdown CSS variables (color-surface/color-text → color-card/color-foreground) so dropdown is now visible
+- [x] Copy link button shows "Copied!" confirmation for 2 seconds

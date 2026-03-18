@@ -75,11 +75,11 @@ export default function ShareButton({
           <div
             className="absolute right-0 mt-2 z-50 rounded-lg border p-3 shadow-xl min-w-[180px]"
             style={{
-              background: "var(--color-surface)",
+              background: "var(--color-card)",
               borderColor: "rgba(212,168,67,0.3)",
             }}
           >
-            <p className="text-xs mb-2 px-1" style={{ color: "var(--color-muted)" }}>
+            <p className="text-xs mb-2 px-1" style={{ color: "var(--color-muted-foreground)" }}>
               Share this page
             </p>
             <div className="flex flex-col gap-1">
@@ -91,7 +91,7 @@ export default function ShareButton({
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
                   className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors ${color}`}
-                  style={{ color: "var(--color-text)" }}
+                  style={{ color: "var(--color-foreground)" }}
                 >
                   <Icon size={15} />
                   {label}
@@ -100,7 +100,7 @@ export default function ShareButton({
               <button
                 onClick={handleCopy}
                 className="flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors hover:text-[oklch(0.82_0.1_75)] text-left w-full"
-                style={{ color: "var(--color-text)" }}
+                style={{ color: "var(--color-foreground)" }}
               >
                 {copied ? <Check size={15} /> : <Link size={15} />}
                 {copied ? "Copied!" : "Copy link"}
