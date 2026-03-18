@@ -460,3 +460,6 @@
 
 ## Update Location (Round 83)
 - [x] Changed "Based In" value from "United States" to "Minneapolis, Minnesota" on Contact page
+
+## Footer Location Update (Round 84)
+- [x] Added "Minneapolis, Minnesota" line to footer CONNECT section for consistency with Contact page

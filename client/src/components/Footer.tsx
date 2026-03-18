@@ -141,6 +141,12 @@ export default function Footer() {
                   leslamotte.com
                 </a>
               </p>
+              <p
+                className="font-sans text-sm"
+                style={{ color: "var(--color-muted-foreground)" }}
+              >
+                Minneapolis, Minnesota
+              </p>
             </div>
             <blockquote className="mt-6 pull-quote text-sm">
               "Imagineer Your Future!"
