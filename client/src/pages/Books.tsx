@@ -67,10 +67,8 @@ const BOOKS = [
   },
 ];
 
-// Derive unique top-level genres from the BOOKS data
-const ALL_GENRES = ["All", ...Array.from(
-  new Set(BOOKS.filter((b) => !b.featured).flatMap((b) => b.genre.split(" · ").map((g) => g.trim())))
-)];
+// Curated genre filter categories
+const ALL_GENRES = ["All", "Motivational", "DIY", "Music", "Writing", "History"];
 
 export default function Books() {
   const [activeGenre, setActiveGenre] = useState("All");
@@ -106,7 +104,7 @@ export default function Books() {
     let books = BOOKS.filter((b) => !b.featured);
     if (activeGenre !== "All") {
       books = books.filter((b) =>
-        b.genre.split(" · ").map((g) => g.trim()).includes(activeGenre)
+        b.genre.toLowerCase().includes(activeGenre.toLowerCase())
       );
     }
     if (searchQuery.trim()) {
