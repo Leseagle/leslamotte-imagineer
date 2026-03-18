@@ -569,8 +569,8 @@ export default function Books() {
                   <img
                     src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/LesHollywoodTuxEyeF.remini-enhanced_d4f7145d.jpeg"
                     alt="Les LaMotte — author photo"
-                    className="w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    style={{ height: "420px", objectPosition: "top" }}
+                    className="w-full object-contain group-hover:scale-105 transition-transform duration-500"
+                    style={{ height: "420px", background: "oklch(0.08 0.004 60)" }}
                   />
                 </div>
                 <div
