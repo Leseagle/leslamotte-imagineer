@@ -463,3 +463,6 @@
 
 ## Footer Location Update (Round 84)
 - [x] Added "Minneapolis, Minnesota" line to footer CONNECT section for consistency with Contact page
+
+## Footer MapPin Icon (Round 85)
+- [x] Added gold MapPin icon next to Minneapolis, Minnesota line in footer CONNECT section
