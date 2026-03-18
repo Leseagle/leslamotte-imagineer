@@ -12,6 +12,7 @@ const BOOKS = [
       "A hybrid memoir, mentor guide, and spiritual roadmap that helps readers discover their core passions before making educational or business decisions. Les reveals insight from both his successes and failures — a compelling story that became a roadmap for modern dreamers.",
     featured: true,
     amazonUrl: "https://a.co/d/08TUaSdw",
+    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct_0a8a0e8e.webp",
     formats: ["Hardcover", "Paperback", "Kindle"],
     quote:
       "This book will help you in seeking to discover your core passions before making educational or business decisions.",
@@ -68,7 +69,7 @@ const BOOKS = [
 
 // Derive unique top-level genres from the BOOKS data
 const ALL_GENRES = ["All", ...Array.from(
-  new Set(BOOKS.filter((b) => !b.featured).flatMap((b) => b.genre.split(" · ").map((g) => g.trim())))
+  new Set(BOOKS.flatMap((b) => b.genre.split(" · ").map((g) => g.trim())))
 )];
 
 export default function Books() {
@@ -102,7 +103,7 @@ export default function Books() {
   const featured = BOOKS.find((b) => b.featured);
 
   const rest = useMemo(() => {
-    let books = BOOKS.filter((b) => !b.featured);
+    let books = BOOKS.slice(); // include all books, featured first
     if (activeGenre !== "All") {
       books = books.filter((b) =>
         b.genre.split(" · ").map((g) => g.trim()).includes(activeGenre)

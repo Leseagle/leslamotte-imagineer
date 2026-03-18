@@ -433,3 +433,6 @@
 ## Back to Top Button (Round 75)
 - [x] Added floating Back to Top button (gold circle, bottom-right) that fades in after 600px scroll
 - [x] Smooth scroll to top on click, fade+scale transition on show/hide
+
+## Move Imagineer to First Position in Grid (Round 76)
+- [x] Move "Imagineer Your Future" to first position in the BOOKS array / grid display (also added 3D cover to grid card)
