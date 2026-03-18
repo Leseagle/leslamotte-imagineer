@@ -366,3 +366,9 @@
 
 ## Solar Charger Amazon Link (Round 60)
 - [x] Updated "Build Your FREE ENERGY Solar Charger" amazonUrl to https://a.co/d/0anIs54Y
+
+## Solar Charger Book Cover Image (Round 61)
+- [x] Upload solar-charger-cover.jpg to CDN
+- [x] Add coverImage field to Solar Charger book data entry
+- [x] Update book card rendering to show cover image when available (with hover overlay)
+- [x] Cover image is clickable link to Amazon purchase page

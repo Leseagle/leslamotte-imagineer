@@ -25,6 +25,7 @@ const BOOKS = [
       "A step-by-step guide to building the SolarTrek kit — one of the best solar chargers available in terms of performance, price, and portability. Learn, prepare, and have your own free energy source.",
     featured: false,
     amazonUrl: "https://a.co/d/0anIs54Y",
+    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/solar-charger-cover_ea43faed.jpg",
     formats: ["Paperback", "Kindle"],
     quote: "One of the best solar chargers available today in terms of performance, price, and portability.",
   },
@@ -268,16 +269,42 @@ export default function Books() {
                 className={`dark-card reveal delay-${Math.min((i + 1) * 100, 500)}`}
               >
                 {/* Book cover mini */}
-                <div
-                  className="h-40 flex items-center justify-center"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, oklch(0.1 0.004 60) 0%, oklch(0.13 0.007 60) 100%)",
-                    borderBottom: "1px solid var(--color-border)",
-                  }}
+                <a
+                  href={book.amazonUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block group relative overflow-hidden"
+                  style={{ borderBottom: "1px solid var(--color-border)" }}
                 >
-                  <BookOpen size={36} style={{ color: "var(--color-gold-dim)" }} />
-                </div>
+                  {(book as any).coverImage ? (
+                    <img
+                      src={(book as any).coverImage}
+                      alt={`${book.title} — cover`}
+                      className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div
+                      className="h-40 flex items-center justify-center"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, oklch(0.1 0.004 60) 0%, oklch(0.13 0.007 60) 100%)",
+                      }}
+                    >
+                      <BookOpen size={36} style={{ color: "var(--color-gold-dim)" }} />
+                    </div>
+                  )}
+                  <div
+                    className="absolute inset-0 flex items-end justify-center pb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{ background: "linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 50%)" }}
+                  >
+                    <span
+                      className="font-sans text-xs font-semibold px-3 py-1 rounded"
+                      style={{ background: "var(--color-gold)", color: "#000" }}
+                    >
+                      Buy on Amazon →
+                    </span>
+                  </div>
+                </a>
                 <div className="p-6">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="gold-badge">{book.year}</span>
