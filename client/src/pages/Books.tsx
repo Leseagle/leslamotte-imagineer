@@ -418,7 +418,7 @@ export default function Books() {
               >
                 <div className="overflow-hidden" style={{ maxHeight: "420px" }}>
                   <img
-                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct_526af30c.webp"
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct-new_49786801.webp"
                     alt="Imagineer Your Future — 3D book render"
                     className="w-full object-cover group-hover:scale-105 transition-transform duration-500"
                     style={{ height: "420px", objectFit: "contain", background: "oklch(0.1 0.004 60)" }}
@@ -492,7 +492,7 @@ export default function Books() {
                   className="block group relative"
                 >
                   <img
-                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct_0e39cb62.webp"
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct-new_49786801.webp"
                     alt="Imagineer Your Future — 3D book render — Les LaMotte"
                     className="w-full rounded-lg shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]"
                     style={{ border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}
