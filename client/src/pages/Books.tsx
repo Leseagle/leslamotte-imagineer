@@ -148,36 +148,14 @@ export default function Books() {
               <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
               <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
 
-              {/* Book cover placeholder */}
-              <div
-                className="aspect-[3/4] rounded-lg flex items-center justify-center max-w-xs mx-auto w-full"
-                style={{
-                  background:
-                    "linear-gradient(135deg, oklch(0.12 0.005 60) 0%, oklch(0.15 0.008 60) 100%)",
-                  border: "1px solid var(--color-border)",
-                }}
-              >
-                <div className="text-center p-8">
-                  <BookOpen size={48} style={{ color: "var(--color-gold)", margin: "0 auto 1rem" }} />
-                  <div
-                    className="font-display text-xl mb-2"
-                    style={{ color: "var(--color-gold)" }}
-                  >
-                    IMAGINEER
-                  </div>
-                  <div
-                    className="font-serif italic text-base"
-                    style={{ color: "var(--color-foreground)" }}
-                  >
-                    Your Future
-                  </div>
-                  <div
-                    className="font-sans text-xs mt-3"
-                    style={{ color: "var(--color-muted-foreground)" }}
-                  >
-                    Les LaMotte
-                  </div>
-                </div>
+              {/* Book cover image */}
+              <div className="max-w-xs mx-auto w-full">
+                <img
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/ImagineerFrontPageOnly1-10-2021_2e16e4b9.jpeg"
+                  alt="Imagineer Your Future — Les LaMotte"
+                  className="w-full rounded-lg shadow-2xl"
+                  style={{ border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}
+                />
               </div>
 
               {/* Book details */}

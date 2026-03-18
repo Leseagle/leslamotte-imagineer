@@ -341,3 +341,7 @@
 - [x] All 13 footer nav links now work in Manus preview panel and on published site
 - [x] Privacy Policy and Terms of Service bottom-bar links also fixed
 - [x] 58 tests still passing
+
+## Featured Book Cover Image (Round 55)
+- [x] Upload Imagineer Your Future cover image to CDN
+- [x] Replace placeholder box in Books page featured section with actual cover image
