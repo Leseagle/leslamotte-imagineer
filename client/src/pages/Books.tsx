@@ -513,7 +513,17 @@ export default function Books() {
 
               {/* Book details */}
               <div>
-                <div className="flex items-center gap-3 mb-4">
+                <div className="flex items-center flex-wrap gap-3 mb-4">
+                  <span
+                    className="font-sans text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest"
+                    style={{
+                      background: "var(--color-gold)",
+                      color: "oklch(0.06 0.004 60)",
+                      boxShadow: "0 0 12px oklch(0.82 0.1 75 / 0.5)",
+                    }}
+                  >
+                    ★ Bestseller
+                  </span>
                   <span className="gold-badge">{featured.year}</span>
                   <span
                     className="font-sans text-xs"
