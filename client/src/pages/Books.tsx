@@ -280,7 +280,8 @@ export default function Books() {
                     <img
                       src={(book as any).coverImage}
                       alt={`${book.title} — cover`}
-                      className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-56 object-contain transition-transform duration-300 group-hover:scale-105"
+                      style={{ background: "oklch(0.1 0.004 60)" }}
                     />
                   ) : (
                     <div

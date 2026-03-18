@@ -372,3 +372,6 @@
 - [x] Add coverImage field to Solar Charger book data entry
 - [x] Update book card rendering to show cover image when available (with hover overlay)
 - [x] Cover image is clickable link to Amazon purchase page
+
+## Solar Charger Cover Proportions Fix (Round 62)
+- [x] Changed book cover image from object-cover to object-contain so the full cover shows without cropping
