@@ -399,3 +399,9 @@
 - [x] Add coverImage and Amazon link (https://a.co/d/090h2JDR) to World War One Diary book entry
 - [x] Add genre filter pills and date sort controls to Books page grid section
 - [x] Fix JSX parse error (stray > character in grid div)
+
+## Books Search Bar (Round 67)
+- [x] Add search input above the genre filter on the Books page
+- [x] Filter books by title, description, genre, and quote in real time
+- [x] Clear search button (×) when query is non-empty
+- [x] Show "no results" message with reset option

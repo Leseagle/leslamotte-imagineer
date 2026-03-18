@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import ShareButton from "@/components/ShareButton";
-import { ExternalLink, BookOpen, ArrowRight, Zap, SlidersHorizontal, ArrowUpDown } from "lucide-react";
+import { ExternalLink, BookOpen, ArrowRight, Zap, SlidersHorizontal, ArrowUpDown, Search, X } from "lucide-react";
 import { Link } from "wouter";
 
 const BOOKS = [
@@ -75,6 +75,7 @@ const ALL_GENRES = ["All", ...Array.from(
 export default function Books() {
   const [activeGenre, setActiveGenre] = useState("All");
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>(
@@ -101,13 +102,22 @@ export default function Books() {
         b.genre.split(" · ").map((g) => g.trim()).includes(activeGenre)
       );
     }
+    if (searchQuery.trim()) {
+      const q = searchQuery.trim().toLowerCase();
+      books = books.filter((b) =>
+        b.title.toLowerCase().includes(q) ||
+        b.description.toLowerCase().includes(q) ||
+        b.genre.toLowerCase().includes(q) ||
+        (b.quote && b.quote.toLowerCase().includes(q))
+      );
+    }
     books = [...books].sort((a, b) =>
       sortOrder === "newest"
         ? Number(b.year) - Number(a.year)
         : Number(a.year) - Number(b.year)
     );
     return books;
-  }, [activeGenre, sortOrder]);
+  }, [activeGenre, sortOrder, searchQuery]);
 
   return (
     <>
@@ -287,6 +297,38 @@ export default function Books() {
             <div className="gold-line mt-3" style={{ width: "50px" }} />
           </div>
 
+          {/* ── Search Bar ── */}
+          <div className="reveal mb-6">
+            <div
+              className="flex items-center gap-2 rounded-full px-4 py-2.5 border transition-all duration-200"
+              style={{
+                borderColor: searchQuery ? "var(--color-gold)" : "var(--color-border)",
+                background: "oklch(0.14 0.01 60 / 0.6)",
+                maxWidth: "480px",
+              }}
+            >
+              <Search size={15} style={{ color: "var(--color-gold)", flexShrink: 0 }} />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search by title or keyword…"
+                className="flex-1 bg-transparent border-none outline-none font-sans text-sm"
+                style={{ color: "var(--color-foreground)" }}
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="flex items-center justify-center rounded-full transition-opacity duration-150 hover:opacity-70"
+                  style={{ color: "var(--color-muted-foreground)" }}
+                  aria-label="Clear search"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+          </div>
+
           {/* ── Filter & Sort Controls ── */}
           <div className="reveal mb-8">
             <div className="flex flex-wrap items-center gap-3 mb-3">
@@ -328,10 +370,12 @@ export default function Books() {
           {rest.length === 0 && (
             <div className="text-center py-16">
               <p className="font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
-                No books found in the <strong style={{ color: "var(--color-gold)" }}>{activeGenre}</strong> genre.
+                {searchQuery
+                  ? <>No books match <strong style={{ color: "var(--color-gold)" }}>"{searchQuery}"</strong>.</>  
+                  : <>No books found in the <strong style={{ color: "var(--color-gold)" }}>{activeGenre}</strong> genre.</>}
               </p>
               <button
-                onClick={() => setActiveGenre("All")}
+                onClick={() => { setActiveGenre("All"); setSearchQuery(""); }}
                 className="btn-outline-gold mt-4 text-xs px-4 py-2"
               >
                 Show All Books
