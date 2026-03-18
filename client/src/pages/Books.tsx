@@ -36,7 +36,8 @@ const BOOKS = [
     description:
       "The official songbook companion to Les's nine multi-award winning original songs from the Sonrise A New Tomorrow album. Lyrics, chord charts, and the stories behind the music.",
     featured: false,
-    amazonUrl: "https://a.co/d/08TUaSdw",
+    amazonUrl: "https://a.co/d/0j3Kj9h5",
+    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/sonrise-songbook-cover_2147ae0c.jpg",
     formats: ["Paperback", "Kindle"],
     quote: "Nine Multi Award Winning Original Songs.",
   },
@@ -47,7 +48,8 @@ const BOOKS = [
     description:
       "Begin to use these simple principles and techniques to unlock your creative voice. A practical guide for aspiring writers and songwriters at every level.",
     featured: false,
-    amazonUrl: "https://a.co/d/08TUaSdw",
+    amazonUrl: "https://a.co/d/04ibwFff",
+    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/creative-writing-songwriting-101-cover_1a6cb0dc.jpg",
     formats: ["Paperback", "Kindle"],
     quote: "Simple principles that unlock your creative voice.",
   },

@@ -144,7 +144,7 @@ export default function Shop() {
           {PRODUCTS.map((product) => (
             <RevealSection key={product.id}>
               <div
-                className="rounded-xl border overflow-hidden mb-8"
+                className="rounded-xl border overflow-hidden mb-8 hover-lift"
                 style={{ borderColor: "var(--color-gold)", background: "var(--color-surface)" }}
               >
                 <div className="grid md:grid-cols-5 gap-0">
@@ -165,7 +165,7 @@ export default function Shop() {
 
                     {/* Product Icon */}
                     <div
-                      className="w-24 h-24 rounded-xl flex items-center justify-center mb-4 border-2"
+                      className="w-24 h-24 rounded-xl flex items-center justify-center mb-4 border-2 hover-scale"
                       style={{ borderColor: "var(--color-gold)", background: "oklch(0.82 0.1 75 / 0.08)" }}
                     >
                       <Package size={40} style={{ color: "var(--color-gold)" }} />

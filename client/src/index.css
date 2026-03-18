@@ -320,8 +320,29 @@
   .dark-card:hover {
     border-color: rgba(212, 168, 67, 0.4);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(212, 168, 67, 0.1);
+    -webkit-transform: translateY(-3px) scale(1.01);
+    transform: translateY(-3px) scale(1.01);
+  }
+
+  /* ── Hover Lift — subtle translateY for rows, links, and inline elements ── */
+  .hover-lift {
+    -webkit-transition: -webkit-transform 0.18s ease, box-shadow 0.18s ease;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .hover-lift:hover {
     -webkit-transform: translateY(-2px);
     transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  /* ── Hover Scale — slight scale-up for thumbnails and icon blocks ── */
+  .hover-scale {
+    -webkit-transition: -webkit-transform 0.2s ease;
+    transition: transform 0.2s ease;
+  }
+  .hover-scale:hover {
+    -webkit-transform: scale(1.04);
+    transform: scale(1.04);
   }
 
   /* ── Stat Counter ── */

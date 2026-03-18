@@ -7,7 +7,7 @@ import type { BlogPost } from "../../../drizzle/schema";
 function BlogCard({ post }: { post: BlogPost }) {
   return (
     <Link href={`/blog/${post.id}`}>
-      <div className="dark-card cursor-pointer h-full">
+      <div className="dark-card hover-lift cursor-pointer h-full">
         <div
           className="h-36 flex items-center justify-center"
           style={{

@@ -187,7 +187,7 @@ export default function Portfolio() {
                     }}
                   >
                     <div
-                      className="w-16 h-16 rounded-full flex items-center justify-center"
+                      className="w-16 h-16 rounded-full flex items-center justify-center hover-scale"
                       style={{
                         background: "oklch(0.82 0.1 75 / 0.08)",
                         border: "1px solid oklch(0.82 0.1 75 / 0.25)",

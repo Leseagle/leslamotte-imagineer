@@ -215,7 +215,7 @@ export default function Music() {
             {SONGS.map((song, i) => (
               <div
                 key={song}
-                className={`reveal delay-${Math.min((i % 5 + 1) * 100, 500)} flex items-center gap-3 p-4 rounded-lg`}
+                className={`reveal delay-${Math.min((i % 5 + 1) * 100, 500)} hover-lift flex items-center gap-3 p-4 rounded-lg`}
                 style={{
                   background: "var(--color-card)",
                   border: "1px solid var(--color-border)",
@@ -261,7 +261,7 @@ export default function Music() {
               >
                 <div className="flex items-start gap-4">
                   <div
-                    className="w-12 h-12 rounded-full flex items-center justify-center shrink-0"
+                    className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 hover-scale"
                     style={{
                       background: "oklch(0.82 0.1 75 / 0.1)",
                       border: "1px solid oklch(0.82 0.1 75 / 0.3)",

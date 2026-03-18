@@ -375,3 +375,16 @@
 
 ## Solar Charger Cover Proportions Fix (Round 62)
 - [x] Changed book cover image from object-cover to object-contain so the full cover shows without cropping
+
+## Sonrise Songbook Cover + Hover Effects (Round 63)
+- [x] Upload sonrise-songbook-cover.jpg to CDN
+- [x] Add coverImage and correct Amazon link (https://a.co/d/0j3Kj9h5) to Sonrise book entry
+- [ ] Apply hover scale/lift effects to Music track rows, Portfolio cards, Blog post cards, Shop product cards
+
+## Creative Writing Cover + Hover Effects (Round 64)
+- [x] Upload creative-writing-songwriting-101-cover.jpg to CDN
+- [x] Add coverImage and Amazon link (https://a.co/d/04ibwFff) to Creative Writing book entry
+- [x] Added hover-lift to Music track rows, Blog post cards, Shop product cards
+- [x] Added hover-scale to Music award icons, Portfolio project icons, Shop product icons
+- [x] Enhanced dark-card hover with scale(1.01) in addition to translateY
+- [x] Added .hover-lift and .hover-scale utility classes to index.css
