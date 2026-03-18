@@ -75,7 +75,7 @@ export default function Contact() {
               <div className="space-y-4">
                 {[
                   { icon: Mail, label: "Email", value: "les@leslamotte.com", href: "mailto:les@leslamotte.com" },
-                  { icon: MapPin, label: "Based In", value: "United States", href: null },
+                  { icon: MapPin, label: "Based In", value: "Minneapolis, Minnesota", href: null },
                   { icon: Phone, label: "Speaking Inquiries", value: "Use the contact form", href: null },
                 ].map((item) => {
                   const Icon = item.icon;

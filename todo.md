@@ -457,3 +457,6 @@
 
 ## Share Button — Remove LinkedIn (Round 82)
 - [x] Removed LinkedIn from ShareButton; Share button now only offers Copy Link with Copied! confirmation
+
+## Update Location (Round 83)
+- [x] Changed "Based In" value from "United States" to "Minneapolis, Minnesota" on Contact page
