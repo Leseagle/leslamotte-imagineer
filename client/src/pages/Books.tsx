@@ -131,7 +131,7 @@ export default function Books() {
       >
       {/* ── Page Header ── */}
       <section
-        className="py-20 text-center relative overflow-hidden"
+        className="py-8 text-center relative overflow-hidden"
         style={{
           background:
             "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.05) 0%, transparent 70%), oklch(0.07 0.004 60)",
@@ -150,22 +150,14 @@ export default function Books() {
             BOOKS
           </h1>
           <div className="gold-line mx-auto mb-6" style={{ width: "60px" }} />
-          <p
-            className="font-sans text-base"
-            style={{ color: "var(--color-muted-foreground)" }}
-          >
-            From motivational memoir to DIY solar guides — Les LaMotte's books
-            inspire, educate, and empower readers worldwide.
-          </p>
-
         </div>
       </section>
 
       {/* ── Featured Book ── */}
       {featured && (
-        <section className="py-20">
+        <section className="py-6">
           <div className="container">
-            <div className="reveal mb-10">
+            <div className="reveal mb-6">
               <span className="gold-badge">Featured Title</span>
             </div>
             <div

@@ -408,3 +408,10 @@
 
 ## Remove Share Button from Books Hero (Round 68)
 - [x] Remove ShareButton component from the Books page hero/author area
+
+## Remove Books Hero Subtitle (Round 69)
+- [x] Remove "From motivational memoir to DIY solar guides..." text from Books page hero
+
+## Tighten Books Page Spacing (Round 70)
+- [x] Reduce padding between BOOKS title hero section and featured/grid content below (py-20 → py-8, featured py-20 → py-6)
+- [x] Fix stray JSX > character causing esbuild error (was stale log; tsc confirms 0 errors)
