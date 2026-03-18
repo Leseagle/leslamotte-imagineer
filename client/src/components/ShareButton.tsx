@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Share2, Linkedin, Link, Check } from "lucide-react";
+import { Share2, Link, Check } from "lucide-react";
 
 interface ShareButtonProps {
   url?: string;
@@ -22,17 +22,6 @@ export default function ShareButton({
   const shareDesc = description ?? "Discover the world of Les LaMotte — motivational speaker, author, designer, and Imagineer.";
 
   const encodedUrl = encodeURIComponent(shareUrl);
-  const encodedTitle = encodeURIComponent(shareTitle);
-  const encodedDesc = encodeURIComponent(shareDesc);
-
-  const platforms = [
-    {
-      label: "LinkedIn",
-      icon: Linkedin,
-      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}&title=${encodedTitle}&summary=${encodedDesc}`,
-      color: "hover:text-[#0A66C2]",
-    },
-  ];
 
   function handleCopy() {
     navigator.clipboard.writeText(shareUrl).then(() => {
@@ -89,20 +78,6 @@ export default function ShareButton({
               Share this page
             </p>
             <div className="flex flex-col gap-1">
-              {platforms.map(({ label, icon: Icon, href, color }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors ${color}`}
-                  style={{ color: "var(--color-foreground)" }}
-                >
-                  <Icon size={15} />
-                  {label}
-                </a>
-              ))}
               <button
                 onClick={handleCopy}
                 className="flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors hover:text-[oklch(0.82_0.1_75)] text-left w-full"

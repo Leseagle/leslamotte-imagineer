@@ -454,3 +454,6 @@
 
 ## Share Button — External Copied! Confirmation (Round 81)
 - [x] Added gold Copied! badge that fades in next to the Share button for 2s after Copy Link is clicked; dropdown closes on copy
+
+## Share Button — Remove LinkedIn (Round 82)
+- [x] Removed LinkedIn from ShareButton; Share button now only offers Copy Link with Copied! confirmation
