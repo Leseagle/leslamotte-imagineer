@@ -469,3 +469,6 @@
 
 ## Footer Mail Icon (Round 86)
 - [x] Added gold Mail icon to email line in footer CONNECT section
+
+## Book Cover Hover Animation (Round 87)
+- [x] Added hover animation to book grid cards: cover scales to 106% + brightens, card lifts 1px + gold shadow glow

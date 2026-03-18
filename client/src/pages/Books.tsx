@@ -404,21 +404,21 @@ export default function Books() {
             {rest.map((book, i) => (
               <div
                 key={book.title}
-                className={`dark-card reveal delay-${Math.min((i + 1) * 100, 500)}`}
+                className={`dark-card reveal delay-${Math.min((i + 1) * 100, 500)} group/card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_32px_oklch(0.82_0.1_75_/_0.18)]`}
               >
                 {/* Book cover mini */}
                 <a
                   href={book.amazonUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block group relative overflow-hidden"
+                  className="block group relative overflow-hidden transition-all duration-300"
                   style={{ borderBottom: "1px solid var(--color-border)" }}
                 >
                   {(book as any).coverImage ? (
                     <img
                       src={(book as any).coverImage}
                       alt={`${book.title} — cover`}
-                      className="w-full h-56 object-contain transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-56 object-contain transition-all duration-300 ease-out group-hover:scale-[1.06] group-hover:brightness-110"
                       style={{ background: "oklch(0.1 0.004 60)" }}
                     />
                   ) : (
