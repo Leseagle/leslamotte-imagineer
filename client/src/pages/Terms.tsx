@@ -1,11 +1,15 @@
+import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
+
+const LAST_UPDATED = "March 17, 2026";
+const EFFECTIVE_DATE = "January 1, 2025";
+const OWNER_NAME = "Les LaMotte / Create Design Publish LLC";
+const CONTACT_EMAIL = "les@leslamotte.com";
 
 const SECTIONS = [
   {
     title: "Acceptance of Terms",
-    content: `By accessing and using this website (leslamotte-imagineer), you accept and agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree to these terms, please do not use our website.
-
-These terms apply to all visitors, users, and others who access or use the website.`,
+    content: `By accessing and using LesLaMotte.com (the "Site"), you accept and agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree to these terms, please do not use the Site. These terms apply to all visitors, users, and others who access or use the Site. ${OWNER_NAME} ("we," "us," or "our") reserves the right to update these terms at any time.`,
   },
   {
     title: "Use of the Website",
@@ -71,22 +75,34 @@ We encourage you to review the terms and privacy policies of any external sites 
 We will make reasonable efforts to notify users of significant changes.`,
   },
   {
-    title: "Governing Law",
-    content: `These Terms of Service are governed by and construed in accordance with the laws of the United States. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts located in the United States.`,
+    title: "Payments and Refunds",
+    content: `All purchases made through the Site are processed by Stripe, a third-party payment processor. By completing a purchase, you agree to Stripe's Terms of Service. All sales are final unless otherwise required by applicable law. If you experience a billing error, please contact us at ${CONTACT_EMAIL} within 30 days of the transaction date.`,
+  },
+  {
+    title: "DMCA and Copyright Infringement",
+    content: `If you believe that content on the Site infringes your copyright, please send a written notice to ${CONTACT_EMAIL} containing: (1) a description of the copyrighted work; (2) the URL of the allegedly infringing material; (3) your contact information; (4) a statement of good faith belief; and (5) a statement of accuracy under penalty of perjury. We will respond to valid DMCA notices in accordance with applicable law.`,
+  },
+  {
+    title: "Governing Law and Dispute Resolution",
+    content: `These Terms of Service are governed by and construed in accordance with the laws of the State of Minnesota, United States, without regard to conflict-of-law principles. Any dispute arising out of or relating to these terms or your use of the Site shall first be submitted to good-faith negotiation. If unresolved within 30 days, the dispute shall be submitted to binding arbitration administered by the American Arbitration Association under its Commercial Arbitration Rules, with proceedings conducted in Minneapolis, Minnesota. Notwithstanding the foregoing, either party may seek injunctive or other equitable relief in a court of competent jurisdiction.`,
   },
   {
     title: "Contact Information",
     content: `If you have any questions about these Terms of Service, please contact us at:
 
-Les LaMotte — Imagineer
-Email: les@leslamotte.com
-Website: leslamotte.com`,
+${OWNER_NAME}
+LesLaMotte.com
+Email: ${CONTACT_EMAIL}`,
   },
 ];
 
 export default function Terms() {
   return (
     <div className="min-h-screen pt-20" style={{ background: "var(--color-background)" }}>
+      <Helmet>
+        <title>Terms of Service — Les LaMotte</title>
+        <meta name="description" content="Terms of Service for LesLaMotte.com — governing your use of the website, content, and services." />
+      </Helmet>
       {/* Header */}
       <section
         className="py-16 text-center relative overflow-hidden"
@@ -102,7 +118,7 @@ export default function Terms() {
           </h1>
           <div className="gold-line mx-auto mb-6" style={{ width: "60px" }} />
           <p className="font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
-            Effective Date: January 1, 2025 &nbsp;·&nbsp; Last Updated: March 2026
+            Effective Date: {EFFECTIVE_DATE} &nbsp;·&nbsp; Last Updated: {LAST_UPDATED}
           </p>
         </div>
       </section>

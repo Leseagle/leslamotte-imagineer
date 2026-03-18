@@ -1,77 +1,84 @@
+import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
+
+const LAST_UPDATED = "March 17, 2026";
+const EFFECTIVE_DATE = "January 1, 2025";
+const OWNER_NAME = "Les LaMotte / Create Design Publish LLC";
+const CONTACT_EMAIL = "les@leslamotte.com";
 
 const SECTIONS = [
   {
+    title: "Introduction",
+    content: `${OWNER_NAME} ("we," "us," or "our") operates LesLaMotte.com (the "Site"). This Privacy Policy explains what personal information we collect when you visit or interact with the Site, how we use that information, and the choices you have regarding your data. By using the Site, you agree to the practices described in this policy.`,
+  },
+  {
     title: "Information We Collect",
-    content: `We collect information you provide directly to us when you use our website. This includes:
+    content: `We collect information in two ways: information you provide directly to us, and information collected automatically as you navigate the Site.
 
-• Contact form submissions: your name, email address, subject, and message content.
-• Account registration: if you create a members account, we collect your name and email address.
-• Usage data: we may collect information about how you interact with our website, including pages visited, time spent, and referring URLs.
-• Cookies: we use cookies and similar tracking technologies to enhance your experience on our site.`,
+Information You Provide: When you submit a contact form, speaking inquiry, film-adaptation inquiry, or newsletter sign-up, we collect the information you enter — which may include your name, email address, company name, website URL, and the content of your message.
+
+Information Collected Automatically: When you visit the Site, our servers and third-party analytics tools may automatically record standard log data such as your IP address, browser type, operating system, referring URL, pages visited, and the date and time of your visit.`,
+  },
+  {
+    title: "Cookies and Tracking Technologies",
+    content: `The Site uses session cookies to maintain your login state if you create a member account. We may also use analytics cookies to measure traffic and usage patterns. You can instruct your browser to refuse all cookies or to alert you when cookies are being sent; however, some features of the Site may not function properly without cookies.`,
   },
   {
     title: "How We Use Your Information",
     content: `We use the information we collect to:
 
 • Respond to your inquiries, booking requests, and messages.
-• Send you updates, newsletters, or promotional content if you have opted in.
-• Improve and personalize your experience on our website.
-• Analyze website traffic and usage patterns to enhance our services.
-• Comply with legal obligations.
+• Send newsletters and promotional emails to subscribers who have opted in.
+• Process and fulfill purchases made through the Site.
+• Improve the Site's content, design, and functionality.
+• Comply with applicable legal obligations.
+• Detect and prevent fraudulent or unauthorized activity.
 
-We will never sell, rent, or share your personal information with third parties for their marketing purposes without your explicit consent.`,
+We will not sell, rent, or share your personal information with third parties for their own marketing purposes without your explicit consent.`,
   },
   {
-    title: "Cookies and Tracking",
-    content: `Our website uses cookies to:
-
-• Remember your preferences and settings.
-• Analyze site traffic through analytics tools.
-• Provide a personalized experience.
-
-You may disable cookies through your browser settings; however, some features of our website may not function properly if cookies are disabled. We also use third-party analytics services (such as Umami Analytics) that collect anonymized usage data.`,
+    title: "Third-Party Services",
+    content: `The Site integrates with the following third-party services, each governed by its own privacy policy: Stripe (payment processing), Resend (transactional email delivery), Amazon Associates (book purchase links), HeyZine (flip-book previews), and Manus Platform (hosting, analytics, and OAuth authentication). When you click an external link, you leave the Site and are subject to the privacy practices of the destination site.`,
   },
   {
-    title: "Data Security",
-    content: `We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. Your data is stored on secure servers. However, no method of transmission over the internet or electronic storage is 100% secure, and we cannot guarantee absolute security.`,
+    title: "Data Retention",
+    content: `We retain personal information for as long as necessary to fulfill the purposes described in this policy, or as required by law. Contact and inquiry submissions are retained for a minimum of two years for business-record purposes. Newsletter subscriber records are retained until you unsubscribe. You may request deletion of your data at any time by contacting us at ${CONTACT_EMAIL}.`,
   },
   {
-    title: "Third-Party Links",
-    content: `Our website contains links to third-party websites, including Amazon for book purchases, and external music platforms. We are not responsible for the privacy practices or content of these external sites. We encourage you to review the privacy policies of any third-party sites you visit.`,
-  },
-  {
-    title: "Your Rights",
-    content: `Depending on your location, you may have certain rights regarding your personal information, including:
-
-• The right to access the personal information we hold about you.
-• The right to request correction of inaccurate data.
-• The right to request deletion of your personal data.
-• The right to opt out of marketing communications at any time.
-
-To exercise any of these rights, please contact us using the information below.`,
+    title: "Security",
+    content: `We implement industry-standard security measures — including encrypted HTTPS transmission, hashed session tokens, and access-controlled databases — to protect your personal information. However, no method of transmission over the internet or electronic storage is 100% secure, and we cannot guarantee absolute security.`,
   },
   {
     title: "Children's Privacy",
-    content: `Our website is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected information from a child, please contact us immediately and we will take steps to delete such information.`,
+    content: `The Site is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected such information, please contact us immediately and we will promptly delete it.`,
+  },
+  {
+    title: "Your Rights",
+    content: `Depending on your jurisdiction, you may have the right to access, correct, or delete the personal information we hold about you, to object to or restrict certain processing, and to data portability. To exercise any of these rights, please contact us at ${CONTACT_EMAIL}.
+
+If you are a resident of the European Economic Area (EEA) or the United Kingdom, you also have the right to lodge a complaint with your local data protection authority. If you are a California resident, you have rights under the California Consumer Privacy Act (CCPA), including the right to know what personal information is collected and the right to opt out of the sale of personal information (we do not sell personal information).`,
   },
   {
     title: "Changes to This Policy",
-    content: `We may update this Privacy Policy from time to time. We will notify you of any significant changes by posting the new policy on this page with an updated effective date. Your continued use of our website after any changes constitutes your acceptance of the revised policy.`,
+    content: `We may update this Privacy Policy from time to time. When we do, we will revise the "Last Updated" date at the top of this page. Your continued use of the Site after any changes constitutes your acceptance of the revised policy.`,
   },
   {
     title: "Contact Us",
-    content: `If you have any questions about this Privacy Policy or our data practices, please contact us at:
+    content: `If you have questions or concerns about this Privacy Policy, please contact us at:
 
-Les LaMotte — Imagineer
-Email: les@leslamotte.com
-Website: leslamotte.com`,
+${OWNER_NAME}
+LesLaMotte.com
+Email: ${CONTACT_EMAIL}`,
   },
 ];
 
 export default function Privacy() {
   return (
     <div className="min-h-screen pt-20" style={{ background: "var(--color-background)" }}>
+      <Helmet>
+        <title>Privacy Policy — Les LaMotte</title>
+        <meta name="description" content="Privacy Policy for LesLaMotte.com — how we collect, use, and protect your personal information." />
+      </Helmet>
       {/* Header */}
       <section
         className="py-16 text-center relative overflow-hidden"
@@ -87,7 +94,7 @@ export default function Privacy() {
           </h1>
           <div className="gold-line mx-auto mb-6" style={{ width: "60px" }} />
           <p className="font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
-            Effective Date: January 1, 2025 &nbsp;·&nbsp; Last Updated: March 2026
+            Effective Date: {EFFECTIVE_DATE} &nbsp;·&nbsp; Last Updated: {LAST_UPDATED}
           </p>
         </div>
       </section>

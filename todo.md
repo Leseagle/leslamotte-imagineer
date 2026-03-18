@@ -436,3 +436,9 @@
 
 ## Move Imagineer to First Position in Grid (Round 76)
 - [x] Move "Imagineer Your Future" to first position in the BOOKS array / grid display (also added 3D cover to grid card)
+
+## Privacy Policy & Terms of Service Pages (Round 77)
+- [x] Create Privacy Policy page (/privacy) with full legal content
+- [x] Create Terms of Service page (/terms) with full legal content
+- [x] Register /privacy and /terms routes in App.tsx (already registered)
+- [x] Add Privacy Policy and Terms of Service links to the site footer bottom bar (already present)
