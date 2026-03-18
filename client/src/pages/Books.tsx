@@ -56,7 +56,7 @@ const BOOKS = [
   {
     title: "World War One Diary 1918–1919",
     year: "2019",
-    genre: "History · Biography · WWII",
+    genre: "History · Biography · WWI",
     description:
       "The personal diary of Private First Class Lester Allen McPheron — a remarkable first-hand account of service during World War One, preserved and published by Les LaMotte.",
     featured: false,
