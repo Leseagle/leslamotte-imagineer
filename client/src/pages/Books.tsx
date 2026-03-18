@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
-import { ExternalLink, BookOpen, ArrowRight, Zap, SlidersHorizontal, ArrowUpDown, Search, X } from "lucide-react";
+import { ExternalLink, BookOpen, ArrowRight, Zap, SlidersHorizontal, ArrowUpDown, Search, X, ArrowUp } from "lucide-react";
 import { Link } from "wouter";
 
 const BOOKS = [
@@ -75,6 +75,13 @@ export default function Books() {
   const [activeGenre, setActiveGenre] = useState("All");
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setShowBackToTop(window.scrollY > 600);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>(
@@ -657,6 +664,22 @@ export default function Books() {
           </Link>
         </div>
       </section>
+
+      {/* ── Back to Top ── */}
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Back to top"
+        className="fixed bottom-8 right-8 z-50 w-11 h-11 rounded-full flex items-center justify-center shadow-lg transition-all duration-300"
+        style={{
+          background: "var(--color-gold)",
+          color: "oklch(0.06 0.004 60)",
+          opacity: showBackToTop ? 1 : 0,
+          pointerEvents: showBackToTop ? "auto" : "none",
+          transform: showBackToTop ? "translateY(0) scale(1)" : "translateY(16px) scale(0.85)",
+        }}
+      >
+        <ArrowUp size={18} strokeWidth={2.5} />
+      </button>
       </div>
     </>
   );

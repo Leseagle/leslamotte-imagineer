@@ -429,3 +429,7 @@
 
 ## Reorder Books Page Sections (Round 74)
 - [x] Moved All Titles search/filter/grid section above the Featured Book section (grid now at line 157, featured at line 457)
+
+## Back to Top Button (Round 75)
+- [x] Added floating Back to Top button (gold circle, bottom-right) that fades in after 600px scroll
+- [x] Smooth scroll to top on click, fade+scale transition on show/hide
