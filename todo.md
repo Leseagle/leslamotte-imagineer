@@ -442,3 +442,6 @@
 - [x] Create Terms of Service page (/terms) with full legal content
 - [x] Register /privacy and /terms routes in App.tsx (already registered)
 - [x] Add Privacy Policy and Terms of Service links to the site footer bottom bar (already present)
+
+## Share Button — Remove Facebook (Round 78)
+- [x] Removed Facebook share option from ShareButton; dropdown now shows Twitter/X, LinkedIn, and Copy Link only

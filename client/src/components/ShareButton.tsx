@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Share2, Facebook, Twitter, Linkedin, Link, Check } from "lucide-react";
+import { Share2, Twitter, Linkedin, Link, Check } from "lucide-react";
 
 interface ShareButtonProps {
   url?: string;
@@ -26,12 +26,6 @@ export default function ShareButton({
   const encodedDesc = encodeURIComponent(shareDesc);
 
   const platforms = [
-    {
-      label: "Facebook",
-      icon: Facebook,
-      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-      color: "hover:text-[#1877F2]",
-    },
     {
       label: "Twitter / X",
       icon: Twitter,
