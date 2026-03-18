@@ -472,3 +472,6 @@
 
 ## Book Cover Hover Animation (Round 87)
 - [x] Added hover animation to book grid cards: cover scales to 106% + brightens, card lifts 1px + gold shadow glow
+
+## Featured Book Filter Logic Verification (Round 88)
+- [x] Added Motivational filter pill; featured book (Imagineer Your Future) now appears in grid when Motivational is selected; All view keeps featured panel only

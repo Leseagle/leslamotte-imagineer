@@ -68,7 +68,7 @@ const BOOKS = [
 ];
 
 // Curated genre filter categories — each label must match at least one non-featured book genre
-const ALL_GENRES = ["All", "DIY", "Music", "Writing", "History"];
+const ALL_GENRES = ["All", "Motivational", "DIY", "Music", "Writing", "History"];
 
 export default function Books() {
   const [activeGenre, setActiveGenre] = useState("All");
@@ -113,12 +113,14 @@ export default function Books() {
   const featured = BOOKS.find((b) => b.featured);
 
   const rest = useMemo(() => {
-    let books = BOOKS.filter((b) => !b.featured);
-    if (activeGenre !== "All") {
-      books = books.filter((b) =>
-        b.genre.toLowerCase().includes(activeGenre.toLowerCase())
-      );
-    }
+    // When a specific genre is active, include ALL books (including featured) that match;
+    // otherwise show only non-featured books so the featured panel isn't duplicated.
+    let books =
+      activeGenre !== "All"
+        ? BOOKS.filter((b) =>
+            b.genre.toLowerCase().includes(activeGenre.toLowerCase())
+          )
+        : BOOKS.filter((b) => !b.featured);
     if (searchQuery.trim()) {
       const q = searchQuery.trim().toLowerCase();
       books = books.filter((b) =>
