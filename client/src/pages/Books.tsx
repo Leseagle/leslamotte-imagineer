@@ -68,7 +68,7 @@ const BOOKS = [
 ];
 
 // Curated genre filter categories — each label must match at least one non-featured book genre
-const ALL_GENRES = ["All", "DIY", "Music", "Writing", "History", "Spiritual"];
+const ALL_GENRES = ["All", "DIY", "Music", "Writing", "History"];
 
 export default function Books() {
   const [activeGenre, setActiveGenre] = useState("All");
