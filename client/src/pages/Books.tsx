@@ -131,7 +131,7 @@ export default function Books() {
       >
       {/* ── Page Header ── */}
       <section
-        className="py-8 text-center relative overflow-hidden"
+        className="pt-4 pb-2 text-center relative overflow-hidden"
         style={{
           background:
             "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.05) 0%, transparent 70%), oklch(0.07 0.004 60)",
@@ -155,7 +155,7 @@ export default function Books() {
 
       {/* ── Featured Book ── */}
       {featured && (
-        <section className="py-6">
+        <section className="py-2">
           <div className="container">
             <div className="reveal mb-6">
               <span className="gold-badge">Featured Title</span>

@@ -423,3 +423,6 @@
 - [x] Found ShareButton component — already had Facebook/Twitter/LinkedIn + Copy link logic
 - [x] Fixed dropdown CSS variables (color-surface/color-text → color-card/color-foreground) so dropdown is now visible
 - [x] Copy link button shows "Copied!" confirmation for 2 seconds
+
+## Further Reduce Books Title Padding (Round 73)
+- [x] Reduced BOOKS hero to pt-4 pb-2, featured section to py-2 (minimal gap between title and first book)
