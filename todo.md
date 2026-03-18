@@ -445,3 +445,9 @@
 
 ## Share Button — Remove Facebook (Round 78)
 - [x] Removed Facebook share option from ShareButton; dropdown now shows Twitter/X, LinkedIn, and Copy Link only
+
+## Genre Filter Audit (Round 79)
+- [x] Verified every filter pill on Books page returns at least one book result (all 5 pills working correctly — no changes needed)
+
+## Share Button — Remove Twitter (Round 80)
+- [x] Removed Twitter/X from ShareButton dropdown; dropdown now shows LinkedIn and Copy Link only
