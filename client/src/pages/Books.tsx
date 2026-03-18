@@ -69,7 +69,7 @@ const BOOKS = [
 
 // Derive unique top-level genres from the BOOKS data
 const ALL_GENRES = ["All", ...Array.from(
-  new Set(BOOKS.flatMap((b) => b.genre.split(" · ").map((g) => g.trim())))
+  new Set(BOOKS.filter((b) => !b.featured).flatMap((b) => b.genre.split(" · ").map((g) => g.trim())))
 )];
 
 export default function Books() {
@@ -103,7 +103,7 @@ export default function Books() {
   const featured = BOOKS.find((b) => b.featured);
 
   const rest = useMemo(() => {
-    let books = BOOKS.slice(); // include all books, featured first
+    let books = BOOKS.filter((b) => !b.featured);
     if (activeGenre !== "All") {
       books = books.filter((b) =>
         b.genre.split(" · ").map((g) => g.trim()).includes(activeGenre)
