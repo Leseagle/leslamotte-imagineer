@@ -158,8 +158,8 @@ export default function Books() {
                   className="block group relative"
                 >
                   <img
-                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/ImagineerFrontPageOnly1-10-2021_2e16e4b9.jpeg"
-                    alt="Imagineer Your Future — Les LaMotte"
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct_0e39cb62.webp"
+                    alt="Imagineer Your Future — 3D book render — Les LaMotte"
                     className="w-full rounded-lg shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]"
                     style={{ border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}
                   />

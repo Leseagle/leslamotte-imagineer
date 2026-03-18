@@ -349,3 +349,7 @@
 ## Clickable Book Cover (Round 56)
 - [x] Wrap featured book cover image in link to bit.ly/Imagineer-Amazon
 - [x] Add hover overlay with "Buy on Amazon →" gold label and subtle scale animation
+
+## 3D Book Cover on Books Page (Round 57)
+- [x] Upload IYF-3DBookConstruct.webp to CDN
+- [x] Replace flat cover image with 3D book render in featured box on Books page
