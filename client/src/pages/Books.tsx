@@ -153,122 +153,6 @@ export default function Books() {
         </div>
       </section>
 
-      {/* ── Featured Book ── */}
-      {featured && (
-        <section className="py-2">
-          <div className="container">
-            <div className="reveal mb-6">
-              <span className="gold-badge">Featured Title</span>
-            </div>
-            <div
-              className="reveal grid grid-cols-1 lg:grid-cols-2 gap-12 items-center p-8 md:p-12 rounded-xl relative"
-              style={{
-                background: "var(--color-card)",
-                border: "1px solid oklch(0.82 0.1 75 / 0.3)",
-              }}
-            >
-              {/* Decorative corner accents */}
-              <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
-              <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
-              <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
-              <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
-
-              {/* Book cover image — clickable to purchase page */}
-              <div className="max-w-xs mx-auto w-full">
-                <a
-                  href="https://a.co/d/08TUaSdw"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="Buy Imagineer Your Future on Amazon"
-                  className="block group relative"
-                >
-                  <img
-                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct_0e39cb62.webp"
-                    alt="Imagineer Your Future — 3D book render — Les LaMotte"
-                    className="w-full rounded-lg shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]"
-                    style={{ border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}
-                  />
-                  <div
-                    className="absolute inset-0 rounded-lg flex items-end justify-center pb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%)" }}
-                  >
-                    <span
-                      className="font-sans text-sm font-semibold px-4 py-2 rounded"
-                      style={{ background: "var(--color-gold)", color: "#000" }}
-                    >
-                      Buy on Amazon →
-                    </span>
-                  </div>
-                </a>
-              </div>
-
-              {/* Book details */}
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="gold-badge">{featured.year}</span>
-                  <span
-                    className="font-sans text-xs"
-                    style={{ color: "var(--color-muted-foreground)" }}
-                  >
-                    {featured.genre}
-                  </span>
-                </div>
-                <h2
-                  className="font-display mb-4"
-                  style={{
-                    fontSize: "clamp(1.6rem, 3vw, 2.4rem)",
-                    color: "var(--color-foreground)",
-                  }}
-                >
-                  {featured.title}
-                </h2>
-                <blockquote className="pull-quote mb-6 text-base">
-                  {featured.quote}
-                </blockquote>
-                <p
-                  className="font-sans text-sm leading-relaxed mb-6"
-                  style={{ color: "var(--color-muted-foreground)" }}
-                >
-                  {featured.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {featured.formats.map((fmt) => (
-                    <span
-                      key={fmt}
-                      className="font-sans text-xs px-3 py-1 rounded"
-                      style={{
-                        background: "var(--color-muted)",
-                        color: "var(--color-muted-foreground)",
-                        border: "1px solid var(--color-border)",
-                      }}
-                    >
-                      {fmt}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href="https://heyzine.com/flip-book/df778f6532.html#page/1"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-outline-gold inline-flex"
-                  >
-                    <BookOpen size={16} /> Read Flip Book
-                  </a>
-                  <a
-                    href="https://a.co/d/08TUaSdw"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-outline-gold inline-flex"
-                  >
-                    Buy on Amazon <ExternalLink size={16} />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* ── All Books Grid ── */}
       <section className="py-16 pb-24">
@@ -570,6 +454,122 @@ export default function Books() {
         </div>
       </section>
 
+      {/* ── Featured Book ── */}
+      {featured && (
+        <section className="py-2">
+          <div className="container">
+            <div className="reveal mb-6">
+              <span className="gold-badge">Featured Title</span>
+            </div>
+            <div
+              className="reveal grid grid-cols-1 lg:grid-cols-2 gap-12 items-center p-8 md:p-12 rounded-xl relative"
+              style={{
+                background: "var(--color-card)",
+                border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+              }}
+            >
+              {/* Decorative corner accents */}
+              <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
+              <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
+              <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
+              <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
+
+              {/* Book cover image — clickable to purchase page */}
+              <div className="max-w-xs mx-auto w-full">
+                <a
+                  href="https://a.co/d/08TUaSdw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Buy Imagineer Your Future on Amazon"
+                  className="block group relative"
+                >
+                  <img
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct_0e39cb62.webp"
+                    alt="Imagineer Your Future — 3D book render — Les LaMotte"
+                    className="w-full rounded-lg shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]"
+                    style={{ border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}
+                  />
+                  <div
+                    className="absolute inset-0 rounded-lg flex items-end justify-center pb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%)" }}
+                  >
+                    <span
+                      className="font-sans text-sm font-semibold px-4 py-2 rounded"
+                      style={{ background: "var(--color-gold)", color: "#000" }}
+                    >
+                      Buy on Amazon →
+                    </span>
+                  </div>
+                </a>
+              </div>
+
+              {/* Book details */}
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="gold-badge">{featured.year}</span>
+                  <span
+                    className="font-sans text-xs"
+                    style={{ color: "var(--color-muted-foreground)" }}
+                  >
+                    {featured.genre}
+                  </span>
+                </div>
+                <h2
+                  className="font-display mb-4"
+                  style={{
+                    fontSize: "clamp(1.6rem, 3vw, 2.4rem)",
+                    color: "var(--color-foreground)",
+                  }}
+                >
+                  {featured.title}
+                </h2>
+                <blockquote className="pull-quote mb-6 text-base">
+                  {featured.quote}
+                </blockquote>
+                <p
+                  className="font-sans text-sm leading-relaxed mb-6"
+                  style={{ color: "var(--color-muted-foreground)" }}
+                >
+                  {featured.description}
+                </p>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {featured.formats.map((fmt) => (
+                    <span
+                      key={fmt}
+                      className="font-sans text-xs px-3 py-1 rounded"
+                      style={{
+                        background: "var(--color-muted)",
+                        color: "var(--color-muted-foreground)",
+                        border: "1px solid var(--color-border)",
+                      }}
+                    >
+                      {fmt}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href="https://heyzine.com/flip-book/df778f6532.html#page/1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline-gold inline-flex"
+                  >
+                    <BookOpen size={16} /> Read Flip Book
+                  </a>
+                  <a
+                    href="https://a.co/d/08TUaSdw"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline-gold inline-flex"
+                  >
+                    Buy on Amazon <ExternalLink size={16} />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
       {/* ── SolarTrek Callout ── */}
       <section
         className="py-16 reveal"

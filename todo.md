@@ -426,3 +426,6 @@
 
 ## Further Reduce Books Title Padding (Round 73)
 - [x] Reduced BOOKS hero to pt-4 pb-2, featured section to py-2 (minimal gap between title and first book)
+
+## Reorder Books Page Sections (Round 74)
+- [x] Moved All Titles search/filter/grid section above the Featured Book section (grid now at line 157, featured at line 457)
