@@ -37,12 +37,13 @@ export default function ShareButton({
   function handleCopy() {
     navigator.clipboard.writeText(shareUrl).then(() => {
       setCopied(true);
+      setOpen(false);
       setTimeout(() => setCopied(false), 2000);
     });
   }
 
   return (
-    <div className={`relative inline-block ${className}`}>
+    <div className={`relative inline-flex items-center gap-2 ${className}`}>
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label="Share this page"
@@ -51,6 +52,23 @@ export default function ShareButton({
         <Share2 size={15} />
         Share
       </button>
+
+      {/* External Copied! badge — appears next to the button */}
+      <span
+        className="inline-flex items-center gap-1 text-xs font-sans px-2 py-1 rounded-full transition-all duration-300"
+        style={{
+          opacity: copied ? 1 : 0,
+          transform: copied ? "translateX(0)" : "translateX(-6px)",
+          pointerEvents: "none",
+          background: "oklch(0.82 0.1 75 / 0.15)",
+          color: "oklch(0.82 0.1 75)",
+          border: "1px solid oklch(0.82 0.1 75 / 0.4)",
+          whiteSpace: "nowrap",
+        }}
+      >
+        <Check size={11} />
+        Copied!
+      </span>
 
       {open && (
         <>

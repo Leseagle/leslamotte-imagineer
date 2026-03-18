@@ -451,3 +451,6 @@
 
 ## Share Button — Remove Twitter (Round 80)
 - [x] Removed Twitter/X from ShareButton dropdown; dropdown now shows LinkedIn and Copy Link only
+
+## Share Button — External Copied! Confirmation (Round 81)
+- [x] Added gold Copied! badge that fades in next to the Share button for 2s after Copy Link is clicked; dropdown closes on copy
