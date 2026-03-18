@@ -388,3 +388,14 @@
 - [x] Added hover-scale to Music award icons, Portfolio project icons, Shop product icons
 - [x] Enhanced dark-card hover with scale(1.01) in addition to translateY
 - [x] Added .hover-lift and .hover-scale utility classes to index.css
+
+## Books Page Filter Feature (Round 65)
+- [ ] Add genre filter buttons (All, Inspiration, Music, Writing, History) to Books page
+- [ ] Add publication date sort (Newest First / Oldest First) to Books page
+- [ ] Animate filtered results with smooth fade/transition
+
+## WWI Diary Cover + Filter Feature (Round 66)
+- [x] Upload WWI Diary cover image to CDN
+- [x] Add coverImage and Amazon link (https://a.co/d/090h2JDR) to World War One Diary book entry
+- [x] Add genre filter pills and date sort controls to Books page grid section
+- [x] Fix JSX parse error (stray > character in grid div)

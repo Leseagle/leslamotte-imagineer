@@ -1,7 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import ShareButton from "@/components/ShareButton";
-import { ExternalLink, BookOpen, ArrowRight, Zap } from "lucide-react";
+import { ExternalLink, BookOpen, ArrowRight, Zap, SlidersHorizontal, ArrowUpDown } from "lucide-react";
 import { Link } from "wouter";
 
 const BOOKS = [
@@ -60,13 +60,22 @@ const BOOKS = [
     description:
       "The personal diary of Private First Class Lester Allen McPheron — a remarkable first-hand account of service during World War One, preserved and published by Les LaMotte.",
     featured: false,
-    amazonUrl: "https://a.co/d/08TUaSdw",
+    amazonUrl: "https://a.co/d/090h2JDR",
+    coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/wwi-diary-cover_ded2a3f7.jpg",
     formats: ["Paperback", "Kindle"],
     quote: "A remarkable first-hand account of service during World War One.",
   },
 ];
 
+// Derive unique top-level genres from the BOOKS data
+const ALL_GENRES = ["All", ...Array.from(
+  new Set(BOOKS.filter((b) => !b.featured).flatMap((b) => b.genre.split(" · ").map((g) => g.trim())))
+)];
+
 export default function Books() {
+  const [activeGenre, setActiveGenre] = useState("All");
+  const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
+
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>(
       ".reveal, .reveal-left, .reveal-right"
@@ -84,7 +93,21 @@ export default function Books() {
   }, []);
 
   const featured = BOOKS.find((b) => b.featured);
-  const rest = BOOKS.filter((b) => !b.featured);
+
+  const rest = useMemo(() => {
+    let books = BOOKS.filter((b) => !b.featured);
+    if (activeGenre !== "All") {
+      books = books.filter((b) =>
+        b.genre.split(" · ").map((g) => g.trim()).includes(activeGenre)
+      );
+    }
+    books = [...books].sort((a, b) =>
+      sortOrder === "newest"
+        ? Number(b.year) - Number(a.year)
+        : Number(a.year) - Number(b.year)
+    );
+    return books;
+  }, [activeGenre, sortOrder]);
 
   return (
     <>
@@ -251,7 +274,7 @@ export default function Books() {
       {/* ── All Books Grid ── */}
       <section className="py-16 pb-24">
         <div className="container">
-          <div className="reveal mb-10">
+          <div className="reveal mb-8">
             <h2
               className="font-display"
               style={{
@@ -264,6 +287,57 @@ export default function Books() {
             <div className="gold-line mt-3" style={{ width: "50px" }} />
           </div>
 
+          {/* ── Filter & Sort Controls ── */}
+          <div className="reveal mb-8">
+            <div className="flex flex-wrap items-center gap-3 mb-3">
+              <SlidersHorizontal size={14} style={{ color: "var(--color-gold)" }} />
+              <span className="font-sans text-xs tracking-widest uppercase" style={{ color: "var(--color-muted-foreground)" }}>Filter by Genre</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {ALL_GENRES.map((genre) => (
+                <button
+                  key={genre}
+                  onClick={() => setActiveGenre(genre)}
+                  className="font-sans text-xs px-3 py-1.5 rounded-full border transition-all duration-200"
+                  style={{
+                    borderColor: activeGenre === genre ? "var(--color-gold)" : "var(--color-border)",
+                    background: activeGenre === genre ? "oklch(0.82 0.1 75 / 0.15)" : "transparent",
+                    color: activeGenre === genre ? "var(--color-gold)" : "var(--color-muted-foreground)",
+                    fontWeight: activeGenre === genre ? 600 : 400,
+                  }}
+                >
+                  {genre}
+                </button>
+              ))}
+              <button
+                onClick={() => setSortOrder((s) => s === "newest" ? "oldest" : "newest")}
+                className="ml-auto flex items-center gap-1.5 font-sans text-xs px-3 py-1.5 rounded-full border transition-all duration-200"
+                style={{
+                  borderColor: "var(--color-border)",
+                  color: "var(--color-muted-foreground)",
+                  background: "transparent",
+                }}
+              >
+                <ArrowUpDown size={13} style={{ color: "var(--color-gold)" }} />
+                {sortOrder === "newest" ? "Newest First" : "Oldest First"}
+              </button>
+            </div>
+          </div>
+
+          {/* No results */}
+          {rest.length === 0 && (
+            <div className="text-center py-16">
+              <p className="font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
+                No books found in the <strong style={{ color: "var(--color-gold)" }}>{activeGenre}</strong> genre.
+              </p>
+              <button
+                onClick={() => setActiveGenre("All")}
+                className="btn-outline-gold mt-4 text-xs px-4 py-2"
+              >
+                Show All Books
+              </button>
+            </div>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {rest.map((book, i) => (
               <div
