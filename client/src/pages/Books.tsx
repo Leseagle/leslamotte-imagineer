@@ -75,12 +75,24 @@ export default function Books() {
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
   const [searchQuery, setSearchQuery] = useState("");
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
     const handleScroll = () => setShowBackToTop(window.scrollY > 600);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") setLightbox(null); };
+    document.addEventListener("keydown", handleKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = "";
+    };
+  }, [lightbox]);
 
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>(
@@ -508,11 +520,9 @@ export default function Books() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Book Front Cover */}
-              <a
-                href="https://a.co/d/08TUaSdw"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block overflow-hidden rounded-xl"
+              <button
+                onClick={() => setLightbox({ src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/ImagineerFrontPageOnly1-10-2021_5c82bf7d.jpeg", alt: "Imagineer Your Future — front cover artwork" })}
+                className="group block overflow-hidden rounded-xl w-full text-left cursor-zoom-in"
                 style={{ border: "1px solid var(--color-border)" }}
               >
                 <div className="overflow-hidden" style={{ maxHeight: "420px" }}>
@@ -528,17 +538,15 @@ export default function Books() {
                   style={{ background: "var(--color-card)", borderTop: "1px solid var(--color-border)" }}
                 >
                   <span className="font-sans text-xs" style={{ color: "var(--color-gold)" }}>
-                    Front Cover — Buy on Amazon
+                    Front Cover — Click to Enlarge
                   </span>
                 </div>
-              </a>
+              </button>
 
               {/* 3D Book Render */}
-              <a
-                href="https://heyzine.com/flip-book/df778f6532.html#page/1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block overflow-hidden rounded-xl"
+              <button
+                onClick={() => setLightbox({ src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct-new_49786801.webp", alt: "Imagineer Your Future — 3D book render" })}
+                className="group block overflow-hidden rounded-xl w-full text-left cursor-zoom-in"
                 style={{ border: "1px solid var(--color-border)" }}
               >
                 <div className="overflow-hidden" style={{ maxHeight: "420px" }}>
@@ -554,15 +562,15 @@ export default function Books() {
                   style={{ background: "var(--color-card)", borderTop: "1px solid var(--color-border)" }}
                 >
                   <span className="font-sans text-xs" style={{ color: "var(--color-gold)" }}>
-                    3D Book Render — Read Flip Book
+                    3D Book Render — Click to Enlarge
                   </span>
                 </div>
-              </a>
+              </button>
 
               {/* Author Photo */}
-              <a
-                href="/speaking"
-                className="group block overflow-hidden rounded-xl"
+              <button
+                onClick={() => setLightbox({ src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/LesHollywoodTuxEyeF.remini-enhanced_d4f7145d.jpeg", alt: "Les LaMotte — author photo" })}
+                className="group block overflow-hidden rounded-xl w-full text-left cursor-zoom-in"
                 style={{ border: "1px solid var(--color-border)" }}
               >
                 <div className="overflow-hidden" style={{ maxHeight: "420px" }}>
@@ -578,10 +586,10 @@ export default function Books() {
                   style={{ background: "var(--color-card)", borderTop: "1px solid var(--color-border)" }}
                 >
                   <span className="font-sans text-xs" style={{ color: "var(--color-gold)" }}>
-                    Les LaMotte — Book a Speaking Event
+                    Les LaMotte — Click to Enlarge
                   </span>
                 </div>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -674,6 +682,43 @@ export default function Books() {
           </Link>
         </div>
       </section>
+
+      {/* ── Lightbox Overlay ── */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+          style={{ background: "rgba(0,0,0,0.92)" }}
+          onClick={() => setLightbox(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image lightbox"
+        >
+          {/* Close button */}
+          <button
+            onClick={() => setLightbox(null)}
+            className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200"
+            style={{ background: "oklch(0.15 0.004 60)", border: "1px solid var(--color-border)", color: "var(--color-foreground)" }}
+            aria-label="Close lightbox"
+          >
+            <X size={20} />
+          </button>
+          {/* Image */}
+          <img
+            src={lightbox.src}
+            alt={lightbox.alt}
+            className="max-w-full max-h-[90vh] rounded-lg shadow-2xl"
+            style={{ border: "1px solid oklch(0.82 0.1 75 / 0.3)", objectFit: "contain" }}
+            onClick={(e) => e.stopPropagation()}
+          />
+          {/* Caption */}
+          <p
+            className="absolute bottom-6 left-1/2 -translate-x-1/2 font-sans text-xs tracking-widest uppercase"
+            style={{ color: "var(--color-gold)" }}
+          >
+            {lightbox.alt}
+          </p>
+        </div>
+      )}
 
       {/* ── Back to Top ── */}
       <button
