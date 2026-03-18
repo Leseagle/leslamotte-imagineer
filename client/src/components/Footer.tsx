@@ -1,5 +1,5 @@
 import NewsletterSignup from "./NewsletterSignup";
-import { MapPin } from "lucide-react";
+import { MapPin, Mail } from "lucide-react";
 
 const FOOTER_LINKS = [
   { label: "Home",           href: "/" },
@@ -119,9 +119,10 @@ export default function Footer() {
             </h4>
             <div className="space-y-2">
               <p
-                className="font-sans text-sm"
+                className="font-sans text-sm flex items-center gap-1.5"
                 style={{ color: "var(--color-muted-foreground)" }}
               >
+                <Mail size={13} style={{ color: "var(--color-gold)", flexShrink: 0 }} />
                 <a
                   href="mailto:les@leslamotte.com"
                   className="hover:text-[oklch(0.82_0.1_75)] transition-colors"

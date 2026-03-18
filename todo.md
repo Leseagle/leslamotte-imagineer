@@ -466,3 +466,6 @@
 
 ## Footer MapPin Icon (Round 85)
 - [x] Added gold MapPin icon next to Minneapolis, Minnesota line in footer CONNECT section
+
+## Footer Mail Icon (Round 86)
+- [x] Added gold Mail icon to email line in footer CONNECT section
