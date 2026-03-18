@@ -405,3 +405,6 @@
 - [x] Filter books by title, description, genre, and quote in real time
 - [x] Clear search button (×) when query is non-empty
 - [x] Show "no results" message with reset option
+
+## Remove Share Button from Books Hero (Round 68)
+- [x] Remove ShareButton component from the Books page hero/author area
