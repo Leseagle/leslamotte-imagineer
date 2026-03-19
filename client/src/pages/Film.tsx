@@ -419,7 +419,7 @@ export default function Film() {
       </section>
 
       {/* ── Film Adaptation Potential Video ──────────────────────────────── */}
-      <section className="py-24 px-6">
+      <section className="pt-24 pb-4 px-6">
         <div className="max-w-5xl mx-auto">
           {/* Section label */}
           <div className="text-center mb-12">
@@ -484,7 +484,7 @@ export default function Film() {
       </section>
 
       {/* ── ON GRANDPA'S SHOULDERS ─────────────────────────────────────── */}
-      <section className="py-10 px-6 bg-[#0d0d0d] border-t border-[#c9a84c]/15">
+      <section className="pt-4 pb-16 px-6 bg-[#0d0d0d]">
         <div className="max-w-5xl mx-auto">
           {/* Section label */}
           <div className="text-center mb-12">
