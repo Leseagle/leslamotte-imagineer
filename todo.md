@@ -475,3 +475,12 @@
 
 ## Featured Book Filter Logic Verification (Round 88)
 - [x] Added Motivational filter pill; featured book (Imagineer Your Future) now appears in grid when Motivational is selected; All view keeps featured panel only
+
+## On Grandpa's Shoulders Film Section on Landing Page (Round 89)
+- [x] Uploaded On Grandpa's Shoulders image to CDN
+- [x] Added film section to Home page (left: title/credits/Watch button; right: film image with gold corner accents)
+
+## On Grandpa's Shoulders Film on Film Page (Round 90)
+- [x] Uploaded OnGrandpa'sShoulders.mp4 to CDN
+- [x] Added On Grandpa's Shoulders video section to Film page below existing video with title, credits, and Scene 1 label
+- [x] Updated Watch the Film link on landing page to point to /film

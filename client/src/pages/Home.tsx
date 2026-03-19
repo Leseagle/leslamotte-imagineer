@@ -559,6 +559,83 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── ON GRANDPA'S SHOULDERS FILM ─────────────────────────────── */}
+      <section
+        className="py-24 reveal"
+        style={{
+          background: "oklch(0.07 0.004 60)",
+          borderTop: "1px solid var(--color-border)",
+        }}
+      >
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left — film info */}
+            <div className="reveal-left space-y-6">
+              <span className="gold-badge inline-block">Now in Production</span>
+              <h2
+                className="font-display"
+                style={{
+                  fontSize: "clamp(2rem, 4vw, 3.2rem)",
+                  color: "var(--color-foreground)",
+                  lineHeight: 1.1,
+                }}
+              >
+                ON GRANDPA'S{" "}
+                <span style={{ color: "var(--color-gold)" }}>SHOULDERS</span>
+              </h2>
+              <p
+                className="font-sans text-sm leading-relaxed"
+                style={{ color: "var(--color-muted-foreground)" }}
+              >
+                <em style={{ color: "var(--color-gold-dim)" }}>Adapted from:</em>{" "}
+                Les LaMotte's Book{" "}
+                <strong style={{ color: "var(--color-foreground)" }}>"Imagineer Your Future"</strong>
+              </p>
+              <div
+                className="font-sans text-sm leading-relaxed space-y-1"
+                style={{ color: "var(--color-muted-foreground)" }}
+              >
+                <p><em style={{ color: "var(--color-gold-dim)" }}>Film by:</em></p>
+                <p>Les LaMotte, Executive Director</p>
+                <p>Al LaMotte, Idea &amp; Editor</p>
+              </div>
+              <div className="gold-line" />
+              <a
+                href="/film"
+                className="btn-outline-gold inline-flex"
+                aria-label="Watch On Grandpa's Shoulders film on the Film page"
+              >
+                Watch the Film <ArrowRight size={18} />
+              </a>
+            </div>
+
+            {/* Right — film image */}
+            <div className="reveal-right">
+              <div
+                className="relative overflow-hidden"
+                style={{
+                  borderRadius: "var(--radius-lg)",
+                  border: "1px solid var(--color-border)",
+                  boxShadow: "0 20px 60px oklch(0 0 0 / 0.5)",
+                }}
+              >
+                <img
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/on-grandpas-shoulders-scene1_cc4c28ab.png"
+                  alt="On Grandpa's Shoulders — Scene 1, adapted from Imagineer Your Future by Les LaMotte"
+                  className="w-full h-auto block"
+                  style={{ objectFit: "cover" }}
+                />
+                {/* Gold corner accents */}
+                <div className="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
+                <div className="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
+                <div className="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
+                <div className="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2" style={{ borderColor: "var(--color-gold)" }} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── TAGLINE CTA ──────────────────────────────────────────────────── */}
       <section
         className="py-24 reveal"

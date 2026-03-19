@@ -495,6 +495,73 @@ export default function Film() {
         </div>
       </section>
 
+      {/* ── ON GRANDPA'S SHOULDERS ─────────────────────────────────────── */}
+      <section className="py-24 px-6 bg-[#0d0d0d] border-t border-[#c9a84c]/15">
+        <div className="max-w-5xl mx-auto">
+          {/* Section label */}
+          <div className="text-center mb-12">
+            <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-3">New Release</div>
+            <h2
+              className="font-display text-white uppercase leading-none mb-4"
+              style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)" }}
+            >
+              On Grandpa's{" "}
+              <span className="text-[#c9a84c]">Shoulders</span>
+            </h2>
+            <p className="text-white/50 text-sm max-w-xl mx-auto leading-relaxed mb-2">
+              <em className="text-[#c9a84c]/80">Adapted from:</em> Les LaMotte's Book{" "}
+              <strong className="text-white/80">"Imagineer Your Future"</strong>
+            </p>
+            <p className="text-white/40 text-xs tracking-widest uppercase mb-1">
+              Film by: Les LaMotte, Executive Director · Al LaMotte, Idea &amp; Editor
+            </p>
+            <div className="w-16 h-px bg-[#c9a84c]/40 mx-auto mt-4" />
+          </div>
+
+          {/* Video player with gold border frame */}
+          <div className="relative">
+            {/* Gold corner accents */}
+            <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-[#c9a84c] z-10" />
+            <div className="absolute -top-2 -right-2 w-8 h-8 border-t-2 border-r-2 border-[#c9a84c] z-10" />
+            <div className="absolute -bottom-2 -left-2 w-8 h-8 border-b-2 border-l-2 border-[#c9a84c] z-10" />
+            <div className="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-[#c9a84c] z-10" />
+
+            {/* Responsive video container */}
+            <div
+              className="relative w-full border border-[#c9a84c]/20"
+              style={{ paddingBottom: "56.25%" /* 16:9 */ }}
+            >
+              <video
+                className="absolute inset-0 w-full h-full bg-black"
+                controls
+                preload="metadata"
+                style={{ objectFit: "contain" }}
+              >
+                <source
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/on-grandpas-shoulders_79266a34.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+
+          {/* Scene label */}
+          <div className="mt-8 flex flex-col items-center gap-2">
+            <div className="flex items-center gap-4">
+              <div className="h-px w-12 bg-[#c9a84c]/40" />
+              <span className="font-serif italic text-[#c9a84c] tracking-wide text-center"
+                style={{ fontSize: "clamp(0.9rem, 2vw, 1.2rem)" }}
+              >
+                Scene 1 — On Grandpa's Shoulders
+              </span>
+              <div className="h-px w-12 bg-[#c9a84c]/40" />
+            </div>
+            <p className="text-white/30 text-xs tracking-widest uppercase">Adapted from Imagineer Your Future</p>
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA ──────────────────────────────────────────────────────────── */}
       <section
         ref={ctaReveal.ref}
