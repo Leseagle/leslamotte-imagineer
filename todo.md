@@ -484,3 +484,7 @@
 - [x] Uploaded OnGrandpa'sShoulders.mp4 to CDN
 - [x] Added On Grandpa's Shoulders video section to Film page below existing video with title, credits, and Scene 1 label
 - [x] Updated Watch the Film link on landing page to point to /film
+
+## Film Page Cleanup (Round 91)
+- [x] Removed Watch on YouTube button from Film page
+- [x] Reduced padding on On Grandpa's Shoulders section from py-24 to py-10 to tighten gap between videos

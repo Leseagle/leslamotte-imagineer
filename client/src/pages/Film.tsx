@@ -479,24 +479,12 @@ export default function Film() {
             <p className="text-white/30 text-xs tracking-widest uppercase">Click to submit an inquiry</p>
           </div>
 
-          {/* YouTube link below */}
-          <div className="text-center mt-10">
-            <p className="text-white/40 text-sm mb-4">Explore more productions on Les's official channel</p>
-            <a
-              href="https://www.youtube.com/c/LesLaMotteImagineer"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline-gold px-8 py-3"
-            >
-              <Play size={14} fill="currentColor" />
-              Watch on YouTube
-            </a>
-          </div>
+
         </div>
       </section>
 
       {/* ── ON GRANDPA'S SHOULDERS ─────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-[#0d0d0d] border-t border-[#c9a84c]/15">
+      <section className="py-10 px-6 bg-[#0d0d0d] border-t border-[#c9a84c]/15">
         <div className="max-w-5xl mx-auto">
           {/* Section label */}
           <div className="text-center mb-12">
