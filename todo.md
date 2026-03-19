@@ -491,3 +491,6 @@
 
 ## Film Page Inquiry Link (Round 92)
 - [x] Made "Click to submit an inquiry" a gold clickable link to /film-inquiry on the Film page
+
+## Watch Film Button (Round 93)
+- [x] Added gold Watch Film button below On Grandpa's Shoulders video that smooth-scrolls to top of Film page

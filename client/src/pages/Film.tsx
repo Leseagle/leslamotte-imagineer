@@ -551,6 +551,14 @@ export default function Film() {
               <div className="h-px w-12 bg-[#c9a84c]/40" />
             </div>
             <p className="text-white/30 text-xs tracking-widest uppercase">Adapted from Imagineer Your Future</p>
+            <a
+              href="#top"
+              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              className="mt-4 btn-outline-gold px-8 py-3 inline-flex items-center gap-2"
+            >
+              <Play size={14} fill="currentColor" />
+              Watch Film
+            </a>
           </div>
         </div>
       </section>
