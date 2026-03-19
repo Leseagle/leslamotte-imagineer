@@ -503,3 +503,6 @@
 
 ## Custom Branded Video Play Button (Round 96)
 - [x] Added custom gold play button overlay to On Grandpa's Shoulders video player — gold ring, radial glow, Play Film label, hover scale + color transition, disappears on play, reappears on end
+
+## Film Page — Remove Padding Before First Video (Round 97)
+- [x] Removed all top padding between hero buttons and first video section on Film page (pt-0 on video section, pb-0 on hero, py-10 on hero content)

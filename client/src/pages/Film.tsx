@@ -224,7 +224,7 @@ export default function Film() {
       <div className="min-h-screen bg-[#0a0a0a] text-white">
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+      <section className="relative flex items-center justify-center overflow-hidden pb-0">
         {/* Background gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#1a0a00] via-[#0a0a0a] to-[#0a0a12]" />
         {/* Film grain overlay */}
@@ -249,7 +249,7 @@ export default function Film() {
 
         <div
           ref={heroReveal.ref}
-          className="relative z-10 text-center px-6 max-w-4xl mx-auto"
+          className="relative z-10 text-center px-6 max-w-4xl mx-auto py-10"
           style={{
             opacity: heroReveal.visible ? 1 : 0,
             transform: heroReveal.visible ? "translateY(0)" : "translateY(32px)",
@@ -274,7 +274,7 @@ export default function Film() {
             "Storytelling is the most powerful tool we have — film gives that story a heartbeat."
           </p>
 
-          <div className="flex flex-wrap gap-4 justify-center">
+          <div className="flex flex-wrap gap-4 justify-center mb-10">
             <a
               href={FEATURED_FILM.imdbUrl}
               target="_blank"
@@ -301,7 +301,7 @@ export default function Film() {
       </section>
 
       {/* ── Film Adaptation Potential Video ──────────────────────────────── */}
-      <section className="pt-16 pb-4 px-6">
+      <section className="pt-0 pb-4 px-6">
         <div className="max-w-5xl mx-auto">
           {/* Section label */}
           <div className="text-center mb-12">
