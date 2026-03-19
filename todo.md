@@ -506,3 +506,6 @@
 
 ## Film Page — Remove Padding Before First Video (Round 97)
 - [x] Removed all top padding between hero buttons and first video section on Film page (pt-0 on video section, pb-0 on hero, py-10 on hero content)
+
+## Film Page — Remove Watch Film Button (Round 98)
+- [x] Removed the Watch Film button from the Film page
