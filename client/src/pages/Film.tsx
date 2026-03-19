@@ -124,6 +124,89 @@ const STATS = [
   { value: "4", label: "Genres" },
 ];
 
+// ── GoldVideoPlayer ──────────────────────────────────────────────────────────
+function GoldVideoPlayer({ src }: { src: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [showOverlay, setShowOverlay] = useState(true);
+
+  const handlePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.play();
+    setPlaying(true);
+    setShowOverlay(false);
+  };
+
+  const handlePause = () => setPlaying(false);
+  const handleEnded = () => { setPlaying(false); setShowOverlay(true); };
+
+  return (
+    <div className="relative">
+      {/* Gold corner accents */}
+      <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-[#c9a84c] z-10" />
+      <div className="absolute -top-2 -right-2 w-8 h-8 border-t-2 border-r-2 border-[#c9a84c] z-10" />
+      <div className="absolute -bottom-2 -left-2 w-8 h-8 border-b-2 border-l-2 border-[#c9a84c] z-10" />
+      <div className="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-[#c9a84c] z-10" />
+
+      {/* Responsive video container */}
+      <div
+        className="relative w-full border border-[#c9a84c]/20 bg-black"
+        style={{ paddingBottom: "56.25%" }}
+      >
+        <video
+          ref={videoRef}
+          className="absolute inset-0 w-full h-full bg-black"
+          controls
+          preload="metadata"
+          style={{ objectFit: "contain" }}
+          onPause={handlePause}
+          onEnded={handleEnded}
+          onPlay={() => { setPlaying(true); setShowOverlay(false); }}
+        >
+          <source src={src} type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+
+        {/* Custom gold play button overlay */}
+        {showOverlay && (
+          <button
+            onClick={handlePlay}
+            aria-label="Play video"
+            className="absolute inset-0 flex flex-col items-center justify-center z-20 group"
+            style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.65))" }}
+          >
+            {/* Outer ring */}
+            <div
+              className="relative flex items-center justify-center rounded-full border-2 border-[#c9a84c] transition-all duration-300 group-hover:border-[#e0be6e] group-hover:scale-110"
+              style={{ width: "clamp(64px, 10vw, 96px)", height: "clamp(64px, 10vw, 96px)", boxShadow: "0 0 32px rgba(201,168,76,0.35), 0 0 64px rgba(201,168,76,0.15)" }}
+            >
+              {/* Inner fill */}
+              <div
+                className="absolute inset-0 rounded-full opacity-20 group-hover:opacity-30 transition-opacity duration-300"
+                style={{ background: "radial-gradient(circle, #c9a84c 0%, transparent 70%)" }}
+              />
+              {/* Play triangle */}
+              <Play
+                className="text-[#c9a84c] group-hover:text-[#e0be6e] transition-colors duration-300 ml-1"
+                style={{ width: "clamp(24px, 4vw, 36px)", height: "clamp(24px, 4vw, 36px)" }}
+                fill="currentColor"
+              />
+            </div>
+            {/* Label */}
+            <span
+              className="mt-4 font-display uppercase tracking-[0.25em] text-[#c9a84c] group-hover:text-[#e0be6e] transition-colors duration-300"
+              style={{ fontSize: "clamp(0.65rem, 1.5vw, 0.85rem)", textShadow: "0 1px 8px rgba(0,0,0,0.8)" }}
+            >
+              Play Film
+            </span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // ── Component ──────────────────────────────────────────────────────────────
 export default function Film() {
   const heroReveal = useReveal();
@@ -308,33 +391,8 @@ export default function Film() {
             <div className="w-16 h-px bg-[#c9a84c]/40 mx-auto mt-4" />
           </div>
 
-          {/* Video player with gold border frame */}
-          <div className="relative">
-            {/* Gold corner accents */}
-            <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-[#c9a84c] z-10" />
-            <div className="absolute -top-2 -right-2 w-8 h-8 border-t-2 border-r-2 border-[#c9a84c] z-10" />
-            <div className="absolute -bottom-2 -left-2 w-8 h-8 border-b-2 border-l-2 border-[#c9a84c] z-10" />
-            <div className="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-[#c9a84c] z-10" />
-
-            {/* Responsive video container */}
-            <div
-              className="relative w-full border border-[#c9a84c]/20"
-              style={{ paddingBottom: "56.25%" /* 16:9 */ }}
-            >
-              <video
-                className="absolute inset-0 w-full h-full bg-black"
-                controls
-                preload="metadata"
-                style={{ objectFit: "contain" }}
-              >
-                <source
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/on-grandpas-shoulders_79266a34.mp4"
-                  type="video/mp4"
-                />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          </div>
+          {/* Video player with gold border frame + custom play button */}
+          <GoldVideoPlayer src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/on-grandpas-shoulders_79266a34.mp4" />
 
           {/* Scene label */}
           <div className="mt-8 flex flex-col items-center gap-2">

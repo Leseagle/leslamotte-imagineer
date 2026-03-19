@@ -500,3 +500,6 @@
 
 ## Film Page Stats Bar Removal (Round 95)
 - [x] Removed stats bar (20+ Years in Film, 10+ Productions, 3 Award Wins, 4 Genres) from Film page
+
+## Custom Branded Video Play Button (Round 96)
+- [x] Added custom gold play button overlay to On Grandpa's Shoulders video player — gold ring, radial glow, Play Film label, hover scale + color transition, disappears on play, reappears on end
