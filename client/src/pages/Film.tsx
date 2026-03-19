@@ -217,31 +217,6 @@ export default function Film() {
         </div>
       </section>
 
-      {/* ── Stats Bar ────────────────────────────────────────────────────── */}
-      <section
-        ref={statsReveal.ref}
-        className="border-y border-[#c9a84c]/20 bg-[#0f0f0f]"
-        style={{
-          opacity: statsReveal.visible ? 1 : 0,
-          transform: statsReveal.visible ? "translateY(0)" : "translateY(20px)",
-          transition: "opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s",
-        }}
-      >
-        <div className="max-w-5xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          {STATS.map((s) => (
-            <div key={s.label}>
-              <div
-                className="font-display text-[#c9a84c] mb-1"
-                style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
-              >
-                {s.value}
-              </div>
-              <div className="text-white/50 text-xs tracking-[0.15em] uppercase">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* ── Film Adaptation Potential Video ──────────────────────────────── */}
       <section className="pt-16 pb-4 px-6">
         <div className="max-w-5xl mx-auto">

@@ -497,3 +497,6 @@
 
 ## Film Page Section Reorder (Round 94)
 - [x] Moved both video sections (Film Adaptation Potential + On Grandpa's Shoulders) to top of Film page, right after the Stats Bar, before Featured Film and other sections. Removed duplicate sections from bottom.
+
+## Film Page Stats Bar Removal (Round 95)
+- [x] Removed stats bar (20+ Years in Film, 10+ Productions, 3 Award Wins, 4 Genres) from Film page
