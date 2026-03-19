@@ -494,3 +494,6 @@
 
 ## Watch Film Button (Round 93)
 - [x] Added gold Watch Film button below On Grandpa's Shoulders video that smooth-scrolls to top of Film page
+
+## Film Page Section Reorder (Round 94)
+- [x] Moved both video sections (Film Adaptation Potential + On Grandpa's Shoulders) to top of Film page, right after the Stats Bar, before Featured Film and other sections. Removed duplicate sections from bottom.

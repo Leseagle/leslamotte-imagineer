@@ -242,6 +242,149 @@ export default function Film() {
         </div>
       </section>
 
+      {/* ── Film Adaptation Potential Video ──────────────────────────────── */}
+      <section className="pt-16 pb-4 px-6">
+        <div className="max-w-5xl mx-auto">
+          {/* Section label */}
+          <div className="text-center mb-12">
+            <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-3">Featured Presentation</div>
+            <h2
+              className="font-display text-white uppercase leading-none mb-4"
+              style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)" }}
+            >
+              Film Adaptation Potential —{" "}
+              <span className="text-[#c9a84c]">Imagineer Your Future</span>
+            </h2>
+            <div className="w-16 h-px bg-[#c9a84c]/40 mx-auto" />
+          </div>
+
+          {/* Video embed with gold border frame */}
+          <div className="relative">
+            {/* Gold corner accents */}
+            <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-[#c9a84c] z-10" />
+            <div className="absolute -top-2 -right-2 w-8 h-8 border-t-2 border-r-2 border-[#c9a84c] z-10" />
+            <div className="absolute -bottom-2 -left-2 w-8 h-8 border-b-2 border-l-2 border-[#c9a84c] z-10" />
+            <div className="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-[#c9a84c] z-10" />
+
+            {/* Responsive iframe container */}
+            <div
+              className="relative w-full border border-[#c9a84c]/20"
+              style={{ paddingBottom: "56.25%" /* 16:9 */ }}
+            >
+              <iframe
+                src="https://app.heygen.com/embeds/557dd06ac6834ffeabf136305feebcef"
+                title="Film Adaptation Potential — Imagineer Your Future"
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                className="absolute inset-0 w-full h-full"
+                style={{ border: "none" }}
+              />
+            </div>
+          </div>
+
+          {/* Label below video — links to inquiry form */}
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <div className="flex items-center gap-4">
+              <div className="h-px w-12 bg-[#c9a84c]/40" />
+              <a
+                href="/film-inquiry"
+                className="group font-serif italic text-[#c9a84c] tracking-wide text-center hover:text-[#e0be6e] transition-colors"
+                style={{ fontSize: "clamp(1rem, 2.2vw, 1.35rem)" }}
+              >
+                Film & Television Adaptation Opportunity —{" "}
+                <span className="not-italic font-display uppercase tracking-widest text-white/80 group-hover:text-white transition-colors"
+                  style={{ fontSize: "0.85em" }}
+                >
+                  Imagineer Your Future
+                </span>
+              </a>
+              <div className="h-px w-12 bg-[#c9a84c]/40" />
+            </div>
+            <a
+              href="/film-inquiry"
+              className="text-[#c9a84c]/60 hover:text-[#c9a84c] text-xs tracking-widest uppercase transition-colors underline underline-offset-4"
+            >
+              Click to submit an inquiry
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── ON GRANDPA'S SHOULDERS ─────────────────────────────────────── */}
+      <section className="pt-4 pb-16 px-6 bg-[#0d0d0d]">
+        <div className="max-w-5xl mx-auto">
+          {/* Section label */}
+          <div className="text-center mb-12">
+            <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-3">New Release</div>
+            <h2
+              className="font-display text-white uppercase leading-none mb-4"
+              style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)" }}
+            >
+              On Grandpa's{" "}
+              <span className="text-[#c9a84c]">Shoulders</span>
+            </h2>
+            <p className="text-white/50 text-sm max-w-xl mx-auto leading-relaxed mb-2">
+              <em className="text-[#c9a84c]/80">Adapted from:</em> Les LaMotte's Book{" "}
+              <strong className="text-white/80">"Imagineer Your Future"</strong>
+            </p>
+            <p className="text-white/40 text-xs tracking-widest uppercase mb-1">
+              Film by: Les LaMotte, Executive Director · Al LaMotte, Idea &amp; Editor
+            </p>
+            <div className="w-16 h-px bg-[#c9a84c]/40 mx-auto mt-4" />
+          </div>
+
+          {/* Video player with gold border frame */}
+          <div className="relative">
+            {/* Gold corner accents */}
+            <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-[#c9a84c] z-10" />
+            <div className="absolute -top-2 -right-2 w-8 h-8 border-t-2 border-r-2 border-[#c9a84c] z-10" />
+            <div className="absolute -bottom-2 -left-2 w-8 h-8 border-b-2 border-l-2 border-[#c9a84c] z-10" />
+            <div className="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-[#c9a84c] z-10" />
+
+            {/* Responsive video container */}
+            <div
+              className="relative w-full border border-[#c9a84c]/20"
+              style={{ paddingBottom: "56.25%" /* 16:9 */ }}
+            >
+              <video
+                className="absolute inset-0 w-full h-full bg-black"
+                controls
+                preload="metadata"
+                style={{ objectFit: "contain" }}
+              >
+                <source
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/on-grandpas-shoulders_79266a34.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+
+          {/* Scene label */}
+          <div className="mt-8 flex flex-col items-center gap-2">
+            <div className="flex items-center gap-4">
+              <div className="h-px w-12 bg-[#c9a84c]/40" />
+              <span className="font-serif italic text-[#c9a84c] tracking-wide text-center"
+                style={{ fontSize: "clamp(0.9rem, 2vw, 1.2rem)" }}
+              >
+                Scene 1 — On Grandpa's Shoulders
+              </span>
+              <div className="h-px w-12 bg-[#c9a84c]/40" />
+            </div>
+            <p className="text-white/30 text-xs tracking-widest uppercase">Adapted from Imagineer Your Future</p>
+            <a
+              href="#top"
+              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              className="mt-4 btn-outline-gold px-8 py-3 inline-flex items-center gap-2"
+            >
+              <Play size={14} fill="currentColor" />
+              Watch Film
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── Featured Film ─────────────────────────────────────────────────── */}
       <section className="py-24 px-6">
         <div className="max-w-6xl mx-auto">
@@ -414,151 +557,6 @@ export default function Film() {
               Les LaMotte is an Akademia Award-winning creative executive, recognized for his outstanding contributions
               to music, film, and the arts — a testament to a career built on imagination and excellence.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Film Adaptation Potential Video ──────────────────────────────── */}
-      <section className="pt-24 pb-4 px-6">
-        <div className="max-w-5xl mx-auto">
-          {/* Section label */}
-          <div className="text-center mb-12">
-            <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-3">Featured Presentation</div>
-            <h2
-              className="font-display text-white uppercase leading-none mb-4"
-              style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)" }}
-            >
-              Film Adaptation Potential —{" "}
-              <span className="text-[#c9a84c]">Imagineer Your Future</span>
-            </h2>
-            <div className="w-16 h-px bg-[#c9a84c]/40 mx-auto" />
-          </div>
-
-          {/* Video embed with gold border frame */}
-          <div className="relative">
-            {/* Gold corner accents */}
-            <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-[#c9a84c] z-10" />
-            <div className="absolute -top-2 -right-2 w-8 h-8 border-t-2 border-r-2 border-[#c9a84c] z-10" />
-            <div className="absolute -bottom-2 -left-2 w-8 h-8 border-b-2 border-l-2 border-[#c9a84c] z-10" />
-            <div className="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-[#c9a84c] z-10" />
-
-            {/* Responsive iframe container */}
-            <div
-              className="relative w-full border border-[#c9a84c]/20"
-              style={{ paddingBottom: "56.25%" /* 16:9 */ }}
-            >
-              <iframe
-                src="https://app.heygen.com/embeds/557dd06ac6834ffeabf136305feebcef"
-                title="Film Adaptation Potential — Imagineer Your Future"
-                allow="autoplay; fullscreen"
-                allowFullScreen
-                className="absolute inset-0 w-full h-full"
-                style={{ border: "none" }}
-              />
-            </div>
-          </div>
-
-          {/* Label below video — links to inquiry form */}
-          <div className="mt-8 flex flex-col items-center gap-3">
-            <div className="flex items-center gap-4">
-              <div className="h-px w-12 bg-[#c9a84c]/40" />
-              <a
-                href="/film-inquiry"
-                className="group font-serif italic text-[#c9a84c] tracking-wide text-center hover:text-[#e0be6e] transition-colors"
-                style={{ fontSize: "clamp(1rem, 2.2vw, 1.35rem)" }}
-              >
-                Film & Television Adaptation Opportunity —{" "}
-                <span className="not-italic font-display uppercase tracking-widest text-white/80 group-hover:text-white transition-colors"
-                  style={{ fontSize: "0.85em" }}
-                >
-                  Imagineer Your Future
-                </span>
-              </a>
-              <div className="h-px w-12 bg-[#c9a84c]/40" />
-            </div>
-            <a
-              href="/film-inquiry"
-              className="text-[#c9a84c]/60 hover:text-[#c9a84c] text-xs tracking-widest uppercase transition-colors underline underline-offset-4"
-            >
-              Click to submit an inquiry
-            </a>
-          </div>
-
-
-        </div>
-      </section>
-
-      {/* ── ON GRANDPA'S SHOULDERS ─────────────────────────────────────── */}
-      <section className="pt-4 pb-16 px-6 bg-[#0d0d0d]">
-        <div className="max-w-5xl mx-auto">
-          {/* Section label */}
-          <div className="text-center mb-12">
-            <div className="text-[#c9a84c] text-xs tracking-[0.2em] uppercase mb-3">New Release</div>
-            <h2
-              className="font-display text-white uppercase leading-none mb-4"
-              style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)" }}
-            >
-              On Grandpa's{" "}
-              <span className="text-[#c9a84c]">Shoulders</span>
-            </h2>
-            <p className="text-white/50 text-sm max-w-xl mx-auto leading-relaxed mb-2">
-              <em className="text-[#c9a84c]/80">Adapted from:</em> Les LaMotte's Book{" "}
-              <strong className="text-white/80">"Imagineer Your Future"</strong>
-            </p>
-            <p className="text-white/40 text-xs tracking-widest uppercase mb-1">
-              Film by: Les LaMotte, Executive Director · Al LaMotte, Idea &amp; Editor
-            </p>
-            <div className="w-16 h-px bg-[#c9a84c]/40 mx-auto mt-4" />
-          </div>
-
-          {/* Video player with gold border frame */}
-          <div className="relative">
-            {/* Gold corner accents */}
-            <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-[#c9a84c] z-10" />
-            <div className="absolute -top-2 -right-2 w-8 h-8 border-t-2 border-r-2 border-[#c9a84c] z-10" />
-            <div className="absolute -bottom-2 -left-2 w-8 h-8 border-b-2 border-l-2 border-[#c9a84c] z-10" />
-            <div className="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-[#c9a84c] z-10" />
-
-            {/* Responsive video container */}
-            <div
-              className="relative w-full border border-[#c9a84c]/20"
-              style={{ paddingBottom: "56.25%" /* 16:9 */ }}
-            >
-              <video
-                className="absolute inset-0 w-full h-full bg-black"
-                controls
-                preload="metadata"
-                style={{ objectFit: "contain" }}
-              >
-                <source
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/on-grandpas-shoulders_79266a34.mp4"
-                  type="video/mp4"
-                />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          </div>
-
-          {/* Scene label */}
-          <div className="mt-8 flex flex-col items-center gap-2">
-            <div className="flex items-center gap-4">
-              <div className="h-px w-12 bg-[#c9a84c]/40" />
-              <span className="font-serif italic text-[#c9a84c] tracking-wide text-center"
-                style={{ fontSize: "clamp(0.9rem, 2vw, 1.2rem)" }}
-              >
-                Scene 1 — On Grandpa's Shoulders
-              </span>
-              <div className="h-px w-12 bg-[#c9a84c]/40" />
-            </div>
-            <p className="text-white/30 text-xs tracking-widest uppercase">Adapted from Imagineer Your Future</p>
-            <a
-              href="#top"
-              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="mt-4 btn-outline-gold px-8 py-3 inline-flex items-center gap-2"
-            >
-              <Play size={14} fill="currentColor" />
-              Watch Film
-            </a>
           </div>
         </div>
       </section>
