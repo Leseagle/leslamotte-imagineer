@@ -488,3 +488,6 @@
 ## Film Page Cleanup (Round 91)
 - [x] Removed Watch on YouTube button from Film page
 - [x] Reduced padding on On Grandpa's Shoulders section from py-24 to py-10 to tighten gap between videos
+
+## Film Page Inquiry Link (Round 92)
+- [x] Made "Click to submit an inquiry" a gold clickable link to /film-inquiry on the Film page

@@ -476,7 +476,12 @@ export default function Film() {
               </a>
               <div className="h-px w-12 bg-[#c9a84c]/40" />
             </div>
-            <p className="text-white/30 text-xs tracking-widest uppercase">Click to submit an inquiry</p>
+            <a
+              href="/film-inquiry"
+              className="text-[#c9a84c]/60 hover:text-[#c9a84c] text-xs tracking-widest uppercase transition-colors underline underline-offset-4"
+            >
+              Click to submit an inquiry
+            </a>
           </div>
 
 
