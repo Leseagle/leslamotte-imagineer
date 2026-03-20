@@ -300,6 +300,54 @@ export default function Film() {
         </div>
       </section>
 
+      {/* ── On Grandpa's Shoulders Poster ──────────────────────────────── */}
+      <section className="pt-0 pb-0">
+        <div className="relative w-full">
+          <img
+            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/on-grandpas-shoulders-poster_4ea4e996.png"
+            alt="On Grandpa's Shoulders — Scene 1"
+            className="w-full object-cover object-top block"
+            style={{ maxHeight: "520px" }}
+          />
+          {/* Gradient fade at bottom */}
+          <div
+            className="absolute inset-x-0 bottom-0 h-24 pointer-events-none"
+            style={{ background: "linear-gradient(to bottom, transparent, #0a0a0a)" }}
+          />
+          {/* Watch Film overlay button */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <a
+              href="#grandpas-shoulders-video"
+              className="flex items-center gap-3 px-8 py-4 font-display tracking-widest text-lg uppercase transition-all duration-300"
+              style={{
+                border: "2px solid #c9a84c",
+                color: "#c9a84c",
+                background: "rgba(10,10,10,0.55)",
+                backdropFilter: "blur(6px)",
+                WebkitBackdropFilter: "blur(6px)",
+                letterSpacing: "0.18em",
+                boxShadow: "0 0 32px rgba(201,168,76,0.25), inset 0 0 16px rgba(201,168,76,0.05)",
+              }}
+              onMouseEnter={e => {
+                const el = e.currentTarget as HTMLAnchorElement;
+                el.style.background = "rgba(201,168,76,0.15)";
+                el.style.boxShadow = "0 0 48px rgba(201,168,76,0.45), inset 0 0 24px rgba(201,168,76,0.1)";
+              }}
+              onMouseLeave={e => {
+                const el = e.currentTarget as HTMLAnchorElement;
+                el.style.background = "rgba(10,10,10,0.55)";
+                el.style.boxShadow = "0 0 32px rgba(201,168,76,0.25), inset 0 0 16px rgba(201,168,76,0.05)";
+              }}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5,3 19,12 5,21" />
+              </svg>
+              Watch Film
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── Film Adaptation Potential Video ──────────────────────────────── */}
       <section className="pt-0 pb-4 px-6">
         <div className="max-w-5xl mx-auto">
@@ -368,8 +416,8 @@ export default function Film() {
         </div>
       </section>
 
-      {/* ── ON GRANDPA'S SHOULDERS ─────────────────────────────────────── */}
-      <section className="pt-4 pb-16 px-6 bg-[#0d0d0d]">
+      {/* ── ON GRANDPA'S SHOULDERS ──────────────────────────────── */}
+      <section id="grandpas-shoulders-video" className="pt-4 pb-16 px-6 bg-[#0d0d0d]">
         <div className="max-w-5xl mx-auto">
           {/* Section label */}
           <div className="text-center mb-12">

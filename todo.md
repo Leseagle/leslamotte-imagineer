@@ -519,3 +519,7 @@
 
 ## Hero Poster — Watch Film Overlay Button (Round 101)
 - [x] Add gold "Watch Film" button overlay centered on the film poster, linking to /film
+
+## Move Film Poster from Home to Film Page (Round 102)
+- [x] Remove film poster and Watch Film button from Home.tsx hero, restore original hero
+- [x] Add film poster with Watch Film button as first graphic on Film.tsx
