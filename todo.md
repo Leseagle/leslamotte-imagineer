@@ -516,3 +516,6 @@
 ## Hero Section — On Grandpa's Shoulders Film Poster (Round 100)
 - [x] Upload film poster image to CDN
 - [x] Add film poster image to the top of the hero section on Home.tsx
+
+## Hero Poster — Watch Film Overlay Button (Round 101)
+- [x] Add gold "Watch Film" button overlay centered on the film poster, linking to /film

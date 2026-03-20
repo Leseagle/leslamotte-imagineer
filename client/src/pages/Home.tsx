@@ -175,7 +175,7 @@ export default function Home() {
         />
 
         {/* Film poster image — top of hero */}
-        <div className="relative w-full">
+        <div className="relative w-full group">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/on-grandpas-shoulders-poster_4ea4e996.png"
             alt="On Grandpa's Shoulders — Scene 1"
@@ -189,6 +189,38 @@ export default function Home() {
               background: "linear-gradient(to bottom, transparent, var(--color-background))",
             }}
           />
+          {/* Watch Film overlay button */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Link
+              href="/film"
+              className="flex items-center gap-3 px-8 py-4 font-display tracking-widest text-lg uppercase transition-all duration-300"
+              style={{
+                border: "2px solid var(--color-gold)",
+                color: "var(--color-gold)",
+                background: "oklch(0.06 0.004 60 / 0.55)",
+                backdropFilter: "blur(6px)",
+                WebkitBackdropFilter: "blur(6px)",
+                letterSpacing: "0.18em",
+                boxShadow: "0 0 32px oklch(0.82 0.1 75 / 0.25), inset 0 0 16px oklch(0.82 0.1 75 / 0.05)",
+              }}
+              onMouseEnter={e => {
+                const el = e.currentTarget as HTMLAnchorElement;
+                el.style.background = "oklch(0.82 0.1 75 / 0.15)";
+                el.style.boxShadow = "0 0 48px oklch(0.82 0.1 75 / 0.45), inset 0 0 24px oklch(0.82 0.1 75 / 0.1)";
+              }}
+              onMouseLeave={e => {
+                const el = e.currentTarget as HTMLAnchorElement;
+                el.style.background = "oklch(0.06 0.004 60 / 0.55)";
+                el.style.boxShadow = "0 0 32px oklch(0.82 0.1 75 / 0.25), inset 0 0 16px oklch(0.82 0.1 75 / 0.05)";
+              }}
+            >
+              {/* Play icon */}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5,3 19,12 5,21" />
+              </svg>
+              Watch Film
+            </Link>
+          </div>
         </div>
 
         <div className="container relative z-10 py-16">
