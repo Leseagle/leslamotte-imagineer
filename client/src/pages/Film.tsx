@@ -305,7 +305,7 @@ export default function Film() {
         <div className="relative w-full">
           <img
             src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/on-grandpas-shoulders-poster_4ea4e996.png"
-            alt="On Grandpa's Shoulders — Scene 1"
+            alt="On Grandpa's Shoulders"
             className="w-full object-cover object-top block"
             style={{ maxHeight: "520px" }}
           />
@@ -449,7 +449,7 @@ export default function Film() {
               <span className="font-serif italic text-[#c9a84c] tracking-wide text-center"
                 style={{ fontSize: "clamp(0.9rem, 2vw, 1.2rem)" }}
               >
-                Scene 1 — On Grandpa's Shoulders
+                On Grandpa's Shoulders
               </span>
               <div className="h-px w-12 bg-[#c9a84c]/40" />
             </div>
