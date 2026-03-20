@@ -139,7 +139,7 @@ export default function Home() {
     <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section
-        className="relative min-h-screen flex items-center film-grain"
+        className="relative film-grain"
         style={{ paddingTop: "5rem" }}
       >
         {/* Hero background image */}
@@ -174,7 +174,24 @@ export default function Home() {
           style={{ top: "80px", height: "1px", background: "linear-gradient(90deg, transparent 0%, oklch(0.82 0.1 75 / 0.3) 30%, oklch(0.82 0.1 75 / 0.3) 70%, transparent 100%)" }}
         />
 
-        <div className="container relative z-10">
+        {/* Film poster image — top of hero */}
+        <div className="relative w-full">
+          <img
+            src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/on-grandpas-shoulders-poster_4ea4e996.png"
+            alt="On Grandpa's Shoulders — Scene 1"
+            className="w-full object-cover object-top block"
+            style={{ maxHeight: "480px" }}
+          />
+          {/* Gradient fade at bottom of poster */}
+          <div
+            className="absolute inset-x-0 bottom-0 h-24 pointer-events-none"
+            style={{
+              background: "linear-gradient(to bottom, transparent, var(--color-background))",
+            }}
+          />
+        </div>
+
+        <div className="container relative z-10 py-16">
           <div className="max-w-3xl mx-auto text-center">
             {/* Badge */}
             <div

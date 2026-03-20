@@ -509,3 +509,10 @@
 
 ## Film Page — Remove Watch Film Button (Round 98)
 - [x] Removed the Watch Film button from the Film page
+
+## Landing Page — On Grandpa's Shoulders Film Image (Round 99)
+- [x] On Grandpa's Shoulders film image already on landing page with Watch the Film link to /film (no changes needed)
+
+## Hero Section — On Grandpa's Shoulders Film Poster (Round 100)
+- [x] Upload film poster image to CDN
+- [x] Add film poster image to the top of the hero section on Home.tsx
