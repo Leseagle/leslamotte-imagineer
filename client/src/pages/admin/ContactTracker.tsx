@@ -336,10 +336,10 @@ export default function ContactTracker() {
         const totalAll = rows.length;
         return (
           <div className="px-6 pt-5 pb-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-4 flex flex-col gap-1">
+            <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-4 flex flex-col gap-1 cursor-pointer hover:border-white/30 transition-colors" onClick={() => { setStatusFilter("all"); setCompanyFilter("all"); setCountryFilter("all"); setSearch(""); }} title="Clear all filters">
               <span className="text-white/40 text-xs uppercase tracking-widest font-display">Total</span>
               <span className="text-3xl font-display text-white">{totalAll}</span>
-              <span className="text-white/30 text-xs">contacts</span>
+              <span className="text-white/30 text-xs">click to reset filters</span>
             </div>
             <div className="bg-emerald-950/40 border border-emerald-800/30 rounded-xl px-4 py-4 flex flex-col gap-1 cursor-pointer hover:border-emerald-600/50 transition-colors" onClick={() => { setStatusFilter("active"); setCompanyFilter("all"); setCountryFilter("all"); setSearch(""); }} title="Filter by Active">
               <span className="text-emerald-400/70 text-xs uppercase tracking-widest font-display">Active</span>
