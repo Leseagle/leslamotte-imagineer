@@ -1,4 +1,4 @@
-import { boolean, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { boolean, date, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
 export const users = mysqlTable("users", {
   id: int("id").autoincrement().primaryKey(),
@@ -77,3 +77,27 @@ export const filmInquiries = mysqlTable("film_inquiries", {
 
 export type FilmInquiry = typeof filmInquiries.$inferSelect;
 export type InsertFilmInquiry = typeof filmInquiries.$inferInsert;
+
+// ── Contact Tracker ───────────────────────────────────────────────────────────────────────────────────────
+export const contactTracker = mysqlTable("contact_tracker", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }),
+  email: varchar("email", { length: 320 }),
+  company: varchar("company", { length: 255 }),
+  website: varchar("website", { length: 500 }),
+  countryOfOrigin: varchar("countryOfOrigin", { length: 100 }),
+  content: text("content"),
+  contentOptions1: text("contentOptions1"),
+  contentOptions2: text("contentOptions2"),
+  whereIStand: text("whereIStand"),
+  myActionRequired: text("myActionRequired"),
+  cost: varchar("cost", { length: 100 }),
+  respondBy: date("respondBy"),
+  lastContact: date("lastContact"),
+  dateEngaged: date("dateEngaged"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ContactTracker = typeof contactTracker.$inferSelect;
+export type InsertContactTracker = typeof contactTracker.$inferInsert;

@@ -1,0 +1,20 @@
+CREATE TABLE `contact_tracker` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`name` varchar(255),
+	`email` varchar(320),
+	`company` varchar(255),
+	`website` varchar(500),
+	`countryOfOrigin` varchar(100),
+	`content` text,
+	`contentOptions1` text,
+	`contentOptions2` text,
+	`whereIStand` text,
+	`myActionRequired` text,
+	`cost` varchar(100),
+	`respondBy` date,
+	`lastContact` date,
+	`dateEngaged` date,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `contact_tracker_id` PRIMARY KEY(`id`)
+);

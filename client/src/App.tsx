@@ -25,6 +25,7 @@ import AdminBlogEditor from "./pages/AdminBlogEditor";
 import Film from "./pages/Film";
 import FilmInquiry from "./pages/FilmInquiry";
 import AdminFilmInquiries from "./pages/AdminFilmInquiries";
+import ContactTrackerPage from "./pages/admin/ContactTracker";
 import MusicStore from "./pages/MusicStore";
 import RadioPage from "./pages/Radio";
 import Shop from "./pages/Shop";
@@ -59,6 +60,7 @@ function Router() {
         <Route path="/film"         component={Film} />
         <Route path="/film-inquiry"  component={FilmInquiry} />
         <Route path="/admin/film-inquiries" component={AdminFilmInquiries} />
+        <Route path="/admin/contact-tracker" component={ContactTrackerPage} />
         <Route path="/order-success"    component={OrderSuccess} />
         <Route path="/404"       component={NotFound} />
         <Route                   component={NotFound} />

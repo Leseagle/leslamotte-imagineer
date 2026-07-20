@@ -523,3 +523,10 @@
 ## Move Film Poster from Home to Film Page (Round 102)
 - [x] Remove film poster and Watch Film button from Home.tsx hero, restore original hero
 - [x] Add film poster with Watch Film button as first graphic on Film.tsx
+
+## Contact Tracker Database & Admin UI (Round 103)
+- [x] Add contact_tracker table to Drizzle schema (all 14 fields)
+- [x] Generate and apply Drizzle migration SQL
+- [x] Add tRPC procedures: list, create, update, delete (admin-only)
+- [x] Build /admin/contact-tracker page with full CRUD table and add/edit modal
+- [x] Wire route in App.tsx and add to admin nav dropdown

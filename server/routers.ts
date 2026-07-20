@@ -30,6 +30,11 @@ import {
   deleteFilmInquiry,
   toggleFilmInquiryPriority,
   updateFilmInquiryNotes,
+  listContactTrackers,
+  getContactTracker,
+  createContactTracker,
+  updateContactTracker,
+  deleteContactTracker,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { sendContactNotification, sendFilmInquiryNotification } from "./email";
@@ -425,6 +430,59 @@ export const appRouter = router({
       }));
     }),
   }),
+  contactTracker: router({
+    list: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return listContactTrackers();
+    }),
+    get: protectedProcedure.input(z.object({ id: z.number() })).query(async ({ ctx, input }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return getContactTracker(input.id);
+    }),
+    create: protectedProcedure.input(z.object({
+      name: z.string().optional(),
+      email: z.string().optional(),
+      company: z.string().optional(),
+      website: z.string().optional(),
+      countryOfOrigin: z.string().optional(),
+      content: z.string().optional(),
+      contentOptions1: z.string().optional(),
+      contentOptions2: z.string().optional(),
+      whereIStand: z.string().optional(),
+      myActionRequired: z.string().optional(),
+      cost: z.string().optional(),
+      respondBy: z.string().optional(),
+      lastContact: z.string().optional(),
+      dateEngaged: z.string().optional(),
+    })).mutation(async ({ ctx, input }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return createContactTracker(input as any);
+    }),
+    update: protectedProcedure.input(z.object({
+      id: z.number(),
+      name: z.string().optional(),
+      email: z.string().optional(),
+      company: z.string().optional(),
+      website: z.string().optional(),
+      countryOfOrigin: z.string().optional(),
+      content: z.string().optional(),
+      contentOptions1: z.string().optional(),
+      contentOptions2: z.string().optional(),
+      whereIStand: z.string().optional(),
+      myActionRequired: z.string().optional(),
+      cost: z.string().optional(),
+      respondBy: z.string().optional(),
+      lastContact: z.string().optional(),
+      dateEngaged: z.string().optional(),
+    })).mutation(async ({ ctx, input }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      const { id, ...data } = input;
+      return updateContactTracker(id, data as any);
+    }),
+    delete: protectedProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return deleteContactTracker(input.id);
+    }),
+  }),
 });
-
 export type AppRouter = typeof appRouter;

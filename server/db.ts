@@ -1,6 +1,6 @@
 import { eq, desc, count, and, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry } from "../drizzle/schema";
+import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -389,4 +389,33 @@ export async function deleteFilmInquiry(id: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.delete(filmInquiries).where(eq(filmInquiries.id, id));
+}
+
+// ── Contact Tracker ────────────────────────────────────────────────────────
+export async function listContactTrackers() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(contactTracker).orderBy(desc(contactTracker.updatedAt));
+}
+export async function getContactTracker(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const [row] = await db.select().from(contactTracker).where(eq(contactTracker.id, id));
+  return row ?? null;
+}
+export async function createContactTracker(data: InsertContactTracker) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const [result] = await db.insert(contactTracker).values(data);
+  return result;
+}
+export async function updateContactTracker(id: number, data: Partial<InsertContactTracker>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(contactTracker).set(data).where(eq(contactTracker.id, id));
+}
+export async function deleteContactTracker(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(contactTracker).where(eq(contactTracker.id, id));
 }
