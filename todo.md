@@ -551,3 +551,9 @@
 - [x] Update tRPC update procedure to accept priority field
 - [x] Add clickable star icon next to contact name in table row
 - [x] Float starred contacts to top of table regardless of sort order
+
+## Contact Tracker Company/Country Filter Dropdowns (Round 108)
+- [x] Add companyFilter and countryFilter state
+- [x] Derive unique company and country lists from loaded rows
+- [x] Add Company and Country <select> dropdowns alongside search bar
+- [x] Apply companyFilter and countryFilter in the filtered list logic

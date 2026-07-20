@@ -112,6 +112,8 @@ export default function ContactTracker() {
   const [, setLocation] = useLocation();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "follow-up" | "closed">("all");
+  const [companyFilter, setCompanyFilter] = useState("all");
+  const [countryFilter, setCountryFilter] = useState("all");
   const [sortKey, setSortKey] = useState<keyof TrackerRow | null>("dateEngaged");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
   const [modalOpen, setModalOpen] = useState(false);
@@ -171,12 +173,17 @@ export default function ContactTracker() {
       : <ChevronDown size={11} className="inline ml-1 text-[#c9a84c]" />;
   }
 
+  const companies = ["all", ...Array.from(new Set(rows.map((r: TrackerRow) => r.company).filter(Boolean) as string[])).sort()];
+  const countries = ["all", ...Array.from(new Set(rows.map((r: TrackerRow) => r.countryOfOrigin).filter(Boolean) as string[])).sort()];
+
   const filtered = rows.filter((r: TrackerRow) => {
     const q = search.toLowerCase();
     const matchesSearch = !q || [r.name, r.email, r.company, r.countryOfOrigin, r.whereIStand, r.myActionRequired]
       .some((v) => v?.toLowerCase().includes(q));
     const matchesStatus = statusFilter === "all" || r.status === statusFilter;
-    return matchesSearch && matchesStatus;
+    const matchesCompany = companyFilter === "all" || r.company === companyFilter;
+    const matchesCountry = countryFilter === "all" || r.countryOfOrigin === countryFilter;
+    return matchesSearch && matchesStatus && matchesCompany && matchesCountry;
   }).sort((a: TrackerRow, b: TrackerRow) => {
     const ap = a.priority ? 1 : 0;
     const bp = b.priority ? 1 : 0;
@@ -274,6 +281,30 @@ export default function ContactTracker() {
             />
             {search && <button onClick={() => setSearch("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-white/30 hover:text-white"><X size={12} /></button>}
           </div>
+          {/* Company filter */}
+          <select
+            value={companyFilter}
+            onChange={(e) => setCompanyFilter(e.target.value)}
+            className="bg-white/5 border border-white/10 text-white/70 rounded-md px-3 py-2 text-xs font-display uppercase tracking-widest cursor-pointer hover:border-white/30 transition-colors"
+          >
+            {companies.map((c) => (
+              <option key={c} value={c} className="bg-[#111] text-white normal-case tracking-normal">
+                {c === "all" ? "All Companies" : c}
+              </option>
+            ))}
+          </select>
+          {/* Country filter */}
+          <select
+            value={countryFilter}
+            onChange={(e) => setCountryFilter(e.target.value)}
+            className="bg-white/5 border border-white/10 text-white/70 rounded-md px-3 py-2 text-xs font-display uppercase tracking-widest cursor-pointer hover:border-white/30 transition-colors"
+          >
+            {countries.map((c) => (
+              <option key={c} value={c} className="bg-[#111] text-white normal-case tracking-normal">
+                {c === "all" ? "All Countries" : c}
+              </option>
+            ))}
+          </select>
           <Button
             onClick={() => exportCSV(filtered)}
             variant="outline"
