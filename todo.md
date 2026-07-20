@@ -545,3 +545,9 @@
 - [x] Generate and apply migration SQL
 - [x] Add tRPC procedures: listNotes(contactId), addNote, deleteNote (admin-only)
 - [x] Add Notes panel in ContactTracker UI (slide-out or inline) with history list and add-note form
+
+## Contact Tracker Priority Star (Round 107)
+- [x] Add priority boolean column to contact_tracker schema and apply migration
+- [x] Update tRPC update procedure to accept priority field
+- [x] Add clickable star icon next to contact name in table row
+- [x] Float starred contacts to top of table regardless of sort order

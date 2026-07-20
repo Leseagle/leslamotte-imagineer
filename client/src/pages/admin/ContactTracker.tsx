@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, Search, X, ExternalLink, Download, ChevronUp, ChevronDown, ChevronsUpDown, MessageSquare, Send } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, X, ExternalLink, Download, ChevronUp, ChevronDown, ChevronsUpDown, MessageSquare, Send, Star } from "lucide-react";
 
 type TrackerRow = {
   id: number;
@@ -24,6 +24,7 @@ type TrackerRow = {
   whereIStand: string | null;
   myActionRequired: string | null;
   cost: string | null;
+  priority: boolean | number;
   status: "active" | "follow-up" | "closed";
   respondBy: Date | string | null;
   lastContact: Date | string | null;
@@ -136,6 +137,11 @@ export default function ContactTracker() {
     { contactId: notesContactId ?? 0 },
     { enabled: notesContactId !== null }
   );
+  const togglePriorityMut = trpc.contactTracker.update.useMutation({
+    onSuccess: () => utils.contactTracker.list.invalidate(),
+    onError: (e) => toast.error(e.message),
+  });
+
   const addNoteMut = trpc.contactTracker.addNote.useMutation({
     onSuccess: () => { refetchNotes(); setNewNote(""); toast.success("Note added"); },
     onError: (e) => toast.error(e.message),
@@ -172,6 +178,9 @@ export default function ContactTracker() {
     const matchesStatus = statusFilter === "all" || r.status === statusFilter;
     return matchesSearch && matchesStatus;
   }).sort((a: TrackerRow, b: TrackerRow) => {
+    const ap = a.priority ? 1 : 0;
+    const bp = b.priority ? 1 : 0;
+    if (ap !== bp) return bp - ap;
     if (!sortKey) return 0;
     const av = a[sortKey];
     const bv = b[sortKey];
@@ -318,7 +327,14 @@ export default function ContactTracker() {
             <tbody>
               {filtered.map((r: TrackerRow) => (
                 <tr key={r.id} className="border-b border-white/5 hover:bg-white/[0.03] transition-colors">
-                  <td className="py-3 px-3 text-white font-medium">{r.name || "—"}</td>
+                  <td className="py-3 px-3">
+                    <div className="flex items-center gap-2">
+                      <button onClick={() => togglePriorityMut.mutate({ id: r.id, priority: !r.priority })} title={r.priority ? "Remove priority" : "Mark as priority"} className="flex-shrink-0 transition-colors">
+                        <Star size={14} className={r.priority ? "fill-[#c9a84c] text-[#c9a84c]" : "text-white/20 hover:text-[#c9a84c]/60"} />
+                      </button>
+                      <span className={`font-medium ${r.priority ? "text-[#c9a84c]" : "text-white"}`}>{r.name || "—"}</span>
+                    </div>
+                  </td>
                   <td className="py-3 px-3 text-white/60">{r.email || "—"}</td>
                   <td className="py-3 px-3 text-white/60">{r.company || "—"}</td>
                   <td className="py-3 px-3 text-white/60">{r.countryOfOrigin || "—"}</td>

@@ -475,6 +475,7 @@ export const appRouter = router({
       whereIStand: z.string().optional(),
       myActionRequired: z.string().optional(),
       cost: z.string().optional(),
+      priority: z.boolean().optional(),
       status: z.enum(["active", "follow-up", "closed"]).optional(),
       respondBy: z.string().optional(),
       lastContact: z.string().optional(),

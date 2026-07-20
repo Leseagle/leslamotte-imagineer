@@ -1,0 +1,1 @@
+ALTER TABLE `contact_tracker` ADD `priority` boolean DEFAULT false NOT NULL;
