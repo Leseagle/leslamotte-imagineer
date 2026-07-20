@@ -327,8 +327,46 @@ export default function ContactTracker() {
         </div>
       </div>
 
+      {/* Summary Dashboard */}
+      {!isLoading && rows.length > 0 && (() => {
+        const totalActive = rows.filter((r: TrackerRow) => r.status === "active").length;
+        const totalFollowUp = rows.filter((r: TrackerRow) => r.status === "follow-up").length;
+        const totalOverdue = rows.filter((r: TrackerRow) => lastContactAge(r.lastContact) === "overdue").length;
+        const totalPriority = rows.filter((r: TrackerRow) => r.priority).length;
+        const totalAll = rows.length;
+        return (
+          <div className="px-6 pt-5 pb-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-4 flex flex-col gap-1">
+              <span className="text-white/40 text-xs uppercase tracking-widest font-display">Total</span>
+              <span className="text-3xl font-display text-white">{totalAll}</span>
+              <span className="text-white/30 text-xs">contacts</span>
+            </div>
+            <div className="bg-emerald-950/40 border border-emerald-800/30 rounded-xl px-4 py-4 flex flex-col gap-1 cursor-pointer hover:border-emerald-600/50 transition-colors" onClick={() => { setStatusFilter("active"); setCompanyFilter("all"); setCountryFilter("all"); setSearch(""); }} title="Filter by Active">
+              <span className="text-emerald-400/70 text-xs uppercase tracking-widest font-display">Active</span>
+              <span className="text-3xl font-display text-emerald-400">{totalActive}</span>
+              <span className="text-emerald-400/40 text-xs">contacts</span>
+            </div>
+            <div className="bg-amber-950/40 border border-amber-800/30 rounded-xl px-4 py-4 flex flex-col gap-1 cursor-pointer hover:border-amber-600/50 transition-colors" onClick={() => { setStatusFilter("follow-up"); setCompanyFilter("all"); setCountryFilter("all"); setSearch(""); }} title="Filter by Follow-up">
+              <span className="text-amber-400/70 text-xs uppercase tracking-widest font-display">Follow-up</span>
+              <span className="text-3xl font-display text-amber-400">{totalFollowUp}</span>
+              <span className="text-amber-400/40 text-xs">contacts</span>
+            </div>
+            <div className="bg-red-950/40 border border-red-800/30 rounded-xl px-4 py-4 flex flex-col gap-1">
+              <span className="text-red-400/70 text-xs uppercase tracking-widest font-display">Overdue</span>
+              <span className="text-3xl font-display text-red-400">{totalOverdue}</span>
+              <span className="text-red-400/40 text-xs">no contact &gt;30 days</span>
+            </div>
+            <div className="bg-[#c9a84c]/10 border border-[#c9a84c]/20 rounded-xl px-4 py-4 flex flex-col gap-1">
+              <span className="text-[#c9a84c]/70 text-xs uppercase tracking-widest font-display flex items-center gap-1"><Star size={10} className="fill-[#c9a84c] text-[#c9a84c]" /> Priority</span>
+              <span className="text-3xl font-display text-[#c9a84c]">{totalPriority}</span>
+              <span className="text-[#c9a84c]/40 text-xs">starred contacts</span>
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Table */}
-      <div className="px-4 pt-6 overflow-x-auto">
+      <div className="px-4 pt-4 overflow-x-auto">
         {isLoading ? (
           <div className="text-center text-white/40 py-20">Loading…</div>
         ) : filtered.length === 0 ? (
