@@ -102,3 +102,14 @@ export const contactTracker = mysqlTable("contact_tracker", {
 
 export type ContactTracker = typeof contactTracker.$inferSelect;
 export type InsertContactTracker = typeof contactTracker.$inferInsert;
+
+// ── Contact Tracker Notes ─────────────────────────────────────────────────────
+export const contactTrackerNotes = mysqlTable("contact_tracker_notes", {
+  id: int("id").autoincrement().primaryKey(),
+  contactId: int("contactId").notNull(),
+  note: text("note").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ContactTrackerNote = typeof contactTrackerNotes.$inferSelect;
+export type InsertContactTrackerNote = typeof contactTrackerNotes.$inferInsert;

@@ -1,6 +1,6 @@
 import { eq, desc, count, and, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker } from "../drizzle/schema";
+import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, contactTrackerNotes, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker, InsertContactTrackerNote } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -418,4 +418,24 @@ export async function deleteContactTracker(id: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.delete(contactTracker).where(eq(contactTracker.id, id));
+}
+
+// ── Contact Tracker Notes ──────────────────────────────────────────────────
+export async function listContactTrackerNotes(contactId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(contactTrackerNotes)
+    .where(eq(contactTrackerNotes.contactId, contactId))
+    .orderBy(desc(contactTrackerNotes.createdAt));
+}
+export async function addContactTrackerNote(data: InsertContactTrackerNote) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const [result] = await db.insert(contactTrackerNotes).values(data);
+  return result;
+}
+export async function deleteContactTrackerNote(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(contactTrackerNotes).where(eq(contactTrackerNotes.id, id));
 }

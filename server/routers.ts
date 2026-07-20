@@ -35,6 +35,9 @@ import {
   createContactTracker,
   updateContactTracker,
   deleteContactTracker,
+  listContactTrackerNotes,
+  addContactTrackerNote,
+  deleteContactTrackerNote,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { sendContactNotification, sendFilmInquiryNotification } from "./email";
@@ -484,6 +487,21 @@ export const appRouter = router({
     delete: protectedProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
       if (ctx.user.role !== 'admin') throw new Error('Forbidden');
       return deleteContactTracker(input.id);
+    }),
+    listNotes: protectedProcedure.input(z.object({ contactId: z.number() })).query(async ({ ctx, input }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return listContactTrackerNotes(input.contactId);
+    }),
+    addNote: protectedProcedure.input(z.object({
+      contactId: z.number(),
+      note: z.string().min(1),
+    })).mutation(async ({ ctx, input }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return addContactTrackerNote({ contactId: input.contactId, note: input.note });
+    }),
+    deleteNote: protectedProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return deleteContactTrackerNote(input.id);
     }),
   }),
 });

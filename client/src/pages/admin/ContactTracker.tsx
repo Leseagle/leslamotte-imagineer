@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, Search, X, ExternalLink, Download, ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, X, ExternalLink, Download, ChevronUp, ChevronDown, ChevronsUpDown, MessageSquare, Send } from "lucide-react";
 
 type TrackerRow = {
   id: number;
@@ -117,6 +117,9 @@ export default function ContactTracker() {
   const [editRow, setEditRow] = useState<TrackerRow | null>(null);
   const [form, setForm] = useState<FormData>(EMPTY_FORM);
   const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [notesContactId, setNotesContactId] = useState<number | null>(null);
+  const [notesContactName, setNotesContactName] = useState<string>("");
+  const [newNote, setNewNote] = useState("");
 
   const utils = trpc.useUtils();
   const { data: rows = [], isLoading } = trpc.contactTracker.list.useQuery();
@@ -129,6 +132,19 @@ export default function ContactTracker() {
     onSuccess: () => { utils.contactTracker.list.invalidate(); setModalOpen(false); toast.success("Contact updated"); },
     onError: (e) => toast.error(e.message),
   });
+  const { data: notes = [], refetch: refetchNotes } = trpc.contactTracker.listNotes.useQuery(
+    { contactId: notesContactId ?? 0 },
+    { enabled: notesContactId !== null }
+  );
+  const addNoteMut = trpc.contactTracker.addNote.useMutation({
+    onSuccess: () => { refetchNotes(); setNewNote(""); toast.success("Note added"); },
+    onError: (e) => toast.error(e.message),
+  });
+  const deleteNoteMut = trpc.contactTracker.deleteNote.useMutation({
+    onSuccess: () => { refetchNotes(); toast.success("Note deleted"); },
+    onError: (e) => toast.error(e.message),
+  });
+
   const deleteMut = trpc.contactTracker.delete.useMutation({
     onSuccess: () => { utils.contactTracker.list.invalidate(); setDeleteId(null); toast.success("Contact deleted"); },
     onError: (e) => toast.error(e.message),
@@ -340,6 +356,7 @@ export default function ContactTracker() {
                   </td>
                   <td className="py-3 px-3 text-right">
                     <div className="flex items-center justify-end gap-2">
+                      <button onClick={() => { setNotesContactId(r.id); setNotesContactName(r.name ?? "Contact"); }} className="text-white/40 hover:text-blue-400 transition-colors" title="Notes"><MessageSquare size={14} /></button>
                       <button onClick={() => openEdit(r)} className="text-white/40 hover:text-[#c9a84c] transition-colors" title="Edit"><Pencil size={14} /></button>
                       <button onClick={() => setDeleteId(r.id)} className="text-white/40 hover:text-red-400 transition-colors" title="Delete"><Trash2 size={14} /></button>
                     </div>
@@ -442,6 +459,65 @@ export default function ContactTracker() {
               {isSaving ? "Saving…" : editRow ? "Save Changes" : "Add Contact"}
             </Button>
           </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Notes Panel */}
+      <Dialog open={notesContactId !== null} onOpenChange={() => { setNotesContactId(null); setNewNote(""); }}>
+        <DialogContent className="bg-[#111] border-white/10 text-white max-w-lg max-h-[90vh] flex flex-col">
+          <DialogHeader>
+            <DialogTitle className="font-display uppercase tracking-widest text-blue-400 flex items-center gap-2">
+              <MessageSquare size={16} /> Notes — {notesContactName}
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Add note form */}
+          <div className="flex gap-2 py-2">
+            <Textarea
+              value={newNote}
+              onChange={(e) => setNewNote(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && newNote.trim() && notesContactId !== null) {
+                  addNoteMut.mutate({ contactId: notesContactId, note: newNote.trim() });
+                }
+              }}
+              placeholder="Add a note… (Ctrl+Enter to submit)"
+              className="bg-white/5 border-white/10 text-white resize-none flex-1"
+              rows={3}
+            />
+            <Button
+              onClick={() => notesContactId !== null && newNote.trim() && addNoteMut.mutate({ contactId: notesContactId, note: newNote.trim() })}
+              disabled={addNoteMut.isPending || !newNote.trim()}
+              className="bg-blue-600 hover:bg-blue-500 text-white self-end px-3"
+            >
+              <Send size={14} />
+            </Button>
+          </div>
+
+          {/* Notes history */}
+          <div className="flex-1 overflow-y-auto space-y-3 py-2 min-h-0">
+            {notes.length === 0 ? (
+              <p className="text-white/30 text-sm text-center py-8">No notes yet. Add the first one above.</p>
+            ) : (
+              notes.map((n: { id: number; note: string; createdAt: Date | string }) => (
+                <div key={n.id} className="bg-white/5 rounded-lg px-4 py-3 group relative">
+                  <p className="text-white/80 text-sm whitespace-pre-wrap leading-relaxed">{n.note}</p>
+                  <div className="flex items-center justify-between mt-2">
+                    <span className="text-white/30 text-xs">
+                      {new Date(n.createdAt as string).toLocaleString()}
+                    </span>
+                    <button
+                      onClick={() => deleteNoteMut.mutate({ id: n.id })}
+                      className="text-white/20 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100"
+                      title="Delete note"
+                    >
+                      <Trash2 size={12} />
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
         </DialogContent>
       </Dialog>
 

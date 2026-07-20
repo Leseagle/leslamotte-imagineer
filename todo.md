@@ -539,3 +539,9 @@
 - [x] Update tRPC create/update procedures to accept status field
 - [x] Add status badge display, inline status dropdown, and filter to admin UI
 - [x] Include status in CSV export
+
+## Contact Tracker Notes / Activity Log (Round 106)
+- [x] Add contact_tracker_notes table (id, contactId FK, note text, createdAt)
+- [x] Generate and apply migration SQL
+- [x] Add tRPC procedures: listNotes(contactId), addNote, deleteNote (admin-only)
+- [x] Add Notes panel in ContactTracker UI (slide-out or inline) with history list and add-note form
