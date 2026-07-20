@@ -1,0 +1,1 @@
+ALTER TABLE `contact_tracker` ADD `status` enum('active','follow-up','closed') DEFAULT 'active' NOT NULL;

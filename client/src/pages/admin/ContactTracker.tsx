@@ -24,6 +24,7 @@ type TrackerRow = {
   whereIStand: string | null;
   myActionRequired: string | null;
   cost: string | null;
+  status: "active" | "follow-up" | "closed";
   respondBy: Date | string | null;
   lastContact: Date | string | null;
   dateEngaged: Date | string | null;
@@ -43,6 +44,7 @@ type FormData = {
   whereIStand: string;
   myActionRequired: string;
   cost: string;
+  status: "active" | "follow-up" | "closed";
   respondBy: string;
   lastContact: string;
   dateEngaged: string;
@@ -60,6 +62,7 @@ const EMPTY_FORM: FormData = {
   whereIStand: "",
   myActionRequired: "",
   cost: "",
+  status: "active" as "active" | "follow-up" | "closed",
   respondBy: "",
   lastContact: "",
   dateEngaged: "",
@@ -69,7 +72,7 @@ function exportCSV(rows: TrackerRow[]) {
   const headers = [
     "Name", "Email", "Company", "Website", "Country of Origin",
     "Content", "Content Options 1", "Content Options 2",
-    "Where I Stand", "My Action Required", "Cost",
+    "Where I Stand", "My Action Required", "Cost", "Status",
     "Last Contact", "Respond By", "Date Engaged", "Created At",
   ];
   const escape = (v: unknown) => {
@@ -81,7 +84,7 @@ function exportCSV(rows: TrackerRow[]) {
     ...rows.map(r => [
       r.name, r.email, r.company, r.website, r.countryOfOrigin,
       r.content, r.contentOptions1, r.contentOptions2,
-      r.whereIStand, r.myActionRequired, r.cost,
+      r.whereIStand, r.myActionRequired, r.cost, r.status,
       r.lastContact, r.respondBy, r.dateEngaged, r.createdAt,
     ].map(escape).join(",")),
   ];
@@ -107,6 +110,7 @@ export default function ContactTracker() {
   const { user, loading: authLoading } = useAuth();
   const [, setLocation] = useLocation();
   const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "follow-up" | "closed">("all");
   const [modalOpen, setModalOpen] = useState(false);
   const [editRow, setEditRow] = useState<TrackerRow | null>(null);
   const [form, setForm] = useState<FormData>(EMPTY_FORM);
@@ -133,8 +137,10 @@ export default function ContactTracker() {
 
   const filtered = rows.filter((r: TrackerRow) => {
     const q = search.toLowerCase();
-    return !q || [r.name, r.email, r.company, r.countryOfOrigin, r.whereIStand, r.myActionRequired]
+    const matchesSearch = !q || [r.name, r.email, r.company, r.countryOfOrigin, r.whereIStand, r.myActionRequired]
       .some((v) => v?.toLowerCase().includes(q));
+    const matchesStatus = statusFilter === "all" || r.status === statusFilter;
+    return matchesSearch && matchesStatus;
   });
 
   function openAdd() { setEditRow(null); setForm(EMPTY_FORM); setModalOpen(true); }
@@ -156,6 +162,7 @@ export default function ContactTracker() {
       whereIStand: r.whereIStand ?? "",
       myActionRequired: r.myActionRequired ?? "",
       cost: r.cost ?? "",
+      status: r.status ?? "active",
       respondBy: toDateStr(r.respondBy),
       lastContact: toDateStr(r.lastContact),
       dateEngaged: toDateStr(r.dateEngaged),
@@ -185,7 +192,23 @@ export default function ContactTracker() {
           <h1 className="text-2xl font-display uppercase tracking-widest text-[#c9a84c]">Contact Tracker</h1>
           <p className="text-white/40 text-sm mt-0.5">{rows.length} record{rows.length !== 1 ? "s" : ""}</p>
         </div>
-        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
+          {/* Status filter */}
+          <div className="flex items-center gap-1 bg-white/5 border border-white/10 rounded-md p-1">
+            {(["all", "active", "follow-up", "closed"] as const).map((s) => (
+              <button
+                key={s}
+                onClick={() => setStatusFilter(s)}
+                className={`px-3 py-1 rounded text-xs font-display uppercase tracking-widest transition-colors ${
+                  statusFilter === s
+                    ? s === "active" ? "bg-emerald-600/80 text-white" : s === "follow-up" ? "bg-amber-600/80 text-white" : s === "closed" ? "bg-white/20 text-white" : "bg-[#c9a84c] text-black"
+                    : "text-white/40 hover:text-white/70"
+                }`}
+              >
+                {s === "all" ? "All" : s.charAt(0).toUpperCase() + s.slice(1)}
+              </button>
+            ))}
+          </div>
           <div className="relative">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
             <Input
@@ -231,6 +254,7 @@ export default function ContactTracker() {
                 <th className="text-left py-3 px-3 font-normal">Cost</th>
                 <th className="text-left py-3 px-3 font-normal">Where I Stand</th>
                 <th className="text-left py-3 px-3 font-normal">Action Required</th>
+                <th className="text-left py-3 px-3 font-normal">Status</th>
                 <th className="text-left py-3 px-3 font-normal">Website</th>
                 <th className="py-3 px-3 font-normal text-right">Actions</th>
               </tr>
@@ -252,6 +276,21 @@ export default function ContactTracker() {
                   <td className="py-3 px-3 text-[#c9a84c]">{r.cost || "—"}</td>
                   <td className="py-3 px-3 text-white/60 max-w-[160px]">{truncate(r.whereIStand)}</td>
                   <td className="py-3 px-3 text-white/60 max-w-[160px]">{truncate(r.myActionRequired)}</td>
+                  <td className="py-3 px-3">
+                    <select
+                      value={r.status}
+                      onChange={(e) => updateMut.mutate({ id: r.id, status: e.target.value as "active" | "follow-up" | "closed" })}
+                      className={`text-xs font-display uppercase tracking-widest rounded px-2 py-1 border-0 cursor-pointer ${
+                        r.status === "active" ? "bg-emerald-600/20 text-emerald-400" :
+                        r.status === "follow-up" ? "bg-amber-600/20 text-amber-400" :
+                        "bg-white/10 text-white/50"
+                      }`}
+                    >
+                      <option value="active">Active</option>
+                      <option value="follow-up">Follow-up</option>
+                      <option value="closed">Closed</option>
+                    </select>
+                  </td>
                   <td className="py-3 px-3">
                     {r.website ? (
                       <a href={r.website} target="_blank" rel="noopener noreferrer" className="text-[#c9a84c]/70 hover:text-[#c9a84c] flex items-center gap-1 text-xs">
@@ -321,6 +360,18 @@ export default function ContactTracker() {
             <div className="space-y-1">
               <Label className="text-white/60 text-xs uppercase tracking-widest">Cost</Label>
               <Input value={form.cost ?? ""} onChange={f("cost")} className="bg-white/5 border-white/10 text-white" placeholder="e.g. $500" />
+            </div>
+            <div className="space-y-1">
+              <Label className="text-white/60 text-xs uppercase tracking-widest">Status</Label>
+              <select
+                value={form.status}
+                onChange={(e) => setForm(prev => ({ ...prev, status: e.target.value as "active" | "follow-up" | "closed" }))}
+                className="w-full bg-white/5 border border-white/10 text-white rounded-md px-3 py-2 text-sm"
+              >
+                <option value="active">Active</option>
+                <option value="follow-up">Follow-up</option>
+                <option value="closed">Closed</option>
+              </select>
             </div>
             {/* Text areas */}
             <div className="space-y-1 col-span-2">

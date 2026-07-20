@@ -92,6 +92,7 @@ export const contactTracker = mysqlTable("contact_tracker", {
   whereIStand: text("whereIStand"),
   myActionRequired: text("myActionRequired"),
   cost: varchar("cost", { length: 100 }),
+  status: mysqlEnum("status", ["active", "follow-up", "closed"]).default("active").notNull(),
   respondBy: date("respondBy"),
   lastContact: date("lastContact"),
   dateEngaged: date("dateEngaged"),

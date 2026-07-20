@@ -533,3 +533,9 @@
 
 ## Contact Tracker CSV Export (Round 104)
 - [x] Add Download CSV button to /admin/contact-tracker that exports all visible records
+
+## Contact Tracker Status Column (Round 105)
+- [x] Add status enum column to contact_tracker schema and apply migration
+- [x] Update tRPC create/update procedures to accept status field
+- [x] Add status badge display, inline status dropdown, and filter to admin UI
+- [x] Include status in CSV export
