@@ -102,6 +102,15 @@ function fmt(d: Date | string | null | undefined) {
   if (!d) return "—";
   try { return new Date(d as string).toLocaleDateString(); } catch { return String(d); }
 }
+function lastContactAge(d: Date | string | null | undefined): "fresh" | "warn" | "overdue" | "none" {
+  if (!d) return "none";
+  try {
+    const days = (Date.now() - new Date(d as string).getTime()) / (1000 * 60 * 60 * 24);
+    if (days > 30) return "overdue";
+    if (days > 14) return "warn";
+    return "fresh";
+  } catch { return "none"; }
+}
 function truncate(s: string | null | undefined, n = 40) {
   if (!s) return "—";
   return s.length > n ? s.slice(0, n) + "…" : s;
@@ -369,7 +378,25 @@ export default function ContactTracker() {
                   <td className="py-3 px-3 text-white/60">{r.email || "—"}</td>
                   <td className="py-3 px-3 text-white/60">{r.company || "—"}</td>
                   <td className="py-3 px-3 text-white/60">{r.countryOfOrigin || "—"}</td>
-                  <td className="py-3 px-3 text-white/60">{fmt(r.lastContact)}</td>
+                  <td className="py-3 px-3">
+                    {(() => {
+                      const age = lastContactAge(r.lastContact);
+                      if (age === "none") return <span className="text-white/30">—</span>;
+                      if (age === "overdue") return (
+                        <span className="inline-flex items-center gap-1.5 text-red-400 font-medium" title="No contact in over 30 days">
+                          <span className="w-1.5 h-1.5 rounded-full bg-red-400 inline-block" />
+                          {fmt(r.lastContact)}
+                        </span>
+                      );
+                      if (age === "warn") return (
+                        <span className="inline-flex items-center gap-1.5 text-amber-400" title="No contact in over 14 days">
+                          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block" />
+                          {fmt(r.lastContact)}
+                        </span>
+                      );
+                      return <span className="text-emerald-400">{fmt(r.lastContact)}</span>;
+                    })()}
+                  </td>
                   <td className="py-3 px-3">
                     {r.respondBy ? (
                       <Badge variant="outline" className="border-[#c9a84c]/50 text-[#c9a84c] text-xs">{fmt(r.respondBy)}</Badge>
