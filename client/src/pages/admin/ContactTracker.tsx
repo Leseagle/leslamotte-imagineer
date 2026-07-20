@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, Search, X, ExternalLink, Download } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, X, ExternalLink, Download, ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
 
 type TrackerRow = {
   id: number;
@@ -111,6 +111,8 @@ export default function ContactTracker() {
   const [, setLocation] = useLocation();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "follow-up" | "closed">("all");
+  const [sortKey, setSortKey] = useState<keyof TrackerRow | null>("dateEngaged");
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
   const [modalOpen, setModalOpen] = useState(false);
   const [editRow, setEditRow] = useState<TrackerRow | null>(null);
   const [form, setForm] = useState<FormData>(EMPTY_FORM);
@@ -135,12 +137,40 @@ export default function ContactTracker() {
   if (authLoading) return <div className="flex items-center justify-center min-h-screen text-white">Loading…</div>;
   if (!user || user.role !== "admin") { setLocation("/"); return null; }
 
+  function handleSort(key: keyof TrackerRow) {
+    if (sortKey === key) setSortDir((d) => (d === "asc" ? "desc" : "asc"));
+    else { setSortKey(key); setSortDir("asc"); }
+  }
+
+  function SortIcon({ col }: { col: keyof TrackerRow }) {
+    if (sortKey !== col) return <ChevronsUpDown size={11} className="inline ml-1 opacity-30" />;
+    return sortDir === "asc"
+      ? <ChevronUp size={11} className="inline ml-1 text-[#c9a84c]" />
+      : <ChevronDown size={11} className="inline ml-1 text-[#c9a84c]" />;
+  }
+
   const filtered = rows.filter((r: TrackerRow) => {
     const q = search.toLowerCase();
     const matchesSearch = !q || [r.name, r.email, r.company, r.countryOfOrigin, r.whereIStand, r.myActionRequired]
       .some((v) => v?.toLowerCase().includes(q));
     const matchesStatus = statusFilter === "all" || r.status === statusFilter;
     return matchesSearch && matchesStatus;
+  }).sort((a: TrackerRow, b: TrackerRow) => {
+    if (!sortKey) return 0;
+    const av = a[sortKey];
+    const bv = b[sortKey];
+    if (av == null && bv == null) return 0;
+    if (av == null) return sortDir === "asc" ? 1 : -1;
+    if (bv == null) return sortDir === "asc" ? -1 : 1;
+    const aStr = av instanceof Date ? av.getTime() : String(av);
+    const bStr = bv instanceof Date ? bv.getTime() : String(bv);
+    if (typeof aStr === "number" && typeof bStr === "number") {
+      return sortDir === "asc" ? aStr - bStr : bStr - aStr;
+    }
+    // date strings like "2024-01-15" sort lexicographically correctly
+    return sortDir === "asc"
+      ? String(aStr).localeCompare(String(bStr))
+      : String(bStr).localeCompare(String(aStr));
   });
 
   function openAdd() { setEditRow(null); setForm(EMPTY_FORM); setModalOpen(true); }
@@ -244,17 +274,27 @@ export default function ContactTracker() {
           <table className="w-full text-sm border-collapse min-w-[1200px]">
             <thead>
               <tr className="border-b border-white/10 text-white/40 text-xs tracking-widest uppercase">
-                <th className="text-left py-3 px-3 font-normal">Name</th>
-                <th className="text-left py-3 px-3 font-normal">Email</th>
-                <th className="text-left py-3 px-3 font-normal">Company</th>
-                <th className="text-left py-3 px-3 font-normal">Country</th>
-                <th className="text-left py-3 px-3 font-normal">Last Contact</th>
-                <th className="text-left py-3 px-3 font-normal">Respond By</th>
-                <th className="text-left py-3 px-3 font-normal">Date Engaged</th>
-                <th className="text-left py-3 px-3 font-normal">Cost</th>
-                <th className="text-left py-3 px-3 font-normal">Where I Stand</th>
-                <th className="text-left py-3 px-3 font-normal">Action Required</th>
-                <th className="text-left py-3 px-3 font-normal">Status</th>
+                {([
+                  ["name", "Name"],
+                  ["email", "Email"],
+                  ["company", "Company"],
+                  ["countryOfOrigin", "Country"],
+                  ["lastContact", "Last Contact"],
+                  ["respondBy", "Respond By"],
+                  ["dateEngaged", "Date Engaged"],
+                  ["cost", "Cost"],
+                  ["whereIStand", "Where I Stand"],
+                  ["myActionRequired", "Action Required"],
+                  ["status", "Status"],
+                ] as [keyof TrackerRow, string][]).map(([key, label]) => (
+                  <th
+                    key={key}
+                    className="text-left py-3 px-3 font-normal cursor-pointer select-none hover:text-white/70 transition-colors whitespace-nowrap"
+                    onClick={() => handleSort(key)}
+                  >
+                    {label}<SortIcon col={key} />
+                  </th>
+                ))}
                 <th className="text-left py-3 px-3 font-normal">Website</th>
                 <th className="py-3 px-3 font-normal text-right">Actions</th>
               </tr>
