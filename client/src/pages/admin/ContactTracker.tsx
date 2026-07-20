@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, Search, X, ExternalLink } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, X, ExternalLink, Download } from "lucide-react";
 
 type TrackerRow = {
   id: number;
@@ -64,6 +64,35 @@ const EMPTY_FORM: FormData = {
   lastContact: "",
   dateEngaged: "",
 };
+
+function exportCSV(rows: TrackerRow[]) {
+  const headers = [
+    "Name", "Email", "Company", "Website", "Country of Origin",
+    "Content", "Content Options 1", "Content Options 2",
+    "Where I Stand", "My Action Required", "Cost",
+    "Last Contact", "Respond By", "Date Engaged", "Created At",
+  ];
+  const escape = (v: unknown) => {
+    const s = v == null ? "" : String(v instanceof Date ? v.toLocaleDateString() : v);
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+  const csvRows = [
+    headers.map(h => `"${h}"`).join(","),
+    ...rows.map(r => [
+      r.name, r.email, r.company, r.website, r.countryOfOrigin,
+      r.content, r.contentOptions1, r.contentOptions2,
+      r.whereIStand, r.myActionRequired, r.cost,
+      r.lastContact, r.respondBy, r.dateEngaged, r.createdAt,
+    ].map(escape).join(",")),
+  ];
+  const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `contact-tracker-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 function fmt(d: Date | string | null | undefined) {
   if (!d) return "—";
@@ -167,6 +196,13 @@ export default function ContactTracker() {
             />
             {search && <button onClick={() => setSearch("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-white/30 hover:text-white"><X size={12} /></button>}
           </div>
+          <Button
+            onClick={() => exportCSV(filtered)}
+            variant="outline"
+            className="border-white/20 text-white/60 hover:text-white hover:border-white/40 bg-transparent gap-2 text-xs uppercase tracking-widest font-display"
+          >
+            <Download size={14} /> Download CSV
+          </Button>
           <Button onClick={openAdd} className="bg-[#c9a84c] hover:bg-[#e0be6e] text-black font-display tracking-widest uppercase text-xs gap-2">
             <Plus size={14} /> Add Contact
           </Button>

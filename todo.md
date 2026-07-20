@@ -530,3 +530,6 @@
 - [x] Add tRPC procedures: list, create, update, delete (admin-only)
 - [x] Build /admin/contact-tracker page with full CRUD table and add/edit modal
 - [x] Wire route in App.tsx and add to admin nav dropdown
+
+## Contact Tracker CSV Export (Round 104)
+- [x] Add Download CSV button to /admin/contact-tracker that exports all visible records
