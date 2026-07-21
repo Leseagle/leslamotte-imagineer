@@ -321,9 +321,7 @@ export default function ContactTracker() {
           >
             <Download size={14} /> Download CSV
           </Button>
-          <Button onClick={openAdd} className="bg-[#c9a84c] hover:bg-[#e0be6e] text-black font-display tracking-widest uppercase text-xs gap-2">
-            <Plus size={14} /> Add Contact
-          </Button>
+
         </div>
       </div>
 
@@ -479,6 +477,16 @@ export default function ContactTracker() {
           </table>
         )}
       </div>
+
+      {/* Floating Action Button */}
+      <button
+        onClick={openAdd}
+        title="Add Contact"
+        className="fixed bottom-8 right-8 z-40 flex items-center gap-2 bg-[#c9a84c] hover:bg-[#e0be6e] text-black font-display uppercase tracking-widest text-xs px-5 py-3.5 rounded-full shadow-lg shadow-[#c9a84c]/30 transition-all hover:scale-105 active:scale-95"
+      >
+        <Plus size={16} />
+        <span>Add Contact</span>
+      </button>
 
       {/* Add / Edit Modal */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
