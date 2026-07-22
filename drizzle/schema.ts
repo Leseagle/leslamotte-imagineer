@@ -176,3 +176,16 @@ export const privateContacts = mysqlTable("private_contacts", {
 });
 export type PrivateContact = typeof privateContacts.$inferSelect;
 export type InsertPrivateContact = typeof privateContacts.$inferInsert;
+
+// ── Email Template Overrides ────────────────────────────────────────────────
+// Stores admin-edited subject/body overrides for each email template key.
+// When a row exists for a key, it is used instead of the hardcoded default.
+export const emailTemplates = mysqlTable("email_templates", {
+  id: int("id").autoincrement().primaryKey(),
+  templateKey: varchar("templateKey", { length: 64 }).notNull().unique(),
+  subject: varchar("subject", { length: 500 }),
+  bodyOverride: text("bodyOverride"),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type EmailTemplate = typeof emailTemplates.$inferSelect;
+export type InsertEmailTemplate = typeof emailTemplates.$inferInsert;

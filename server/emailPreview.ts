@@ -257,12 +257,15 @@ function previewShopOrder(): EmailPreview {
 
 // ─── Send test email ─────────────────────────────────────────────────────────
 
-export async function sendTestEmail(key: EmailPreviewKey): Promise<{ success: boolean; message: string }> {
+export async function sendTestEmail(
+  key: EmailPreviewKey,
+  overrides?: { subject?: string | null; bodyOverride?: string | null }
+): Promise<{ success: boolean; message: string }> {
   const resend = getResend();
   if (!resend) {
     return { success: false, message: "RESEND_API_KEY is not configured. Add it in Admin → Settings → Secrets." };
   }
-  const preview = getEmailPreview(key);
+  const preview = getEmailPreview(key, overrides);
   try {
     const { error } = await resend.emails.send({
       from: FROM,
@@ -285,15 +288,25 @@ export async function sendTestEmail(key: EmailPreviewKey): Promise<{ success: bo
 
 // ─── Public API ───────────────────────────────────────────────────────────────
 
-export function getEmailPreview(key: EmailPreviewKey): EmailPreview {
+export function getEmailPreview(
+  key: EmailPreviewKey,
+  overrides?: { subject?: string | null; bodyOverride?: string | null }
+): EmailPreview {
+  let preview: EmailPreview;
   switch (key) {
-    case "contact":          return previewContact();
-    case "speaking":         return previewSpeaking();
-    case "newsletter":       return previewNewsletter();
-    case "business-proposal":return previewBusinessProposal();
-    case "shop-order":       return previewShopOrder();
+    case "contact":          preview = previewContact(); break;
+    case "speaking":         preview = previewSpeaking(); break;
+    case "newsletter":       preview = previewNewsletter(); break;
+    case "business-proposal":preview = previewBusinessProposal(); break;
+    case "shop-order":       preview = previewShopOrder(); break;
     default:                 throw new Error(`Unknown email preview key: ${key}`);
   }
+  if (overrides?.subject) preview = { ...preview, subject: overrides.subject };
+  if (overrides?.bodyOverride) {
+    // Replace the inner body content while keeping the shared HTML wrapper
+    preview = { ...preview, html: htmlWrapper(preview.subject, overrides.bodyOverride) };
+  }
+  return preview;
 }
 
 export function getAllEmailPreviews(): EmailPreview[] {

@@ -4,7 +4,7 @@ import { trpc } from "@/lib/trpc";
 import {
   Mail, Mic2, ShoppingBag, Newspaper, Briefcase, Lock,
   ArrowRight, CheckCircle2, AlertCircle, Info, Eye, X,
-  Monitor, Smartphone, Copy, Check,
+  Monitor, Smartphone, Copy, Check, Pencil, RotateCcw, Save,
 } from "lucide-react";
 
 // ── Email preview key map ──────────────────────────────────────────────────
@@ -207,6 +207,12 @@ function EmailPreviewModal({ previewKey, formLabel, formColor, onClose }: Previe
   const [copied, setCopied] = useState(false);
   const [testStatus, setTestStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [testMessage, setTestMessage] = useState("");
+  const [editMode, setEditMode] = useState(false);
+  const [editSubject, setEditSubject] = useState("");
+  const [editBody, setEditBody] = useState("");
+  const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [resetStatus, setResetStatus] = useState<"idle" | "resetting" | "done">("idle");
+  const utils = trpc.useUtils();
 
   const sendTest = trpc.emailPreview.sendTest.useMutation({
     onMutate: () => { setTestStatus("sending"); setTestMessage(""); },
@@ -230,6 +236,39 @@ function EmailPreviewModal({ previewKey, formLabel, formColor, onClose }: Previe
     { key: previewKey },
     { enabled: !!previewKey }
   );
+
+  const { data: savedTemplate } = trpc.emailPreview.getTemplate.useQuery(
+    { key: previewKey },
+    { enabled: !!previewKey }
+  );
+
+  const saveTemplate = trpc.emailPreview.saveTemplate.useMutation({
+    onMutate: () => setSaveStatus("saving"),
+    onSuccess: () => {
+      setSaveStatus("saved");
+      utils.emailPreview.getOne.invalidate({ key: previewKey });
+      utils.emailPreview.getTemplate.invalidate({ key: previewKey });
+      setTimeout(() => setSaveStatus("idle"), 3000);
+    },
+    onError: () => setSaveStatus("error"),
+  });
+
+  const resetTemplate = trpc.emailPreview.resetTemplate.useMutation({
+    onMutate: () => setResetStatus("resetting"),
+    onSuccess: () => {
+      setResetStatus("done");
+      utils.emailPreview.getOne.invalidate({ key: previewKey });
+      utils.emailPreview.getTemplate.invalidate({ key: previewKey });
+      setEditMode(false);
+      setTimeout(() => setResetStatus("idle"), 2000);
+    },
+  });
+
+  const openEdit = () => {
+    setEditSubject(savedTemplate?.subject ?? data?.subject ?? "");
+    setEditBody(savedTemplate?.bodyOverride ?? "");
+    setEditMode(true);
+  };
 
   const copyHtml = () => {
     if (data?.html) {
@@ -282,6 +321,18 @@ function EmailPreviewModal({ previewKey, formLabel, formColor, onClose }: Previe
                 <Smartphone size={12} /> Mobile
               </button>
             </div>
+            {/* Edit Template */}
+            <button
+              onClick={() => editMode ? setEditMode(false) : openEdit()}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-display uppercase tracking-widest transition-all"
+              style={{
+                borderColor: editMode ? `${formColor}60` : "rgba(255,255,255,0.1)",
+                color: editMode ? formColor : "rgba(255,255,255,0.5)",
+                background: editMode ? `${formColor}15` : "transparent",
+              }}
+            >
+              <Pencil size={12} /> {editMode ? "Close Editor" : "Edit Template"}
+            </button>
             {/* Send Test Email */}
             <button
               onClick={() => sendTest.mutate({ key: previewKey })}
@@ -337,6 +388,71 @@ function EmailPreviewModal({ previewKey, formLabel, formColor, onClose }: Previe
             <div className="flex items-center gap-2 text-xs">
               <span className="text-white/30 font-display uppercase tracking-widest">Subject</span>
               <span className="text-white/70 font-mono">{data.subject}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Edit Template Panel */}
+        {editMode && (
+          <div className="shrink-0 border-b border-white/10 bg-[#0e0e0e] px-5 py-5 space-y-4">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-xs font-display uppercase tracking-[0.2em]" style={{ color: formColor }}>Edit Template</span>
+              <div className="flex items-center gap-2">
+                {savedTemplate && (
+                  <button
+                    onClick={() => resetTemplate.mutate({ key: previewKey })}
+                    disabled={resetStatus === "resetting"}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-500/30 text-red-400 text-xs hover:bg-red-500/10 transition-all disabled:opacity-40"
+                  >
+                    <RotateCcw size={11} />
+                    {resetStatus === "resetting" ? "Resetting…" : resetStatus === "done" ? "Reset!" : "Reset to Default"}
+                  </button>
+                )}
+                <button
+                  onClick={() => saveTemplate.mutate({ key: previewKey, subject: editSubject || null, bodyOverride: editBody || null })}
+                  disabled={saveStatus === "saving"}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display uppercase tracking-widest transition-all disabled:opacity-40"
+                  style={{
+                    background: saveStatus === "saved" ? "#34d39920" : `${formColor}20`,
+                    color: saveStatus === "saved" ? "#34d399" : formColor,
+                    border: `1px solid ${saveStatus === "saved" ? "#34d39940" : `${formColor}40`}`,
+                  }}
+                >
+                  {saveStatus === "saving" ? (
+                    <><span className="w-3 h-3 rounded-full border-2 border-current border-t-transparent animate-spin" /> Saving…</>
+                  ) : saveStatus === "saved" ? (
+                    <><Check size={11} /> Saved!</>
+                  ) : (
+                    <><Save size={11} /> Save Changes</>
+                  )}
+                </button>
+              </div>
+            </div>
+            {/* Subject editor */}
+            <div>
+              <label className="block text-xs text-white/40 mb-1.5 font-display uppercase tracking-widest">Subject Line</label>
+              <input
+                type="text"
+                value={editSubject}
+                onChange={e => setEditSubject(e.target.value)}
+                placeholder="e.g. [Contact] {Subject} — from {Name}"
+                className="w-full bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 text-sm text-white font-mono placeholder:text-white/20 focus:outline-none focus:border-white/25"
+              />
+            </div>
+            {/* Body override editor */}
+            <div>
+              <label className="block text-xs text-white/40 mb-1.5 font-display uppercase tracking-widest">
+                Body HTML Override
+                <span className="ml-2 text-white/20 normal-case tracking-normal font-sans">(replaces the default body — leave blank to keep default)</span>
+              </label>
+              <textarea
+                value={editBody}
+                onChange={e => setEditBody(e.target.value)}
+                placeholder="Paste custom HTML body here, or leave blank to use the default template…"
+                rows={8}
+                className="w-full bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 text-sm text-white font-mono placeholder:text-white/20 focus:outline-none focus:border-white/25 resize-y"
+              />
+              <p className="mt-1 text-xs text-white/20">Tip: Copy the HTML from the preview using the Copy HTML button, paste it here, then edit freely.</p>
             </div>
           </div>
         )}

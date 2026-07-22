@@ -1,6 +1,6 @@
 import { eq, desc, count, and, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, contactTrackerNotes, mediaKitAssets, navSettings, businessProposals, privateContacts, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker, InsertContactTrackerNote, InsertMediaKitAsset, InsertBusinessProposal, InsertPrivateContact } from "../drizzle/schema";
+import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, contactTrackerNotes, mediaKitAssets, navSettings, businessProposals, privateContacts, emailTemplates, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker, InsertContactTrackerNote, InsertMediaKitAsset, InsertBusinessProposal, InsertPrivateContact } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -554,4 +554,28 @@ export async function deletePrivateContact(id: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   return db.delete(privateContacts).where(eq(privateContacts.id, id));
+}
+
+// ── Email Template Overrides ────────────────────────────────────────────────────
+
+export async function getEmailTemplate(key: string) {
+  const db = await getDb();
+  if (!db) return null;
+  const rows = await db.select().from(emailTemplates).where(eq(emailTemplates.templateKey, key)).limit(1);
+  return rows[0] ?? null;
+}
+
+export async function upsertEmailTemplate(key: string, subject: string | null, bodyOverride: string | null) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db
+    .insert(emailTemplates)
+    .values({ templateKey: key, subject, bodyOverride })
+    .onDuplicateKeyUpdate({ set: { subject, bodyOverride } });
+}
+
+export async function deleteEmailTemplate(key: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return db.delete(emailTemplates).where(eq(emailTemplates.templateKey, key));
 }

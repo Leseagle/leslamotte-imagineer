@@ -55,6 +55,7 @@ import {
 import { notifyOwner } from "./_core/notification";
 import { sendContactNotification, sendFilmInquiryNotification, sendBusinessProposalNotification } from "./email";
 import { getEmailPreview, getAllEmailPreviews, sendTestEmail, type EmailPreviewKey } from "./emailPreview";
+import { getEmailTemplate, upsertEmailTemplate, deleteEmailTemplate } from "./db";
 
 export const appRouter = router({
   system: systemRouter,
@@ -673,13 +674,39 @@ export const appRouter = router({
       .input(z.object({ key: z.string() }))
       .query(async ({ ctx, input }) => {
         if (ctx.user.role !== 'admin') throw new Error('Forbidden');
-        return getEmailPreview(input.key as EmailPreviewKey);
+        const saved = await getEmailTemplate(input.key);
+        return getEmailPreview(input.key as EmailPreviewKey, saved ?? undefined);
       }),
     sendTest: protectedProcedure
       .input(z.object({ key: z.string() }))
       .mutation(async ({ ctx, input }) => {
         if (ctx.user.role !== 'admin') throw new Error('Forbidden');
-        return sendTestEmail(input.key as EmailPreviewKey);
+        const saved = await getEmailTemplate(input.key);
+        return sendTestEmail(input.key as EmailPreviewKey, saved ?? undefined);
+      }),
+    getTemplate: protectedProcedure
+      .input(z.object({ key: z.string() }))
+      .query(async ({ ctx, input }) => {
+        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+        return getEmailTemplate(input.key);
+      }),
+    saveTemplate: protectedProcedure
+      .input(z.object({
+        key: z.string(),
+        subject: z.string().nullable(),
+        bodyOverride: z.string().nullable(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+        await upsertEmailTemplate(input.key, input.subject, input.bodyOverride);
+        return { success: true };
+      }),
+    resetTemplate: protectedProcedure
+      .input(z.object({ key: z.string() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+        await deleteEmailTemplate(input.key);
+        return { success: true };
       }),
   }),
 });
