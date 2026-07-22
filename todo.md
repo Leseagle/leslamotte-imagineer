@@ -610,3 +610,7 @@
 - [x] Cross-browser: replaced oklch in Tailwind arbitrary values with hex colors in Footer.tsx
 - [x] Cross-browser: replaced oklch in SVG strokes with hex #d4a843 in Navbar logo
 - [x] Cross-browser: replaced oklch background in mobile menu with rgba() fallback
+
+## Nav Settings Toggle Fix (Round 112)
+- [x] Fix Author toggle not working in Nav Settings admin page (DB had mismatched navKey 'author' instead of 'books')
+- [x] Audit all nav toggle buttons — deleted stale 'author' and 'media' rows, verified all 10 keys match between DB, Navbar, and Footer
