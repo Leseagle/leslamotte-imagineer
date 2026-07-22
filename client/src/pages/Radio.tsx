@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import ShareButton from "@/components/ShareButton";
 import { Link } from "wouter";
+import NavLink from "@/components/NavLink";
 import { Radio, Mic, ExternalLink, Play, Clock, Calendar, Headphones, ChevronDown } from "lucide-react";
 
 const EPISODES = [
@@ -500,12 +501,12 @@ export default function RadioPage() {
                 Les is always looking for inspiring guests — authors, musicians, entrepreneurs, and faith leaders who are imagineering their futures. Reach out to be considered for an upcoming episode.
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
-                <Link
+                <NavLink
                   href="/contact"
                   className="btn-outline-gold px-8 py-3"
                 >
                   <ExternalLink size={14} /> Pitch Your Story
-                </Link>
+                </NavLink>
                 <a
                   href="mailto:les@leslamotte.com"
                   className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"

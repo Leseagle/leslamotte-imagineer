@@ -614,3 +614,8 @@
 ## Nav Settings Toggle Fix (Round 112)
 - [x] Fix Author toggle not working in Nav Settings admin page (DB had mismatched navKey 'author' instead of 'books')
 - [x] Audit all nav toggle buttons — deleted stale 'author' and 'media' rows, verified all 10 keys match between DB, Navbar, and Footer
+
+## Site-Wide Nav Visibility Enforcement (Round 113)
+- [x] Audit all pages for links/buttons pointing to togglable routes (books, speaking, music, portfolio, radio, film, media-kit, contact, members)
+- [x] Wire NavLink component into all affected pages: Home, Music, MusicStore, Portfolio, Radio, Shop, SolarTrek, Members, MediaKit, OrderSuccess, Privacy, Terms
+- [x] Created reusable NavLink component that wraps wouter Link and auto-hides when the target route is toggled off

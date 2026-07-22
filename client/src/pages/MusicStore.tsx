@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
+import NavLink from "@/components/NavLink";
 import { Music, ExternalLink, ShoppingCart, Headphones, Award, Play, CreditCard, Loader2 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
@@ -366,19 +367,19 @@ export default function MusicStore() {
               Book Les for your next event — church services, corporate events, conferences, and more.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link
+              <NavLink
                 href="/speaking"
                 className="btn-outline-gold px-8 py-3"
               >
                 Book Les to Perform
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 href="/music"
                 className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
                 style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
               >
                 Music & Awards
-              </Link>
+              </NavLink>
             </div>
           </div>
         </section>

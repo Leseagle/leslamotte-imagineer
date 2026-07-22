@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import ShareButton from "@/components/ShareButton";
 import { Music as MusicIcon, Award, Radio, ExternalLink, Star, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import NavLink from "@/components/NavLink";
 
 const AWARDS = [
   {
@@ -181,12 +182,12 @@ export default function Music() {
                 recognized by the Hollywood Music Awards and Akademia Music
                 Awards.
               </p>
-              <Link
+              <NavLink
                 href="/music-store"
                 className="btn-outline-gold inline-flex"
               >
                 Listen &amp; Learn More <ArrowRight size={16} />
-              </Link>
+              </NavLink>
             </div>
           </div>
         </div>
@@ -398,9 +399,9 @@ export default function Music() {
             The official Sonrise A New Tomorrow songbook — lyrics, chord charts,
             and the stories behind the music.
           </p>
-          <Link href="/books" className="btn-outline-gold inline-flex">
+          <NavLink href="/books" className="btn-outline-gold inline-flex">
             View All Books
-          </Link>
+          </NavLink>
         </div>
       </section>
       </div>

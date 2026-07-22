@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
+import NavLink, { useRouteVisible } from "@/components/NavLink";
 import { ArrowRight, BookOpen, Music, Zap, Award, Star } from "lucide-react";
 import ShareButton from "@/components/ShareButton";
 import { useCountUp } from "@/hooks/useCountUp";
@@ -248,12 +249,12 @@ export default function Home() {
               className="flex flex-col sm:flex-row gap-4 justify-center"
               style={{ animation: "hero-fade-in 0.9s 0.55s ease both", opacity: 0 }}
             >
-              <Link href="/books" className="btn-outline-gold">
+              <NavLink href="/books" className="btn-outline-gold">
                 Explore Books <ArrowRight size={18} />
-              </Link>
-              <Link href="/music" className="btn-outline-gold">
+              </NavLink>
+              <NavLink href="/music" className="btn-outline-gold">
                 Hear the Music <ArrowRight size={18} />
-              </Link>
+              </NavLink>
               <ShareButton
                 url="https://leslamotte.com"
                 title="Les LaMotte — Speaker, Author & Imagineer"
@@ -458,9 +459,9 @@ export default function Home() {
                 ))}
               </div>
 
-              <Link href="/contact" className="btn-outline-gold inline-flex">
+              <NavLink href="/contact" className="btn-outline-gold inline-flex">
                 Book Les to Speak <ArrowRight size={18} />
-              </Link>
+              </NavLink>
             </div>
           </div>
         </div>
@@ -544,13 +545,13 @@ export default function Home() {
                     >
                       {feat.desc}
                     </p>
-                    <Link
+                    <NavLink
                       href={feat.href}
                       className="inline-flex items-center gap-2 font-sans text-sm font-medium transition-colors"
                       style={{ color: "var(--color-gold)" }}
                     >
                       {feat.cta} <ArrowRight size={15} />
-                    </Link>
+                    </NavLink>
                   </div>
                 </div>
               );
@@ -600,13 +601,13 @@ export default function Home() {
                 <p>Al LaMotte, Idea &amp; Editor</p>
               </div>
               <div className="gold-line" />
-              <Link
+              <NavLink
                 href="/film"
                 className="btn-outline-gold inline-flex"
                 aria-label="Watch On Grandpa's Shoulders film on the Film page"
               >
                 Watch the Film <ArrowRight size={18} />
-              </Link>
+              </NavLink>
             </div>
 
             {/* Right — film image */}
@@ -665,12 +666,12 @@ export default function Home() {
             passions and start building the life you were designed to live.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/books" className="btn-outline-gold">
+            <NavLink href="/books" className="btn-outline-gold">
               Get the Book <ArrowRight size={18} />
-            </Link>
-            <Link href="/contact" className="btn-outline-gold">
+            </NavLink>
+            <NavLink href="/contact" className="btn-outline-gold">
               Contact Les
-            </Link>
+            </NavLink>
           </div>
         </div>
       </section>

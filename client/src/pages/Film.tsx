@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import ShareButton from "@/components/ShareButton";
 import { Film as FilmIcon, Play, Award, Clapperboard, ExternalLink, ChevronRight, Users, Camera } from "lucide-react";
+import NavLink from "@/components/NavLink";
 
 // ── Scroll-reveal hook (inline for isolation) ──────────────────────────────
 function useReveal() {
@@ -636,13 +637,13 @@ export default function Film() {
             your film project to life — Les LaMotte brings decades of cross-disciplinary expertise to every
             production.
           </p>
-          <a
+          <NavLink
             href="/contact"
             className="btn-outline-gold px-10 py-4"
           >
             Start a Conversation
             <ChevronRight size={16} />
-          </a>
+          </NavLink>
         </div>
       </section>
       </div>

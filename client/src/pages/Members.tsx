@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
+import NavLink from "@/components/NavLink";
 import {
   Lock,
   Star,
@@ -529,9 +530,9 @@ function MemberDashboard({ userName }: { userName: string }) {
             <p className="font-sans text-sm mb-3" style={{ color: "var(--color-muted-foreground)" }}>
               Community discussion features are coming soon. Share your Imagineer journey with fellow members.
             </p>
-            <Link href="/contact" className="btn-outline-gold text-xs py-2 px-4 inline-flex">
+            <NavLink href="/contact" className="btn-outline-gold text-xs py-2 px-4 inline-flex">
               Contact Les Directly
-            </Link>
+            </NavLink>
           </div>
         </section>
 

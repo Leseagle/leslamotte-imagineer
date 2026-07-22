@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Zap, Sun, BookOpen, Users, ArrowRight, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
+import NavLink from "@/components/NavLink";
 
 const FEATURES = [
   {
@@ -143,9 +144,9 @@ export default function SolarTrek() {
           <p className="font-sans text-sm mb-6" style={{ color: "var(--color-muted-foreground)" }}>
             Bring SolarTrek to your school, community, or organization. Contact Les to schedule a hands-on workshop.
           </p>
-          <Link href="/contact" className="btn-outline-gold inline-flex">
+          <NavLink href="/contact" className="btn-outline-gold inline-flex">
             Contact Les <ArrowRight size={18} />
-          </Link>
+          </NavLink>
         </div>
       </section>
     </div>

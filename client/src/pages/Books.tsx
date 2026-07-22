@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { ExternalLink, BookOpen, ArrowRight, Zap, SlidersHorizontal, ArrowUpDown, Search, X, ArrowUp } from "lucide-react";
 import { Link } from "wouter";
+import NavLink from "@/components/NavLink";
 
 const BOOKS = [
   {
@@ -679,9 +680,9 @@ export default function Books() {
           >
             Book Les for your next event, conference, or workshop.
           </p>
-          <Link href="/contact" className="btn-outline-gold inline-flex">
+          <NavLink href="/contact" className="btn-outline-gold inline-flex">
             Contact Les <ArrowRight size={18} />
-          </Link>
+          </NavLink>
         </div>
       </section>
 

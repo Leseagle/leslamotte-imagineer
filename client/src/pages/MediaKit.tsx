@@ -4,6 +4,7 @@ import { trpc } from "@/lib/trpc";
 import { Download, FileText, Image, User, Newspaper, Package, ExternalLink } from "lucide-react";
 import ShareButton from "@/components/ShareButton";
 import { Link } from "wouter";
+import NavLink from "@/components/NavLink";
 
 type Category = "all" | "headshot" | "logo" | "bio" | "press-release" | "other";
 
@@ -175,7 +176,7 @@ export default function MediaKitPage() {
       <section className="px-6 pb-10 text-center">
         <p className="text-white/30 text-sm max-w-md mx-auto">
           Need additional assets or have questions about usage rights?{" "}
-          <Link href="/contact" className="text-[#c9a84c] hover:underline">Contact us</Link>.
+          <NavLink href="/contact" className="text-[#c9a84c] hover:underline">Contact us</NavLink>.
         </p>
       </section>
 

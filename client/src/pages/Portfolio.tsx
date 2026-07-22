@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import ShareButton from "@/components/ShareButton";
 import { Layers, Package, Palette, Globe, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import NavLink from "@/components/NavLink";
 
 const CATEGORIES = ["All", "Branding", "Product Design", "Marketing", "Web & Digital"];
 
@@ -274,9 +275,9 @@ export default function Portfolio() {
             Les brings decades of design experience to every project.
             Get in touch to discuss your needs.
           </p>
-          <Link href="/contact" className="btn-outline-gold inline-flex">
+          <NavLink href="/contact" className="btn-outline-gold inline-flex">
             Contact Les <ArrowRight size={18} />
-          </Link>
+          </NavLink>
         </div>
       </section>
       </div>

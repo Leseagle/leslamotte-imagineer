@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearch } from "wouter";
+import NavLink from "@/components/NavLink";
 import { CheckCircle, Package, Mail, CreditCard, Calendar, ArrowRight, Music, ShoppingBag, AlertCircle, Loader2, Download } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
@@ -66,13 +67,13 @@ export default function OrderSuccess() {
             >
               <ShoppingBag size={14} /> Visit Shop
             </Link>
-            <Link
+            <NavLink
               href="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all"
               style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
             >
               Contact Us
-            </Link>
+            </NavLink>
           </div>
         </div>
       </div>
@@ -266,12 +267,12 @@ export default function OrderSuccess() {
         {/* CTA buttons */}
         <div className="flex flex-wrap gap-4 justify-center">
           {isMusic ? (
-            <Link
+            <NavLink
               href="/music-store"
               className="btn-outline-gold px-8 py-3"
             >
               <Music size={14} /> Browse More Music <ArrowRight size={14} />
-            </Link>
+            </NavLink>
           ) : (
             <Link
               href="/shop"
@@ -292,9 +293,9 @@ export default function OrderSuccess() {
         {/* Support note */}
         <p className="text-center font-sans text-xs mt-8" style={{ color: "var(--color-muted)" }}>
           Questions about your order?{" "}
-          <Link href="/contact" className="underline" style={{ color: "oklch(0.82 0.1 75)" }}>
+          <NavLink href="/contact" className="underline" style={{ color: "oklch(0.82 0.1 75)" }}>
             Contact us
-          </Link>{" "}
+          </NavLink>{" "}
           and we'll be happy to help.
         </p>
       </div>

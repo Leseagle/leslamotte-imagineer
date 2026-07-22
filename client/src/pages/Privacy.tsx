@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
+import NavLink from "@/components/NavLink";
 
 const LAST_UPDATED = "March 17, 2026";
 const EFFECTIVE_DATE = "January 1, 2025";
@@ -136,9 +137,9 @@ export default function Privacy() {
             <Link href="/terms" className="btn-outline-gold">
               Terms of Service
             </Link>
-            <Link href="/contact" className="btn-outline-gold">
+            <NavLink href="/contact" className="btn-outline-gold">
               Contact Us
-            </Link>
+            </NavLink>
           </div>
         </div>
       </section>

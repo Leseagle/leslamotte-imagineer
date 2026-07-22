@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
+import NavLink from "@/components/NavLink";
 import { ShoppingCart, Star, Package, Mail, Bell, CreditCard, Loader2 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
@@ -237,13 +238,13 @@ export default function Shop() {
                           >
                             <Bell size={14} /> Notify Me
                           </a>
-                          <Link
+                          <NavLink
                             href="/contact"
                             className="inline-flex items-center gap-2 px-6 py-3 rounded border font-sans text-sm font-medium transition-all duration-200"
                             style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
                           >
                             <Mail size={14} /> Ask a Question
-                          </Link>
+                          </NavLink>
                         </div>
                       </div>
                     ) : (
@@ -257,13 +258,13 @@ export default function Shop() {
                         </div>
                         <div className="flex flex-wrap gap-3">
                           <BuyDirectButton productId={product.stripeProductId} label="Buy Direct — Secure Checkout" />
-                          <Link
+                          <NavLink
                             href="/contact"
                             className="inline-flex items-center gap-2 px-6 py-3 rounded border font-sans text-sm font-medium transition-all duration-200"
                             style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
                           >
                             <Mail size={14} /> Ask a Question
-                          </Link>
+                          </NavLink>
                         </div>
                         <p className="font-sans text-xs mt-3" style={{ color: "var(--color-muted)" }}>
                           Secure checkout powered by Stripe. Test card: 4242 4242 4242 4242
