@@ -205,6 +205,26 @@ interface PreviewModalProps {
 function EmailPreviewModal({ previewKey, formLabel, formColor, onClose }: PreviewModalProps) {
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
   const [copied, setCopied] = useState(false);
+  const [testStatus, setTestStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [testMessage, setTestMessage] = useState("");
+
+  const sendTest = trpc.emailPreview.sendTest.useMutation({
+    onMutate: () => { setTestStatus("sending"); setTestMessage(""); },
+    onSuccess: (result) => {
+      if (result.success) {
+        setTestStatus("sent");
+        setTestMessage(result.message);
+        setTimeout(() => setTestStatus("idle"), 6000);
+      } else {
+        setTestStatus("error");
+        setTestMessage(result.message);
+      }
+    },
+    onError: (err) => {
+      setTestStatus("error");
+      setTestMessage(err.message || "Unknown error");
+    },
+  });
 
   const { data, isLoading, error } = trpc.emailPreview.getOne.useQuery(
     { key: previewKey },
@@ -262,6 +282,29 @@ function EmailPreviewModal({ previewKey, formLabel, formColor, onClose }: Previe
                 <Smartphone size={12} /> Mobile
               </button>
             </div>
+            {/* Send Test Email */}
+            <button
+              onClick={() => sendTest.mutate({ key: previewKey })}
+              disabled={!data || testStatus === "sending"}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-display uppercase tracking-widest transition-all disabled:opacity-40"
+              style={{
+                borderColor: testStatus === "sent" ? "#34d39940" : testStatus === "error" ? "#f8717140" : `${formColor}40`,
+                color: testStatus === "sent" ? "#34d399" : testStatus === "error" ? "#f87171" : formColor,
+                background: testStatus === "sent" ? "#34d39910" : testStatus === "error" ? "#f8717110" : `${formColor}10`,
+              }}
+            >
+              {testStatus === "sending" ? (
+                <><span className="w-3 h-3 rounded-full border-2 border-current border-t-transparent animate-spin" /> Sending…</>
+              ) : testStatus === "sent" ? (
+                <><Check size={12} /> Sent!
+                </>
+              ) : testStatus === "error" ? (
+                <><AlertCircle size={12} /> Failed</>
+              ) : (
+                <><Mail size={12} /> Send Test
+                </>
+              )}
+            </button>
             {/* Copy HTML */}
             <button
               onClick={copyHtml}
@@ -326,8 +369,14 @@ function EmailPreviewModal({ previewKey, formLabel, formColor, onClose }: Previe
           )}
         </div>
 
-        {/* Sample data notice */}
-        <div className="px-5 py-3 shrink-0 bg-white/[0.01]" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+        {/* Status bar + sample data notice */}
+        <div className="px-5 py-3 shrink-0 bg-white/[0.01] space-y-1" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+          {testStatus === "sent" && (
+            <p className="text-green-400 text-xs text-center font-mono">{testMessage}</p>
+          )}
+          {testStatus === "error" && (
+            <p className="text-red-400 text-xs text-center font-mono">{testMessage}</p>
+          )}
           <p className="text-white/25 text-xs text-center">
             Rendered with sample data — the actual email will contain the real submission details.
           </p>

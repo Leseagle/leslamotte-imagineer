@@ -54,7 +54,7 @@ import {
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { sendContactNotification, sendFilmInquiryNotification, sendBusinessProposalNotification } from "./email";
-import { getEmailPreview, getAllEmailPreviews, type EmailPreviewKey } from "./emailPreview";
+import { getEmailPreview, getAllEmailPreviews, sendTestEmail, type EmailPreviewKey } from "./emailPreview";
 
 export const appRouter = router({
   system: systemRouter,
@@ -674,6 +674,12 @@ export const appRouter = router({
       .query(async ({ ctx, input }) => {
         if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         return getEmailPreview(input.key as EmailPreviewKey);
+      }),
+    sendTest: protectedProcedure
+      .input(z.object({ key: z.string() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+        return sendTestEmail(input.key as EmailPreviewKey);
       }),
   }),
 });

@@ -2,8 +2,18 @@
  * emailPreview.ts
  * Pure HTML-rendering functions for each email template, using sample data.
  * These are used by the admin Forms Guide to preview what each email looks like.
- * No Resend dependency — just returns the HTML string.
+ * Also exports sendTestEmail() which delivers the sample via Resend.
  */
+import { Resend } from "resend";
+
+const RECIPIENT = "Les@LesLaMotte.com";
+const FROM = "Les LaMotte Site <notifications@leslamotte.com>";
+
+function getResend(): Resend | null {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return null;
+  return new Resend(key);
+}
 
 const FROM_DISPLAY = "Les LaMotte Site &lt;notifications@leslamotte.com&gt;";
 const RECIPIENT_DISPLAY = "Les@LesLaMotte.com";
@@ -243,6 +253,34 @@ function previewShopOrder(): EmailPreview {
     to: "Customer (via Stripe)",
     html: htmlWrapper("Order Confirmation", body),
   };
+}
+
+// ─── Send test email ─────────────────────────────────────────────────────────
+
+export async function sendTestEmail(key: EmailPreviewKey): Promise<{ success: boolean; message: string }> {
+  const resend = getResend();
+  if (!resend) {
+    return { success: false, message: "RESEND_API_KEY is not configured. Add it in Admin → Settings → Secrets." };
+  }
+  const preview = getEmailPreview(key);
+  try {
+    const { error } = await resend.emails.send({
+      from: FROM,
+      to: RECIPIENT,
+      subject: `[TEST] ${preview.subject}`,
+      html: preview.html,
+    });
+    if (error) {
+      console.error("[EmailPreview] Resend test error:", error);
+      return { success: false, message: `Resend error: ${error.message}` };
+    }
+    console.log(`[EmailPreview] Test email sent for key=${key} to ${RECIPIENT}`);
+    return { success: true, message: `Test email sent to ${RECIPIENT}` };
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error("[EmailPreview] Failed to send test email:", err);
+    return { success: false, message: `Failed to send: ${msg}` };
+  }
 }
 
 // ─── Public API ───────────────────────────────────────────────────────────────
