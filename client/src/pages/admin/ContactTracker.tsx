@@ -256,7 +256,7 @@ export default function ContactTracker() {
   const isSaving = createMut.isPending || updateMut.isPending;
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white pb-16">
+    <div className="min-h-screen bg-[#0a0a0a] text-white pb-16 pt-16">
       {/* Header */}
       <div className="border-b border-white/10 bg-[#111] px-6 py-5 flex items-center justify-between gap-4 flex-wrap">
         <div>
