@@ -38,6 +38,9 @@ import {
   listContactTrackerNotes,
   addContactTrackerNote,
   deleteContactTrackerNote,
+  listMediaKitAssets,
+  createMediaKitAsset,
+  deleteMediaKitAsset,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { sendContactNotification, sendFilmInquiryNotification } from "./email";
@@ -503,6 +506,29 @@ export const appRouter = router({
     deleteNote: protectedProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
       if (ctx.user.role !== 'admin') throw new Error('Forbidden');
       return deleteContactTrackerNote(input.id);
+    }),
+  }),
+
+  mediaKit: router({
+    list: publicProcedure.query(async () => {
+      return listMediaKitAssets();
+    }),
+    create: protectedProcedure.input(z.object({
+      title: z.string().min(1),
+      category: z.enum(["headshot", "logo", "bio", "press-release", "other"]),
+      description: z.string().optional(),
+      fileUrl: z.string().url(),
+      fileKey: z.string(),
+      fileType: z.string().optional(),
+      thumbnailUrl: z.string().optional(),
+      sortOrder: z.number().optional(),
+    })).mutation(async ({ ctx, input }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return createMediaKitAsset(input);
+    }),
+    delete: protectedProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return deleteMediaKitAsset(input.id);
     }),
   }),
 });

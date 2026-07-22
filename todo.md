@@ -557,3 +557,11 @@
 - [x] Derive unique company and country lists from loaded rows
 - [x] Add Company and Country <select> dropdowns alongside search bar
 - [x] Apply companyFilter and countryFilter in the filtered list logic
+
+## Media Kit Database (Round 110)
+- [ ] Add media_kit_assets table to Drizzle schema (id, title, category, description, fileUrl, fileKey, fileType, thumbnailUrl, createdAt)
+- [ ] Generate and apply migration SQL
+- [ ] Add tRPC procedures: list (public), create (admin), delete (admin)
+- [ ] Add S3 file upload endpoint for media kit assets
+- [ ] Build public Media Kit section on Media page with category filter and download buttons
+- [ ] Build admin upload panel (accessible from Admin nav) to add/delete media kit assets

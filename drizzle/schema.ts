@@ -114,3 +114,19 @@ export const contactTrackerNotes = mysqlTable("contact_tracker_notes", {
 
 export type ContactTrackerNote = typeof contactTrackerNotes.$inferSelect;
 export type InsertContactTrackerNote = typeof contactTrackerNotes.$inferInsert;
+
+// ── Media Kit Assets ──────────────────────────────────────────────────────────
+export const mediaKitAssets = mysqlTable("media_kit_assets", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 255 }).notNull(),
+  category: mysqlEnum("category", ["headshot", "logo", "bio", "press-release", "other"]).notNull().default("other"),
+  description: text("description"),
+  fileUrl: varchar("fileUrl", { length: 1024 }).notNull(),
+  fileKey: varchar("fileKey", { length: 512 }).notNull(),
+  fileType: varchar("fileType", { length: 100 }),
+  thumbnailUrl: varchar("thumbnailUrl", { length: 1024 }),
+  sortOrder: int("sortOrder").default(0),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type MediaKitAsset = typeof mediaKitAssets.$inferSelect;
+export type InsertMediaKitAsset = typeof mediaKitAssets.$inferInsert;

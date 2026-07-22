@@ -9,6 +9,8 @@ import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import Stripe from "stripe";
 import { streamReceiptPdf } from "../receiptPdf";
+import { storagePut } from "../storage";
+import multer from "multer";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -83,6 +85,24 @@ async function startServer() {
       }
     }
   });
+  // ── Media Kit file upload ─────────────────────────────────────────────────
+  const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024 } });
+  app.post("/api/media-kit/upload", upload.single("file"), async (req: any, res: any) => {
+    try {
+      if (!req.file) { res.status(400).json({ error: "No file provided" }); return; }
+      const allowed = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "image/jpeg", "image/png", "image/webp", "image/gif"];
+      if (!allowed.includes(req.file.mimetype)) { res.status(400).json({ error: "File must be PDF, Word document, or image" }); return; }
+      const suffix = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      const ext = req.file.originalname.split(".").pop() ?? "bin";
+      const key = `media-kit/${suffix}.${ext}`;
+      const { url } = await storagePut(key, req.file.buffer, req.file.mimetype);
+      res.json({ url, key, fileType: req.file.mimetype, originalName: req.file.originalname });
+    } catch (err) {
+      console.error("[MediaKit Upload]", err);
+      res.status(500).json({ error: "Upload failed" });
+    }
+  });
+
   // tRPC API
   app.use(
     "/api/trpc",

@@ -1,6 +1,6 @@
 import { eq, desc, count, and, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, contactTrackerNotes, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker, InsertContactTrackerNote } from "../drizzle/schema";
+import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, contactTrackerNotes, mediaKitAssets, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker, InsertContactTrackerNote, InsertMediaKitAsset } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -438,4 +438,25 @@ export async function deleteContactTrackerNote(id: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.delete(contactTrackerNotes).where(eq(contactTrackerNotes.id, id));
+}
+
+// ── Media Kit Assets ──────────────────────────────────────────────────────────
+export async function listMediaKitAssets() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(mediaKitAssets).orderBy(mediaKitAssets.sortOrder, mediaKitAssets.createdAt);
+}
+
+export async function createMediaKitAsset(data: InsertMediaKitAsset) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(mediaKitAssets).values(data);
+}
+
+export async function deleteMediaKitAsset(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const [asset] = await db.select().from(mediaKitAssets).where(eq(mediaKitAssets.id, id));
+  await db.delete(mediaKitAssets).where(eq(mediaKitAssets.id, id));
+  return asset;
 }
