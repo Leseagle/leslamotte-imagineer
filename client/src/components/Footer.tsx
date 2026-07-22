@@ -1,20 +1,21 @@
 import NewsletterSignup from "./NewsletterSignup";
 import { MapPin, Mail } from "lucide-react";
+import { useNavVisibility } from "@/hooks/useNavVisibility";
 
 const FOOTER_LINKS = [
-  { label: "Home",           href: "/" },
-  { label: "Books",          href: "/books" },
-  { label: "Music & Awards", href: "/music" },
-  { label: "Music Store",    href: "/music-store" },
-  { label: "Q&A",            href: "/radio" },
-  { label: "Portfolio",      href: "/portfolio" },
-  { label: "SolarTrek",      href: "/solartrek" },
-  { label: "Film",           href: "/film" },
-  { label: "Shop",           href: "/shop" },
-  { label: "Blog",           href: "/blog" },
-  { label: "Speaking",       href: "/speaking" },
-  { label: "Contact",        href: "/contact" },
-  { label: "Members",        href: "/members" },
+  { label: "Home",           href: "/",           navKey: "home" },
+  { label: "Books",          href: "/books",       navKey: "books" },
+  { label: "Music & Awards", href: "/music",       navKey: "music" },
+  { label: "Music Store",    href: "/music-store", navKey: "music-store" },
+  { label: "Q&A",            href: "/radio",       navKey: "radio" },
+  { label: "Portfolio",      href: "/portfolio",   navKey: "portfolio" },
+  { label: "SolarTrek",      href: "/solartrek",   navKey: "solartrek" },
+  { label: "Film",           href: "/film",        navKey: "film" },
+  { label: "Shop",           href: "/shop",        navKey: "shop" },
+  { label: "Blog",           href: "/blog",        navKey: "blog" },
+  { label: "Speaking",       href: "/speaking",    navKey: "speaking" },
+  { label: "Contact",        href: "/contact",     navKey: "contact" },
+  { label: "Members",        href: "/members",     navKey: "members" },
 ];
 
 function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
@@ -25,6 +26,9 @@ function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
 }
 
 export default function Footer({ hideNewsletter = false }: { hideNewsletter?: boolean } = {}) {
+  const { isVisible } = useNavVisibility();
+  const visibleLinks = FOOTER_LINKS.filter(link => isVisible(link.navKey));
+
   return (
     <footer
       className="border-t"
@@ -96,7 +100,7 @@ export default function Footer({ hideNewsletter = false }: { hideNewsletter?: bo
               NAVIGATE
             </h4>
             <ul className="grid grid-cols-2 gap-y-2 gap-x-4">
-              {FOOTER_LINKS.map((link) => (
+              {visibleLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}

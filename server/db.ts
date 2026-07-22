@@ -468,10 +468,35 @@ export async function deleteMediaKitAsset(id: number) {
 }
 
 // ── Nav Settings ──────────────────────────────────────────────────────────────
+const DEFAULT_NAV_SETTINGS = [
+  { navKey: "home",      label: "Home" },
+  { navKey: "speaking",  label: "Speaking" },
+  { navKey: "books",     label: "Author" },
+  { navKey: "music",     label: "Music" },
+  { navKey: "portfolio", label: "Portfolio" },
+  { navKey: "radio",     label: "Media" },
+  { navKey: "film",      label: "Film" },
+  { navKey: "media-kit", label: "Media Kit" },
+  { navKey: "contact",   label: "Contact" },
+  { navKey: "members",   label: "Members" },
+];
+
 export async function getNavSettings() {
   const db = await getDb();
   if (!db) return [];
-  return db.select().from(navSettings).orderBy(navSettings.id);
+  const existing = await db.select().from(navSettings).orderBy(navSettings.id);
+  // Auto-seed missing keys (runs on first load or when new keys are added)
+  const existingKeys = new Set(existing.map((e) => e.navKey));
+  const missing = DEFAULT_NAV_SETTINGS.filter((s) => !existingKeys.has(s.navKey));
+  if (missing.length > 0) {
+    for (const s of missing) {
+      await db.insert(navSettings)
+        .values({ navKey: s.navKey, label: s.label, visible: true })
+        .onDuplicateKeyUpdate({ set: { label: s.label } });
+    }
+    return db.select().from(navSettings).orderBy(navSettings.id);
+  }
+  return existing;
 }
 export async function upsertNavSetting(navKey: string, label: string, visible: boolean) {
   const db = await getDb();

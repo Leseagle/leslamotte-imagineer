@@ -1,19 +1,20 @@
 import { useEffect, useState, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Shield, ChevronDown, Mail, InboxIcon, BookOpen, Film as FilmIcon, Users, ImageIcon } from "lucide-react";
+import { Menu, X, Shield, ChevronDown, Mail, BookOpen, Users, ImageIcon, Settings, Lock } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { useNavVisibility } from "@/hooks/useNavVisibility";
 
 const NAV_LINKS = [
-  { label: "Home",        href: "/" },
-  { label: "Speaking",    href: "/speaking" },
-  { label: "Author",      href: "/books" },
-  { label: "Music",       href: "/music" },
-  { label: "Portfolio",   href: "/portfolio" },
-  { label: "Media",       href: "/radio" },
-  { label: "Film",        href: "/film" },
-  { label: "Media Kit",   href: "/media-kit" },
-  { label: "Contact",     href: "/contact" },
-  { label: "Members",     href: "/members" },
+  { label: "Home",        href: "/",         navKey: "home" },
+  { label: "Speaking",    href: "/speaking", navKey: "speaking" },
+  { label: "Author",      href: "/books",    navKey: "books" },
+  { label: "Music",       href: "/music",    navKey: "music" },
+  { label: "Portfolio",   href: "/portfolio",navKey: "portfolio" },
+  { label: "Media",       href: "/radio",    navKey: "radio" },
+  { label: "Film",        href: "/film",     navKey: "film" },
+  { label: "Media Kit",   href: "/media-kit",navKey: "media-kit" },
+  { label: "Contact",     href: "/contact",  navKey: "contact" },
+  { label: "Members",     href: "/members",  navKey: "members" },
 ];
 
 export default function Navbar() {
@@ -23,6 +24,7 @@ export default function Navbar() {
   const [location] = useLocation();
   const { user } = useAuth();
   const isAdmin = user?.role === "admin";
+  const { isVisible } = useNavVisibility();
   const adminRef = useRef<HTMLLIElement>(null);
 
   // Close admin dropdown on outside click
@@ -95,22 +97,16 @@ export default function Navbar() {
               <button
                 onClick={() => setAdminOpen((o) => !o)}
                 className={`
-                  relative px-2 py-1.5 font-sans text-xs font-medium tracking-wide transition-colors duration-200 flex items-center gap-1
+                  relative px-3 py-1.5 rounded-md font-sans text-xs font-medium tracking-wide transition-all duration-200 flex items-center gap-1
                   ${location.startsWith("/admin")
-                    ? "text-[oklch(0.82_0.1_75)]"
-                    : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)]"
+                    ? "text-[oklch(0.82_0.1_75)] bg-[oklch(0.82_0.1_75/0.15)] font-semibold"
+                    : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)] hover:bg-[oklch(1_0_0/0.05)]"
                   }
                 `}
               >
                 <Shield size={13} />
                 Admin
                 <ChevronDown size={11} className={`transition-transform ${adminOpen ? "rotate-180" : ""}`} />
-                {location.startsWith("/admin") && (
-                    <span
-                      className="absolute bottom-0 left-2 right-2 h-px"
-                    style={{ background: "var(--color-gold)" }}
-                  />
-                )}
               </button>
               {adminOpen && (
                 <div
@@ -133,17 +129,6 @@ export default function Navbar() {
                     <Mail size={13} /> Newsletter Subscribers
                   </Link>
                   <Link
-                    href="/admin/contact"
-                    onClick={() => setAdminOpen(false)}
-                    className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
-                    style={{
-                      color: location === "/admin/contact" ? "var(--color-gold)" : "var(--color-foreground)",
-                      background: location === "/admin/contact" ? "rgba(212,168,67,0.08)" : "transparent",
-                    }}
-                  >
-                    <InboxIcon size={13} /> Contact Submissions
-                  </Link>
-                  <Link
                     href="/admin/blog"
                     onClick={() => setAdminOpen(false)}
                     className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
@@ -153,17 +138,6 @@ export default function Navbar() {
                     }}
                   >
                     <BookOpen size={13} /> Blog Posts
-                  </Link>
-                  <Link
-                    href="/admin/film-inquiries"
-                    onClick={() => setAdminOpen(false)}
-                    className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
-                    style={{
-                      color: location === "/admin/film-inquiries" ? "var(--color-gold)" : "var(--color-foreground)",
-                      background: location === "/admin/film-inquiries" ? "rgba(212,168,67,0.08)" : "transparent",
-                    }}
-                  >
-                    <FilmIcon size={13} /> Film Inquiries
                   </Link>
                   <Link
                     href="/admin/contact-tracker"
@@ -187,31 +161,48 @@ export default function Navbar() {
                   >
                     <ImageIcon size={13} /> Media Kit Assets
                   </Link>
+                  <Link
+                    href="/admin/private-contacts"
+                    onClick={() => setAdminOpen(false)}
+                    className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
+                    style={{
+                      color: location === "/admin/private-contacts" ? "var(--color-gold)" : "var(--color-foreground)",
+                      background: location === "/admin/private-contacts" ? "rgba(212,168,67,0.08)" : "transparent",
+                    }}
+                  >
+                    <Lock size={13} /> Private Contacts
+                  </Link>
+                  <div style={{ borderTop: "1px solid var(--color-border)", margin: "4px 0" }} />
+                  <Link
+                    href="/admin/nav-settings"
+                    onClick={() => setAdminOpen(false)}
+                    className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
+                    style={{
+                      color: location === "/admin/nav-settings" ? "var(--color-gold)" : "var(--color-foreground)",
+                      background: location === "/admin/nav-settings" ? "rgba(212,168,67,0.08)" : "transparent",
+                    }}
+                  >
+                    <Settings size={13} /> Nav Settings
+                  </Link>
                 </div>
               )}
             </li>
           )}
-          {NAV_LINKS.map((link) => {
+          {NAV_LINKS.filter(link => isVisible(link.navKey)).map((link) => {
             const isActive = location === link.href;
             return (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   className={`
-                    relative px-2 py-1.5 font-sans text-xs font-medium tracking-wide transition-colors duration-200
+                    relative px-3 py-1.5 rounded-md font-sans text-xs font-medium tracking-wide transition-all duration-200
                     ${isActive
-                      ? "text-[oklch(0.82_0.1_75)]"
-                      : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)]"
+                      ? "text-[oklch(0.82_0.1_75)] bg-[oklch(0.82_0.1_75/0.15)] font-semibold"
+                      : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)] hover:bg-[oklch(1_0_0/0.05)]"
                     }
                   `}
                 >
                   {link.label}
-                  {isActive && (
-                    <span
-                      className="absolute bottom-0 left-2 right-2 h-px"
-                      style={{ background: "var(--color-gold)" }}
-                    />
-                  )}
                 </Link>
               </li>
             );
@@ -256,7 +247,7 @@ export default function Navbar() {
                 </Link>
               </li>
             )}
-            {NAV_LINKS.map((link) => {
+            {NAV_LINKS.filter(link => isVisible(link.navKey)).map((link) => {
               const isActive = location === link.href;
               return (
                 <li key={link.href}>
