@@ -90,7 +90,7 @@ export default function AdminMediaKit() {
       <div className="px-6 pt-8 pb-4 flex items-center justify-between border-b border-white/10 flex-wrap gap-4">
         <div>
           <div className="flex items-center gap-2 text-white/30 text-xs font-display uppercase tracking-widest mb-1">
-            <Link href="/admin/contact-tracker" className="hover:text-white/60 transition-colors">Admin</Link>
+            <span className="text-white/30">Admin</span>
             <span>/</span>
             <span className="text-[#c9a84c]">Media Kit</span>
           </div>

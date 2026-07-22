@@ -33,6 +33,7 @@ import NewsletterPopup from "./components/NewsletterPopup";
 import OrderSuccess from "./pages/OrderSuccess";
 import BusinessProposals from "./pages/BusinessProposals";
 import NavSettingsPage from "./pages/admin/NavSettings";
+import PrivateContacts from "./pages/admin/PrivateContacts";
 
 function Router() {
   const [location] = useLocation();
@@ -68,6 +69,7 @@ function Router() {
         <Route path="/order-success"    component={OrderSuccess} />
         <Route path="/proposals/pzpks2zcujnkljytrf9zl4hm" component={BusinessProposals} />
         <Route path="/admin/nav-settings" component={NavSettingsPage} />
+        <Route path="/admin/private-contacts" component={PrivateContacts} />
         <Route path="/404"       component={NotFound} />
         <Route                   component={NotFound} />
       </Switch>

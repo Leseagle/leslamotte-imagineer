@@ -120,7 +120,7 @@ const EPISODES_PER_PAGE = 4;
 const PLATFORMS = [
   { name: "Spotify Podcasts", url: "https://open.spotify.com/search/Les%20LaMotte%20Imagineer", color: "#1DB954" },
   { name: "Apple Podcasts", url: "https://podcasts.apple.com/search?term=Les+LaMotte", color: "#9B59B6" },
-  { name: "Google Podcasts", url: "https://podcasts.google.com/search/Les+LaMotte", color: "#4285F4" },
+  { name: "YouTube", url: "https://www.youtube.com/@LesLaMotte", color: "#FF0000" },
   { name: "iHeart Radio", url: "https://www.iheart.com/search/?keywords=Les+LaMotte", color: "#C6002B" },
 ];
 
