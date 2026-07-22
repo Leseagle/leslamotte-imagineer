@@ -85,9 +85,9 @@ export default function AdminMediaKit() {
   function isImage(fileType?: string | null) { return fileType?.startsWith("image/"); }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="min-h-screen bg-[#0a0a0a] text-white pt-16 md:pt-20">
       {/* Header */}
-      <div className="px-6 pt-8 pb-4 flex items-center justify-between border-b border-white/10">
+      <div className="px-6 pt-8 pb-4 flex items-center justify-between border-b border-white/10 flex-wrap gap-4">
         <div>
           <div className="flex items-center gap-2 text-white/30 text-xs font-display uppercase tracking-widest mb-1">
             <Link href="/admin/contact-tracker" className="hover:text-white/60 transition-colors">Admin</Link>
