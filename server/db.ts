@@ -1,6 +1,6 @@
 import { eq, desc, count, and, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, contactTrackerNotes, mediaKitAssets, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker, InsertContactTrackerNote, InsertMediaKitAsset } from "../drizzle/schema";
+import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, contactTrackerNotes, mediaKitAssets, navSettings, businessProposals, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker, InsertContactTrackerNote, InsertMediaKitAsset, InsertBusinessProposal } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -311,6 +311,12 @@ export async function reactivateSubscriber(id: number) {
     .set({ active: true })
     .where(eq(newsletterSubscribers.id, id));
 }
+/** Admin: permanently delete a subscriber by id */
+export async function hardDeleteSubscriber(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(newsletterSubscribers).where(eq(newsletterSubscribers.id, id));
+}
 
 // ── Film Inquiries ───────────────────────────────────────────────────────────────────────────────────────
 
@@ -459,4 +465,42 @@ export async function deleteMediaKitAsset(id: number) {
   const [asset] = await db.select().from(mediaKitAssets).where(eq(mediaKitAssets.id, id));
   await db.delete(mediaKitAssets).where(eq(mediaKitAssets.id, id));
   return asset;
+}
+
+// ── Nav Settings ──────────────────────────────────────────────────────────────
+export async function getNavSettings() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(navSettings).orderBy(navSettings.id);
+}
+export async function upsertNavSetting(navKey: string, label: string, visible: boolean) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(navSettings)
+    .values({ navKey, label, visible })
+    .onDuplicateKeyUpdate({ set: { visible, label } });
+}
+export async function bulkUpdateNavSettings(settings: { navKey: string; label: string; visible: boolean }[]) {
+  for (const s of settings) {
+    await upsertNavSetting(s.navKey, s.label, s.visible);
+  }
+}
+
+// ── Business Proposals ────────────────────────────────────────────────────────
+export async function saveBusinessProposal(data: InsertBusinessProposal) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(businessProposals).values(data);
+}
+
+export async function listAllBusinessProposals() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(businessProposals).orderBy(desc(businessProposals.createdAt));
+}
+
+export async function deleteBusinessProposal(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(businessProposals).where(eq(businessProposals.id, id));
 }

@@ -24,7 +24,7 @@ function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-export default function Footer() {
+export default function Footer({ hideNewsletter = false }: { hideNewsletter?: boolean } = {}) {
   return (
     <footer
       className="border-t"
@@ -39,6 +39,7 @@ export default function Footer() {
       <div className="container py-12 space-y-10">
 
         {/* Newsletter signup — full width above the columns */}
+        {!hideNewsletter && (
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-center pb-10 border-b" style={{ borderColor: "var(--color-border)" }}>
           <div className="lg:col-span-2">
             <h3
@@ -56,6 +57,7 @@ export default function Footer() {
             <NewsletterSignup />
           </div>
         </div>
+        )}
 
         {/* 3-column grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">

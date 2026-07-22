@@ -106,6 +106,20 @@
       "when": 1784598903368,
       "tag": "0014_tidy_marten_broadcloak",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "5",
+      "when": 1784730917890,
+      "tag": "0015_green_madripoor",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "5",
+      "when": 1784731055715,
+      "tag": "0016_opposite_santa_claus",
+      "breakpoints": true
     }
   ]
 }

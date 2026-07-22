@@ -16,6 +16,9 @@ import {
   ToggleRight,
   Loader2,
   AlertCircle,
+  Trash2,
+  AlertTriangle,
+  X,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -158,6 +161,15 @@ export default function AdminSubscribers() {
     onSuccess: () => {
       utils.newsletter.adminList.invalidate();
       utils.newsletter.adminStats.invalidate();
+    },
+  });
+
+  const [deleteTarget, setDeleteTarget] = useState<Subscriber | null>(null);
+  const deleteMutation = trpc.newsletter.adminDelete.useMutation({
+    onSuccess: () => {
+      utils.newsletter.adminList.invalidate();
+      utils.newsletter.adminStats.invalidate();
+      setDeleteTarget(null);
     },
   });
 
@@ -539,7 +551,7 @@ export default function AdminSubscribers() {
                 </div>
 
                 {/* Toggle action */}
-                <div>
+                <div className="flex items-center gap-2">
                   <button
                     onClick={() =>
                       sub.active
@@ -563,6 +575,16 @@ export default function AdminSubscribers() {
                       </>
                     )}
                   </button>
+                  <button
+                    onClick={() => setDeleteTarget(sub)}
+                    className="p-1 rounded transition-colors"
+                    style={{ color: "oklch(0.45 0.05 0)" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "oklch(0.65 0.2 25)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "oklch(0.45 0.05 0)")}
+                    title="Permanently delete subscriber"
+                  >
+                    <Trash2 size={13} />
+                  </button>
                 </div>
               </div>
             ))
@@ -575,6 +597,57 @@ export default function AdminSubscribers() {
           Timestamps are in ISO 8601 UTC format.
         </p>
       </div>
+
+      {/* Delete Confirmation Dialog */}
+      {deleteTarget && (
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center p-4"
+          style={{ background: "rgba(0,0,0,0.7)" }}
+          onClick={() => setDeleteTarget(null)}
+        >
+          <div
+            className="rounded-2xl p-8 max-w-sm w-full"
+            style={{ background: "var(--color-card)", border: "1px solid var(--color-border)" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: "oklch(0.65 0.2 25 / 0.15)", border: "1px solid oklch(0.65 0.2 25 / 0.3)" }}>
+                <AlertTriangle size={20} style={{ color: "oklch(0.65 0.2 25)" }} />
+              </div>
+              <h3 className="font-display text-lg" style={{ color: "var(--color-foreground)" }}>CONFIRM DELETE</h3>
+              <button onClick={() => setDeleteTarget(null)} className="ml-auto" style={{ color: "var(--color-muted-foreground)" }}>
+                <X size={18} />
+              </button>
+            </div>
+            <p className="font-sans text-sm mb-2" style={{ color: "var(--color-muted-foreground)" }}>
+              Permanently delete this subscriber?
+            </p>
+            <p className="font-sans text-sm font-semibold mb-6" style={{ color: "var(--color-foreground)" }}>
+              {deleteTarget.email}
+            </p>
+            <p className="font-sans text-xs mb-6" style={{ color: "oklch(0.65 0.2 25)" }}>
+              This action cannot be undone.
+            </p>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setDeleteTarget(null)}
+                className="flex-1 py-2.5 rounded-lg font-sans text-sm transition-all"
+                style={{ background: "var(--color-secondary)", color: "var(--color-secondary-foreground)", border: "1px solid var(--color-border)" }}
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => deleteMutation.mutate({ id: deleteTarget.id })}
+                disabled={deleteMutation.isPending}
+                className="flex-1 py-2.5 rounded-lg font-sans text-sm font-semibold transition-all disabled:opacity-50"
+                style={{ background: "oklch(0.38 0.12 10)", color: "oklch(0.95 0.005 75)", border: "1px solid oklch(0.45 0.12 10)" }}
+              >
+                {deleteMutation.isPending ? "Deleting…" : "Delete Permanently"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

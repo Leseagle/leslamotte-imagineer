@@ -565,3 +565,26 @@
 - [ ] Add S3 file upload endpoint for media kit assets
 - [ ] Build public Media Kit section on Media page with category filter and download buttons
 - [ ] Build admin upload panel (accessible from Admin nav) to add/delete media kit assets
+
+## Navbar Visibility Control (Admin)
+- [ ] Add nav_settings table to DB schema and migrate
+- [ ] Add tRPC procedures: getNavSettings, updateNavSettings
+- [ ] Update Navbar to fetch and respect visibility settings
+- [ ] Build /admin/nav-settings page with checkboxes per nav link
+- [ ] Add Nav Settings link to admin dropdown in Navbar
+
+## Business Proposals Form on Media Kit Page
+- [ ] Add business_proposals table to DB schema and migrate
+- [ ] Add tRPC procedures: submit (public), adminList, adminDelete
+- [ ] Add "Business Proposals Only" form section to MediaKit.tsx page
+- [ ] Add Business Proposals admin page at /admin/business-proposals
+- [ ] Add Business Proposals link to admin dropdown in Navbar
+- [ ] Send email notification to les@leslamotte.com on new proposal
+
+## Nav Visibility + Business Proposals (Combined)
+- [ ] Create private /proposals/pzpks2zcujnkljytrf9zl4hm page (no public nav links) for business proposals viewer
+- [ ] Add nav_settings tRPC procedures (getAll, toggle)
+- [ ] Build admin Nav Settings page with checkboxes for each nav item
+- [ ] Create useNavVisibility hook that fetches nav settings
+- [ ] Apply hook to Navbar to hide toggled-off links
+- [ ] Apply hook to all site-wide buttons/links that reference togglable pages (Home CTAs, Film page, Books page, etc.)

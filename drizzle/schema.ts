@@ -130,3 +130,26 @@ export const mediaKitAssets = mysqlTable("media_kit_assets", {
 });
 export type MediaKitAsset = typeof mediaKitAssets.$inferSelect;
 export type InsertMediaKitAsset = typeof mediaKitAssets.$inferInsert;
+
+// ── Nav Settings ──────────────────────────────────────────────────────────────
+export const navSettings = mysqlTable("nav_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  navKey: varchar("navKey", { length: 100 }).notNull().unique(),
+  label: varchar("label", { length: 100 }).notNull(),
+  visible: boolean("visible").notNull().default(true),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type NavSetting = typeof navSettings.$inferSelect;
+export type InsertNavSetting = typeof navSettings.$inferInsert;
+
+// ── Business Proposals ────────────────────────────────────────────────────────────
+export const businessProposals = mysqlTable("business_proposals", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  companyName: varchar("companyName", { length: 255 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 50 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type BusinessProposal = typeof businessProposals.$inferSelect;
+export type InsertBusinessProposal = typeof businessProposals.$inferInsert;

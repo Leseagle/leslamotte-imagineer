@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Navbar from "./components/Navbar";
@@ -33,8 +33,12 @@ import RadioPage from "./pages/Radio";
 import Shop from "./pages/Shop";
 import NewsletterPopup from "./components/NewsletterPopup";
 import OrderSuccess from "./pages/OrderSuccess";
+import BusinessProposals from "./pages/BusinessProposals";
+import NavSettingsPage from "./pages/admin/NavSettings";
 
 function Router() {
+  const [location] = useLocation();
+  const hideNewsletter = location === "/media-kit";
   return (
     <>
       <Navbar />
@@ -66,10 +70,12 @@ function Router() {
         <Route path="/media-kit" component={MediaKitPage} />
         <Route path="/admin/media-kit" component={AdminMediaKit} />
         <Route path="/order-success"    component={OrderSuccess} />
+        <Route path="/proposals/pzpks2zcujnkljytrf9zl4hm" component={BusinessProposals} />
+        <Route path="/admin/nav-settings" component={NavSettingsPage} />
         <Route path="/404"       component={NotFound} />
         <Route                   component={NotFound} />
       </Switch>
-      <Footer />
+      <Footer hideNewsletter={hideNewsletter} />
       <NewsletterPopup />
     </>
   );

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { trpc } from "@/lib/trpc";
 import { Download, FileText, Image, User, Newspaper, Package, ExternalLink } from "lucide-react";
@@ -171,12 +171,72 @@ export default function MediaKitPage() {
       </section>
 
       {/* Contact note */}
-      <section className="px-6 pb-20 text-center">
+      <section className="px-6 pb-10 text-center">
         <p className="text-white/30 text-sm max-w-md mx-auto">
           Need additional assets or have questions about usage rights?{" "}
           <a href="/contact" className="text-[#c9a84c] hover:underline">Contact us</a>.
         </p>
       </section>
+
+      {/* Business Proposals Form */}
+      <section className="px-6 pb-24">
+        <div className="max-w-lg mx-auto">
+          <div className="border border-[#c9a84c]/30 rounded-2xl p-8 bg-black/40 backdrop-blur-sm">
+            <div className="text-center mb-6">
+              <span className="text-[#c9a84c] text-xs font-display uppercase tracking-[0.25em]">Inquiries</span>
+              <h2 className="text-white font-display text-2xl uppercase tracking-widest mt-1">Business Proposals Only</h2>
+              <p className="text-white/40 text-sm mt-2">For licensing, partnerships, and commercial opportunities.</p>
+            </div>
+            <BusinessProposalForm />
+          </div>
+        </div>
+      </section>
     </>
+  );
+}
+
+function BusinessProposalForm() {
+  const [form, setForm] = React.useState({ name: "", companyName: "", email: "", phone: "" });
+  const [submitted, setSubmitted] = React.useState(false);
+  const submit = trpc.businessProposal.submit.useMutation({
+    onSuccess: () => setSubmitted(true),
+  });
+  if (submitted) {
+    return (
+      <div className="text-center py-8">
+        <div className="text-[#c9a84c] text-4xl mb-3">✓</div>
+        <p className="text-white font-display uppercase tracking-widest text-sm">Proposal Received</p>
+        <p className="text-white/40 text-xs mt-2">We’ll be in touch shortly.</p>
+      </div>
+    );
+  }
+  return (
+    <form onSubmit={e => { e.preventDefault(); submit.mutate(form); }} className="space-y-4">
+      <div>
+        <label className="block text-white/50 text-xs uppercase tracking-widest mb-1">Name *</label>
+        <input required value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#c9a84c]/60 transition-colors" placeholder="Your full name" />
+      </div>
+      <div>
+        <label className="block text-white/50 text-xs uppercase tracking-widest mb-1">Company Name *</label>
+        <input required value={form.companyName} onChange={e => setForm(f => ({ ...f, companyName: e.target.value }))}
+          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#c9a84c]/60 transition-colors" placeholder="Your company" />
+      </div>
+      <div>
+        <label className="block text-white/50 text-xs uppercase tracking-widest mb-1">Email Address *</label>
+        <input required type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#c9a84c]/60 transition-colors" placeholder="you@company.com" />
+      </div>
+      <div>
+        <label className="block text-white/50 text-xs uppercase tracking-widest mb-1">Phone Number *</label>
+        <input required value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
+          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#c9a84c]/60 transition-colors" placeholder="+1 (555) 000-0000" />
+      </div>
+      {submit.error && <p className="text-red-400 text-xs">{submit.error.message}</p>}
+      <button type="submit" disabled={submit.isPending}
+        className="w-full py-3 bg-[#c9a84c] hover:bg-[#e0be6e] text-black font-display text-xs uppercase tracking-[0.2em] rounded-lg transition-colors disabled:opacity-50">
+        {submit.isPending ? "Submitting…" : "Submit Proposal"}
+      </button>
+    </form>
   );
 }

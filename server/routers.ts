@@ -24,6 +24,7 @@ import {
   getSubscriberStats,
   deactivateSubscriber,
   reactivateSubscriber,
+  hardDeleteSubscriber,
   saveFilmInquiry,
   listAllFilmInquiries,
   getFilmInquiryStats,
@@ -41,9 +42,14 @@ import {
   listMediaKitAssets,
   createMediaKitAsset,
   deleteMediaKitAsset,
+  getNavSettings,
+  bulkUpdateNavSettings,
+  saveBusinessProposal,
+  listAllBusinessProposals,
+  deleteBusinessProposal,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
-import { sendContactNotification, sendFilmInquiryNotification } from "./email";
+import { sendContactNotification, sendFilmInquiryNotification, sendBusinessProposalNotification } from "./email";
 
 export const appRouter = router({
   system: systemRouter,
@@ -256,6 +262,14 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await reactivateSubscriber(input.id);
+        return { success: true };
+      }),
+
+    adminDelete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+        await hardDeleteSubscriber(input.id);
         return { success: true };
       }),
   }),
@@ -530,6 +544,51 @@ export const appRouter = router({
       if (ctx.user.role !== 'admin') throw new Error('Forbidden');
       return deleteMediaKitAsset(input.id);
     }),
+  }),
+
+  // ── Business Proposals ──────────────────────────────────────────────────────────────
+  businessProposal: router({
+    submit: publicProcedure
+      .input(z.object({
+        name: z.string().min(1, "Name is required"),
+        companyName: z.string().min(1, "Company name is required"),
+        email: z.string().email("Valid email required"),
+        phone: z.string().min(1, "Phone number is required"),
+      }))
+      .mutation(async ({ input }) => {
+        await saveBusinessProposal(input);
+        await sendBusinessProposalNotification(input);
+        await notifyOwner({
+          title: `New Business Proposal: ${input.name} \u2014 ${input.companyName}`,
+          content: `From: ${input.email}\nPhone: ${input.phone}\nCompany: ${input.companyName}`,
+        });
+        return { success: true };
+      }),
+
+    adminList: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return listAllBusinessProposals();
+    }),
+
+    adminDelete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+        await deleteBusinessProposal(input.id);
+        return { success: true };
+      }),
+  }),
+  navSettings: router({
+    getAll: publicProcedure.query(async () => {
+      return getNavSettings();
+    }),
+    update: protectedProcedure
+      .input(z.array(z.object({ navKey: z.string(), label: z.string(), visible: z.boolean() })))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+        await bulkUpdateNavSettings(input);
+        return { success: true };
+      }),
   }),
 });
 export type AppRouter = typeof appRouter;

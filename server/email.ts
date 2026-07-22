@@ -230,3 +230,43 @@ export async function sendSpeakingNotification(p: SpeakingEmailPayload): Promise
     return false;
   }
 }
+// ─── Business Proposal Notification ─────────────────────────────────────────
+interface BusinessProposalEmailPayload {
+  name: string;
+  companyName: string;
+  email: string;
+  phone: string;
+}
+export async function sendBusinessProposalNotification(p: BusinessProposalEmailPayload): Promise<boolean> {
+  const resend = getResend();
+  if (!resend) { console.warn("[Email] Resend not configured — skipping business proposal notification"); return false; }
+  const body = `
+    <h2 style="margin:0 0 20px;font-size:20px;color:#f5f0e8;letter-spacing:0.06em;">New Business Proposal</h2>
+    <table width="100%" cellpadding="0" cellspacing="0">
+      ${row("Name", safeText(p.name))}
+      ${row("Company", safeText(p.companyName))}
+      ${row("Email", '<a href="mailto:' + p.email + '" style="color:#d4a843;text-decoration:none;">' + safeText(p.email) + '</a>')}
+      ${row("Phone", safeText(p.phone))}
+    </table>
+    <div style="margin-top:24px;">
+      <a href="mailto:${p.email}?subject=Re:%20Business%20Proposal%20from%20${encodeURIComponent(p.companyName)}"
+         style="display:inline-block;padding:10px 24px;background:#611e1e;color:#fff;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;">
+        Reply to ${safeText(p.name)}
+      </a>
+    </div>`;
+  try {
+    const { error } = await resend.emails.send({
+      from: FROM,
+      to: "Les@LesLaMotte.com",
+      replyTo: p.email,
+      subject: `[Business Proposal] ${p.name} — ${p.companyName}`,
+      html: htmlWrapper("New Business Proposal", body),
+    });
+    if (error) { console.error("[Email] Resend business proposal error:", error); return false; }
+    console.log("[Email] Business proposal notification sent to Les@LesLaMotte.com");
+    return true;
+  } catch (err) {
+    console.error("[Email] Failed to send business proposal notification:", err);
+    return false;
+  }
+}
