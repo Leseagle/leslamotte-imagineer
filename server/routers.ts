@@ -54,6 +54,7 @@ import {
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { sendContactNotification, sendFilmInquiryNotification, sendBusinessProposalNotification } from "./email";
+import { getEmailPreview, getAllEmailPreviews, type EmailPreviewKey } from "./emailPreview";
 
 export const appRouter = router({
   system: systemRouter,
@@ -660,6 +661,19 @@ export const appRouter = router({
         const PRIVATE_TOKEN = process.env.PRIVATE_CONTACTS_TOKEN || 'les-private-xk9m-2026';
         if (input.token !== PRIVATE_TOKEN) throw new Error('Invalid token');
         return listPrivateContacts();
+      }),
+  }),
+  // ── Email Previews (admin only) ────────────────────────────────────────────
+  emailPreview: router({
+    getAll: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return getAllEmailPreviews();
+    }),
+    getOne: protectedProcedure
+      .input(z.object({ key: z.string() }))
+      .query(async ({ ctx, input }) => {
+        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+        return getEmailPreview(input.key as EmailPreviewKey);
       }),
   }),
 });

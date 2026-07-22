@@ -1,8 +1,21 @@
+import { useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import {
   Mail, Mic2, ShoppingBag, Newspaper, Briefcase, Lock,
-  ArrowRight, CheckCircle2, AlertCircle, Info,
+  ArrowRight, CheckCircle2, AlertCircle, Info, Eye, X,
+  Monitor, Smartphone, Copy, Check,
 } from "lucide-react";
+
+// ── Email preview key map ──────────────────────────────────────────────────
+const FORM_PREVIEW_KEYS: Record<string, string> = {
+  "Contact Form": "contact",
+  "Speaking Inquiry": "speaking",
+  "Newsletter Signup": "newsletter",
+  "Business Proposal / Media Kit": "business-proposal",
+  "Shop Checkout": "shop-order",
+  "Private Contacts (Admin Only)": "",   // no email
+};
 
 // ── Data ───────────────────────────────────────────────────────────────────
 const FORMS = [
@@ -28,6 +41,7 @@ const FORMS = [
       "Use this form for media requests, fan mail, general business inquiries, and anything that doesn't fit a specific category.",
     ],
     adminLink: null,
+    adminLinkLabel: "",
   },
   {
     icon: Mic2,
@@ -59,6 +73,7 @@ const FORMS = [
       "If the date or budget doesn't work, use the reply to suggest alternatives rather than declining outright.",
     ],
     adminLink: null,
+    adminLinkLabel: "",
   },
   {
     icon: Newspaper,
@@ -88,7 +103,7 @@ const FORMS = [
     icon: Briefcase,
     color: "#f59e0b",
     label: "Business Proposal / Media Kit",
-    path: "/media-kit",
+    path: "/proposals/pzpks2zcujnkljytrf9zl4hm",
     audience: "Business partners, publishers, licensing inquirers, media contacts",
     purpose:
       "Gated inquiry form on the Media Kit page. Intended for serious business contacts who want to explore partnerships, licensing, distribution, or media collaboration with Les.",
@@ -105,6 +120,7 @@ const FORMS = [
       "The form is intentionally brief — it's a door-opener, not a full RFP.",
       "After receiving a submission, review the Media Kit admin page for the full record and respond with a personalized follow-up.",
       "Consider this the highest-priority form — these are warm leads from people who sought out the Media Kit specifically.",
+      "Share the secret intake URL with prospects: leslamotte.com/proposals/pzpks2zcujnkljytrf9zl4hm",
     ],
     adminLink: "/admin/media-kit",
     adminLinkLabel: "View Proposals",
@@ -133,6 +149,7 @@ const FORMS = [
       "No separate notification email is currently sent to Les on each order — manage orders via the Stripe dashboard.",
     ],
     adminLink: null,
+    adminLinkLabel: "",
   },
   {
     icon: Lock,
@@ -177,23 +194,153 @@ function Tag({ children, color }: { children: React.ReactNode; color: string }) 
   );
 }
 
-function FieldRow({ name, required, note }: { name: string; required: boolean; note: string }) {
+// ── Email Preview Modal ────────────────────────────────────────────────────
+interface PreviewModalProps {
+  previewKey: string;
+  formLabel: string;
+  formColor: string;
+  onClose: () => void;
+}
+
+function EmailPreviewModal({ previewKey, formLabel, formColor, onClose }: PreviewModalProps) {
+  const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
+  const [copied, setCopied] = useState(false);
+
+  const { data, isLoading, error } = trpc.emailPreview.getOne.useQuery(
+    { key: previewKey },
+    { enabled: !!previewKey }
+  );
+
+  const copyHtml = () => {
+    if (data?.html) {
+      navigator.clipboard.writeText(data.html).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    }
+  };
+
   return (
-    <tr className="border-b border-white/[0.04]">
-      <td className="py-2 pr-4 text-white/80 text-sm font-mono whitespace-nowrap">{name}</td>
-      <td className="py-2 pr-4">
-        {required
-          ? <span className="text-red-400 text-xs font-display uppercase tracking-widest">Required</span>
-          : <span className="text-white/25 text-xs">Optional</span>}
-      </td>
-      <td className="py-2 text-white/40 text-sm">{note}</td>
-    </tr>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{ background: "rgba(0,0,0,0.85)" }}
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl overflow-hidden"
+        style={{ background: "#111", border: `1px solid ${formColor}30` }}
+        onClick={e => e.stopPropagation()}
+      >
+        {/* Modal header */}
+        <div
+          className="flex items-center justify-between px-5 py-4 shrink-0"
+          style={{ borderBottom: `1px solid ${formColor}20`, background: `${formColor}08` }}
+        >
+          <div>
+            <div className="text-xs font-display uppercase tracking-[0.2em] mb-0.5" style={{ color: formColor }}>
+              Email Preview
+            </div>
+            <h3 className="text-white font-display text-lg uppercase tracking-widest">{formLabel}</h3>
+          </div>
+          <div className="flex items-center gap-2">
+            {/* Viewport toggle */}
+            <div className="flex items-center gap-1 rounded-lg border border-white/10 p-1">
+              <button
+                onClick={() => setViewport("desktop")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs transition-all ${
+                  viewport === "desktop" ? "bg-white/10 text-white" : "text-white/40 hover:text-white/70"
+                }`}
+              >
+                <Monitor size={12} /> Desktop
+              </button>
+              <button
+                onClick={() => setViewport("mobile")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs transition-all ${
+                  viewport === "mobile" ? "bg-white/10 text-white" : "text-white/40 hover:text-white/70"
+                }`}
+              >
+                <Smartphone size={12} /> Mobile
+              </button>
+            </div>
+            {/* Copy HTML */}
+            <button
+              onClick={copyHtml}
+              disabled={!data}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-white/10 text-xs text-white/60 hover:text-white hover:border-white/20 transition-all disabled:opacity-30"
+            >
+              {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />}
+              {copied ? "Copied!" : "Copy HTML"}
+            </button>
+            <button
+              onClick={onClose}
+              className="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 text-white/50 hover:text-white hover:border-white/20 transition-all"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        </div>
+
+        {/* Email metadata strip */}
+        {data && (
+          <div className="flex flex-wrap gap-x-6 gap-y-1 px-5 py-3 shrink-0 bg-white/[0.02]" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+            <div className="flex items-center gap-2 text-xs">
+              <span className="text-white/30 font-display uppercase tracking-widest">From</span>
+              <span className="text-white/60 font-mono" dangerouslySetInnerHTML={{ __html: data.from }} />
+            </div>
+            <div className="flex items-center gap-2 text-xs">
+              <span className="text-white/30 font-display uppercase tracking-widest">To</span>
+              <span className="font-mono" style={{ color: formColor }}>{data.to}</span>
+            </div>
+            <div className="flex items-center gap-2 text-xs">
+              <span className="text-white/30 font-display uppercase tracking-widest">Subject</span>
+              <span className="text-white/70 font-mono">{data.subject}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Preview area */}
+        <div className="flex-1 overflow-auto bg-[#1a1a1a] flex items-start justify-center py-6 px-4">
+          {isLoading && (
+            <div className="flex items-center justify-center h-40">
+              <div className="text-white/30 text-sm animate-pulse font-display uppercase tracking-widest">Loading preview…</div>
+            </div>
+          )}
+          {error && (
+            <div className="flex items-center justify-center h-40">
+              <div className="text-red-400 text-sm">Failed to load preview. Please try again.</div>
+            </div>
+          )}
+          {data && (
+            <div
+              className="transition-all duration-300"
+              style={{ width: viewport === "desktop" ? "100%" : "375px", maxWidth: "100%" }}
+            >
+              <iframe
+                srcDoc={data.html}
+                title={`Email preview: ${formLabel}`}
+                className="w-full rounded-xl border border-white/10"
+                style={{ height: "600px", background: "#0f0c09" }}
+                sandbox="allow-same-origin"
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Sample data notice */}
+        <div className="px-5 py-3 shrink-0 bg-white/[0.01]" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+          <p className="text-white/25 text-xs text-center">
+            Rendered with sample data — the actual email will contain the real submission details.
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }
 
 // ── Main Page ──────────────────────────────────────────────────────────────
 export default function FormsGuidePage() {
   const { user, loading } = useAuth();
+  const [previewForm, setPreviewForm] = useState<{ key: string; label: string; color: string } | null>(null);
 
   if (loading) {
     return (
@@ -226,8 +373,8 @@ export default function FormsGuidePage() {
           <h1 className="text-white font-display text-4xl uppercase tracking-widest mb-3">Forms Guide</h1>
           <p className="text-white/50 text-base leading-relaxed max-w-2xl">
             A complete reference for every contact form on the site — who it's for, what it collects,
-            where submissions go, and how to respond. All forms send email notifications to{" "}
-            <span className="text-[#c9a84c] font-mono">Les@LesLaMotte.com</span>.
+            where submissions go, and how to respond. Click{" "}
+            <span className="text-[#c9a84c]">Preview Email</span> on any card to see the exact email that gets sent.
           </p>
         </div>
 
@@ -253,6 +400,7 @@ export default function FormsGuidePage() {
           {FORMS.map((form) => {
             const Icon = form.icon;
             const anchor = `form-${form.label.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")}`;
+            const previewKey = FORM_PREVIEW_KEYS[form.label] ?? "";
             return (
               <section
                 key={form.label}
@@ -290,6 +438,22 @@ export default function FormsGuidePage() {
                       )}
                     </div>
                   </div>
+                  {/* Preview email button */}
+                  {previewKey && (
+                    <button
+                      onClick={() => setPreviewForm({ key: previewKey, label: form.label, color: form.color })}
+                      className="flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-display uppercase tracking-widest transition-all shrink-0"
+                      style={{
+                        borderColor: `${form.color}40`,
+                        color: form.color,
+                        background: `${form.color}10`,
+                      }}
+                      onMouseEnter={e => (e.currentTarget.style.background = `${form.color}20`)}
+                      onMouseLeave={e => (e.currentTarget.style.background = `${form.color}10`)}
+                    >
+                      <Eye size={13} /> Preview Email
+                    </button>
+                  )}
                 </div>
 
                 <div className="px-6 py-6 space-y-6 bg-white/[0.01]">
@@ -324,7 +488,7 @@ export default function FormsGuidePage() {
                             <th className="px-4 py-2 text-left text-xs font-display uppercase tracking-widest text-white/30">Notes</th>
                           </tr>
                         </thead>
-                        <tbody className="px-4">
+                        <tbody>
                           {form.fields.map((field) => (
                             <tr key={field.name} className="border-b border-white/[0.04] last:border-0">
                               <td className="px-4 py-2 text-white/80 text-sm font-mono whitespace-nowrap">{field.name}</td>
@@ -392,6 +556,16 @@ export default function FormsGuidePage() {
         </div>
 
       </div>
+
+      {/* ── Email Preview Modal ─────────────────────────────────────────────── */}
+      {previewForm && (
+        <EmailPreviewModal
+          previewKey={previewForm.key}
+          formLabel={previewForm.label}
+          formColor={previewForm.color}
+          onClose={() => setPreviewForm(null)}
+        />
+      )}
     </div>
   );
 }
