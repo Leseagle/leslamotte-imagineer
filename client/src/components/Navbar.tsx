@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Shield, ChevronDown, Mail, BookOpen, Users, ImageIcon, Settings, Lock } from "lucide-react";
+import { Menu, X, Shield, ChevronDown, Mail, BookOpen, Users, ImageIcon, Settings, Lock, Info } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useNavVisibility } from "@/hooks/useNavVisibility";
 
@@ -173,6 +173,17 @@ export default function Navbar() {
                     <Lock size={13} /> Private Contacts
                   </Link>
                   <div style={{ borderTop: "1px solid var(--color-border)", margin: "4px 0" }} />
+                  <Link
+                    href="/admin/forms-guide"
+                    onClick={() => setAdminOpen(false)}
+                    className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
+                    style={{
+                      color: location === "/admin/forms-guide" ? "var(--color-gold)" : "var(--color-foreground)",
+                      background: location === "/admin/forms-guide" ? "rgba(212,168,67,0.08)" : "transparent",
+                    }}
+                  >
+                    <Info size={13} /> Forms Guide
+                  </Link>
                   <Link
                     href="/admin/nav-settings"
                     onClick={() => setAdminOpen(false)}

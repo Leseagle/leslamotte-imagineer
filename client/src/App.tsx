@@ -25,6 +25,7 @@ import Film from "./pages/Film";
 import ContactTrackerPage from "./pages/admin/ContactTracker";
 import MediaKitPage from "./pages/MediaKit";
 import AdminMediaKit from "./pages/admin/MediaKit";
+import FormsGuide from "./pages/admin/FormsGuide";
 import MusicStore from "./pages/MusicStore";
 import RadioPage from "./pages/Radio";
 import Shop from "./pages/Shop";
@@ -63,6 +64,7 @@ function Router() {
         <Route path="/admin/contact-tracker" component={ContactTrackerPage} />
         <Route path="/media-kit" component={MediaKitPage} />
         <Route path="/admin/media-kit" component={AdminMediaKit} />
+        <Route path="/admin/forms-guide" component={FormsGuide} />
         <Route path="/order-success"    component={OrderSuccess} />
         <Route path="/proposals/pzpks2zcujnkljytrf9zl4hm" component={BusinessProposals} />
         <Route path="/admin/nav-settings" component={NavSettingsPage} />

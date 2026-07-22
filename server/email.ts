@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 
-const RECIPIENT = "les@leslamotte.com";
+const RECIPIENT = "Les@LesLaMotte.com";
 const FROM = "Les LaMotte Site <notifications@leslamotte.com>";
 
 function getResend(): Resend | null {
@@ -257,7 +257,7 @@ export async function sendBusinessProposalNotification(p: BusinessProposalEmailP
   try {
     const { error } = await resend.emails.send({
       from: FROM,
-      to: "Les@LesLaMotte.com",
+      to: RECIPIENT,
       replyTo: p.email,
       subject: `[Business Proposal] ${p.name} — ${p.companyName}`,
       html: htmlWrapper("New Business Proposal", body),
