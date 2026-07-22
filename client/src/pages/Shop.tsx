@@ -329,12 +329,15 @@ export default function Shop() {
             <p className="font-sans text-base mb-6 max-w-lg mx-auto" style={{ color: "var(--color-muted)" }}>
               Subscribe to the Imagineer newsletter to be the first to know when new products launch, go back in stock, or when exclusive deals are available.
             </p>
-            <Link
-              href="/#newsletter"
+            <button
+              onClick={() => {
+                const footer = document.querySelector('footer');
+                if (footer) footer.scrollIntoView({ behavior: 'smooth' });
+              }}
               className="btn-outline-gold px-8 py-3"
             >
               Subscribe to Newsletter
-            </Link>
+            </button>
           </div>
         </section>
       </RevealSection>

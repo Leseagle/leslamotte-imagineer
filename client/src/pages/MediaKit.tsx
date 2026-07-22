@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { trpc } from "@/lib/trpc";
 import { Download, FileText, Image, User, Newspaper, Package, ExternalLink } from "lucide-react";
 import ShareButton from "@/components/ShareButton";
+import { Link } from "wouter";
 
 type Category = "all" | "headshot" | "logo" | "bio" | "press-release" | "other";
 
@@ -174,7 +175,7 @@ export default function MediaKitPage() {
       <section className="px-6 pb-10 text-center">
         <p className="text-white/30 text-sm max-w-md mx-auto">
           Need additional assets or have questions about usage rights?{" "}
-          <a href="/contact" className="text-[#c9a84c] hover:underline">Contact us</a>.
+          <Link href="/contact" className="text-[#c9a84c] hover:underline">Contact us</Link>.
         </p>
       </section>
 

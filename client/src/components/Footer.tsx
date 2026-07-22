@@ -1,6 +1,7 @@
 import NewsletterSignup from "./NewsletterSignup";
 import { MapPin, Mail } from "lucide-react";
 import { useNavVisibility } from "@/hooks/useNavVisibility";
+import { Link } from "wouter";
 
 const FOOTER_LINKS = [
   { label: "Home",           href: "/",           navKey: "home" },
@@ -18,22 +19,19 @@ const FOOTER_LINKS = [
   { label: "Members",        href: "/members",     navKey: "members" },
 ];
 
-function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
-  e.preventDefault();
-  window.history.pushState({}, "", href);
-  window.dispatchEvent(new PopStateEvent("popstate"));
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
 export default function Footer({ hideNewsletter = false }: { hideNewsletter?: boolean } = {}) {
   const { isVisible } = useNavVisibility();
   const visibleLinks = FOOTER_LINKS.filter(link => isVisible(link.navKey));
+
+  function scrollTop() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   return (
     <footer
       className="border-t"
       style={{
-        background: "oklch(0.04 0.003 60)",
+        background: "#080706",
         borderColor: "var(--color-border)",
       }}
     >
@@ -67,14 +65,14 @@ export default function Footer({ hideNewsletter = false }: { hideNewsletter?: bo
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Brand */}
           <div>
-            <a
+            <Link
               href="/"
-              onClick={(e) => handleNavClick(e, "/")}
+              onClick={scrollTop}
               className="block font-display text-2xl tracking-widest mb-1 hover:opacity-80 transition-opacity"
               style={{ color: "var(--color-foreground)" }}
             >
               LES LAMOTTE
-            </a>
+            </Link>
             <div
               className="font-serif italic text-base mb-4"
               style={{ color: "var(--color-gold)" }}
@@ -102,14 +100,16 @@ export default function Footer({ hideNewsletter = false }: { hideNewsletter?: bo
             <ul className="grid grid-cols-2 gap-y-2 gap-x-4">
               {visibleLinks.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className="font-sans text-sm transition-colors duration-200 hover:text-[oklch(0.82_0.1_75)] cursor-pointer"
+                    onClick={scrollTop}
+                    className="font-sans text-sm transition-colors duration-200 cursor-pointer"
                     style={{ color: "var(--color-muted-foreground)" }}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = "#d4a843"; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.color = "var(--color-muted-foreground)"; }}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -131,7 +131,9 @@ export default function Footer({ hideNewsletter = false }: { hideNewsletter?: bo
                 <Mail size={13} style={{ color: "var(--color-gold)", flexShrink: 0 }} />
                 <a
                   href="mailto:les@leslamotte.com"
-                  className="hover:text-[oklch(0.82_0.1_75)] transition-colors"
+                  className="transition-colors"
+                  onMouseEnter={(e) => { e.currentTarget.style.color = "#d4a843"; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.color = "inherit"; }}
                 >
                   les@leslamotte.com
                 </a>
@@ -144,7 +146,9 @@ export default function Footer({ hideNewsletter = false }: { hideNewsletter?: bo
                   href="https://www.leslamotte.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[oklch(0.82_0.1_75)] transition-colors"
+                  className="transition-colors"
+                  onMouseEnter={(e) => { e.currentTarget.style.color = "#d4a843"; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.color = "inherit"; }}
                 >
                   leslamotte.com
                 </a>
@@ -175,23 +179,27 @@ export default function Footer({ hideNewsletter = false }: { hideNewsletter?: bo
             © {new Date().getFullYear()} Les LaMotte · Imagineer. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-4 justify-center sm:justify-end">
-            <a
+            <Link
               href="/privacy"
-              onClick={(e) => handleNavClick(e, "/privacy")}
-              className="font-sans text-xs hover:text-[oklch(0.82_0.1_75)] transition-colors cursor-pointer"
+              onClick={scrollTop}
+              className="font-sans text-xs transition-colors cursor-pointer"
               style={{ color: "var(--color-muted-foreground)" }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = "#d4a843"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--color-muted-foreground)"; }}
             >
               Privacy Policy
-            </a>
+            </Link>
             <span style={{ color: "var(--color-border)" }}>|</span>
-            <a
+            <Link
               href="/terms"
-              onClick={(e) => handleNavClick(e, "/terms")}
-              className="font-sans text-xs hover:text-[oklch(0.82_0.1_75)] transition-colors cursor-pointer"
+              onClick={scrollTop}
+              className="font-sans text-xs transition-colors cursor-pointer"
               style={{ color: "var(--color-muted-foreground)" }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = "#d4a843"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--color-muted-foreground)"; }}
             >
               Terms of Service
-            </a>
+            </Link>
             <span style={{ color: "var(--color-border)" }}>|</span>
             <p
               className="font-sans text-xs"

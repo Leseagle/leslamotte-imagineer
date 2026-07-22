@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Shield, ChevronDown, Mail, BookOpen, Users, ImageIcon, Settings, Lock, Info } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -47,14 +47,32 @@ export default function Navbar() {
   // Close menu on route change
   useEffect(() => { setMenuOpen(false); }, [location]);
 
+  // Handler to close mobile menu and scroll to top
+  const handleNavClick = useCallback(() => {
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
   return (
     <nav className={`navbar ${scrolled ? "navbar-solid" : "navbar-transparent"}`}>
       <div className="container flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group shrink-0">
+        <Link href="/" onClick={handleNavClick} className="flex items-center gap-3 group shrink-0">
           <div
-            className="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300 group-hover:shadow-[0_0_16px_oklch(0.82_0.1_75/0.5)]"
-            style={{ borderColor: "var(--color-gold)" }}
+            className="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300"
+            style={{ borderColor: "var(--color-gold)", boxShadow: "none" }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 16px rgba(212,168,67,0.5)"; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.boxShadow = "none"; }}
           >
             {/* Vitruvian Man SVG logo */}
             <svg
@@ -63,15 +81,13 @@ export default function Navbar() {
               xmlns="http://www.w3.org/2000/svg"
               className="w-7 h-7"
             >
-              {/* Simplified Vitruvian-style figure */}
-              <circle cx="20" cy="8" r="3" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2" fill="none"/>
-              <line x1="20" y1="11" x2="20" y2="26" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
-              <line x1="11" y1="16" x2="29" y2="16" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
-              <line x1="20" y1="26" x2="13" y2="36" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
-              <line x1="20" y1="26" x2="27" y2="36" stroke="oklch(0.82 0.1 75)" strokeWidth="1.2"/>
-              {/* Diagonal arms */}
-              <line x1="11" y1="14" x2="20" y2="18" stroke="oklch(0.82 0.1 75)" strokeWidth="0.8" opacity="0.5"/>
-              <line x1="29" y1="14" x2="20" y2="18" stroke="oklch(0.82 0.1 75)" strokeWidth="0.8" opacity="0.5"/>
+              <circle cx="20" cy="8" r="3" stroke="#d4a843" strokeWidth="1.2" fill="none"/>
+              <line x1="20" y1="11" x2="20" y2="26" stroke="#d4a843" strokeWidth="1.2"/>
+              <line x1="11" y1="16" x2="29" y2="16" stroke="#d4a843" strokeWidth="1.2"/>
+              <line x1="20" y1="26" x2="13" y2="36" stroke="#d4a843" strokeWidth="1.2"/>
+              <line x1="20" y1="26" x2="27" y2="36" stroke="#d4a843" strokeWidth="1.2"/>
+              <line x1="11" y1="14" x2="20" y2="18" stroke="#d4a843" strokeWidth="0.8" opacity="0.5"/>
+              <line x1="29" y1="14" x2="20" y2="18" stroke="#d4a843" strokeWidth="0.8" opacity="0.5"/>
             </svg>
           </div>
           <div className="hidden sm:block">
@@ -96,13 +112,14 @@ export default function Navbar() {
             <li ref={adminRef} className="relative">
               <button
                 onClick={() => setAdminOpen((o) => !o)}
-                className={`
-                  relative px-3 py-1.5 rounded-md font-sans text-xs font-medium tracking-wide transition-all duration-200 flex items-center gap-1
-                  ${location.startsWith("/admin")
-                    ? "text-[oklch(0.82_0.1_75)] bg-[oklch(0.82_0.1_75/0.15)] font-semibold"
-                    : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)] hover:bg-[oklch(1_0_0/0.05)]"
-                  }
-                `}
+                className="relative px-3 py-1.5 rounded-md font-sans text-xs font-medium tracking-wide transition-all duration-200 flex items-center gap-1"
+                style={{
+                  color: location.startsWith("/admin") ? "#d4a843" : "#c4c0b8",
+                  background: location.startsWith("/admin") ? "rgba(212,168,67,0.15)" : "transparent",
+                  fontWeight: location.startsWith("/admin") ? 600 : 500,
+                }}
+                onMouseEnter={(e) => { if (!location.startsWith("/admin")) { e.currentTarget.style.color = "#f2f0ec"; e.currentTarget.style.background = "rgba(255,255,255,0.05)"; }}}
+                onMouseLeave={(e) => { if (!location.startsWith("/admin")) { e.currentTarget.style.color = "#c4c0b8"; e.currentTarget.style.background = "transparent"; }}}
               >
                 <Shield size={13} />
                 Admin
@@ -112,14 +129,14 @@ export default function Navbar() {
                 <div
                   className="absolute top-full left-0 mt-1 w-52 rounded border py-1 z-50"
                   style={{
-                    background: "oklch(0.09 0.005 60)",
+                    background: "#161410",
                     borderColor: "var(--color-border)",
                     boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
                   }}
                 >
                   <Link
                     href="/admin/subscribers"
-                    onClick={() => setAdminOpen(false)}
+                    onClick={() => { setAdminOpen(false); window.scrollTo({ top: 0 }); }}
                     className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
                     style={{
                       color: location === "/admin/subscribers" ? "var(--color-gold)" : "var(--color-foreground)",
@@ -130,7 +147,7 @@ export default function Navbar() {
                   </Link>
                   <Link
                     href="/admin/blog"
-                    onClick={() => setAdminOpen(false)}
+                    onClick={() => { setAdminOpen(false); window.scrollTo({ top: 0 }); }}
                     className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
                     style={{
                       color: location.startsWith("/admin/blog") ? "var(--color-gold)" : "var(--color-foreground)",
@@ -141,7 +158,7 @@ export default function Navbar() {
                   </Link>
                   <Link
                     href="/admin/contact-tracker"
-                    onClick={() => setAdminOpen(false)}
+                    onClick={() => { setAdminOpen(false); window.scrollTo({ top: 0 }); }}
                     className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
                     style={{
                       color: location === "/admin/contact-tracker" ? "var(--color-gold)" : "var(--color-foreground)",
@@ -152,7 +169,7 @@ export default function Navbar() {
                   </Link>
                   <Link
                     href="/admin/media-kit"
-                    onClick={() => setAdminOpen(false)}
+                    onClick={() => { setAdminOpen(false); window.scrollTo({ top: 0 }); }}
                     className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
                     style={{
                       color: location === "/admin/media-kit" ? "var(--color-gold)" : "var(--color-foreground)",
@@ -163,7 +180,7 @@ export default function Navbar() {
                   </Link>
                   <Link
                     href="/admin/private-contacts"
-                    onClick={() => setAdminOpen(false)}
+                    onClick={() => { setAdminOpen(false); window.scrollTo({ top: 0 }); }}
                     className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
                     style={{
                       color: location === "/admin/private-contacts" ? "var(--color-gold)" : "var(--color-foreground)",
@@ -175,7 +192,7 @@ export default function Navbar() {
                   <div style={{ borderTop: "1px solid var(--color-border)", margin: "4px 0" }} />
                   <Link
                     href="/admin/forms-guide"
-                    onClick={() => setAdminOpen(false)}
+                    onClick={() => { setAdminOpen(false); window.scrollTo({ top: 0 }); }}
                     className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
                     style={{
                       color: location === "/admin/forms-guide" ? "var(--color-gold)" : "var(--color-foreground)",
@@ -186,7 +203,7 @@ export default function Navbar() {
                   </Link>
                   <Link
                     href="/admin/nav-settings"
-                    onClick={() => setAdminOpen(false)}
+                    onClick={() => { setAdminOpen(false); window.scrollTo({ top: 0 }); }}
                     className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
                     style={{
                       color: location === "/admin/nav-settings" ? "var(--color-gold)" : "var(--color-foreground)",
@@ -205,13 +222,15 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`
-                    relative px-3 py-1.5 rounded-md font-sans text-xs font-medium tracking-wide transition-all duration-200
-                    ${isActive
-                      ? "text-[oklch(0.82_0.1_75)] bg-[oklch(0.82_0.1_75/0.15)] font-semibold"
-                      : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)] hover:bg-[oklch(1_0_0/0.05)]"
-                    }
-                  `}
+                  onClick={() => window.scrollTo({ top: 0 })}
+                  className="relative px-3 py-1.5 rounded-md font-sans text-xs font-medium tracking-wide transition-all duration-200 block"
+                  style={{
+                    color: isActive ? "#d4a843" : "#c4c0b8",
+                    background: isActive ? "rgba(212,168,67,0.15)" : "transparent",
+                    fontWeight: isActive ? 600 : 500,
+                  }}
+                  onMouseEnter={(e) => { if (!isActive) { e.currentTarget.style.color = "#f2f0ec"; e.currentTarget.style.background = "rgba(255,255,255,0.05)"; }}}
+                  onMouseLeave={(e) => { if (!isActive) { e.currentTarget.style.color = "#c4c0b8"; e.currentTarget.style.background = "transparent"; }}}
                 >
                   {link.label}
                 </Link>
@@ -234,10 +253,11 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {menuOpen && (
         <div
-          className="xl:hidden border-t"
+          className="xl:hidden border-t fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto"
           style={{
-            background: "oklch(0.06 0.004 60 / 0.98)",
+            background: "rgba(14, 13, 11, 0.98)",
             borderColor: "var(--color-border)",
+            WebkitBackdropFilter: "blur(12px)",
             backdropFilter: "blur(12px)",
           }}
         >
@@ -246,13 +266,12 @@ export default function Navbar() {
               <li>
                 <Link
                   href="/admin/subscribers"
-                  className={`
-                    flex items-center gap-2 px-3 py-3 font-sans text-sm font-medium tracking-wide rounded transition-colors
-                    ${location === "/admin/subscribers"
-                      ? "text-[oklch(0.82_0.1_75)] bg-[oklch(0.82_0.1_75/0.08)]"
-                      : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)] hover:bg-[oklch(1_0_0/0.04)]"
-                    }
-                  `}
+                  onClick={handleNavClick}
+                  className="flex items-center gap-2 px-3 py-3 font-sans text-sm font-medium tracking-wide rounded transition-colors"
+                  style={{
+                    color: location === "/admin/subscribers" ? "#d4a843" : "#c4c0b8",
+                    background: location === "/admin/subscribers" ? "rgba(212,168,67,0.08)" : "transparent",
+                  }}
                 >
                   <Shield size={14} /> Admin
                 </Link>
@@ -264,13 +283,12 @@ export default function Navbar() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`
-                      block px-3 py-3 font-sans text-sm font-medium tracking-wide rounded transition-colors
-                      ${isActive
-                        ? "text-[oklch(0.82_0.1_75)] bg-[oklch(0.82_0.1_75/0.08)]"
-                        : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)] hover:bg-[oklch(1_0_0/0.04)]"
-                      }
-                    `}
+                    onClick={handleNavClick}
+                    className="block px-3 py-3 font-sans text-sm font-medium tracking-wide rounded transition-colors"
+                    style={{
+                      color: isActive ? "#d4a843" : "#c4c0b8",
+                      background: isActive ? "rgba(212,168,67,0.08)" : "transparent",
+                    }}
                   >
                     {link.label}
                   </Link>

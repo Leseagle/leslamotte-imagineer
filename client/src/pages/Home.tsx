@@ -600,13 +600,13 @@ export default function Home() {
                 <p>Al LaMotte, Idea &amp; Editor</p>
               </div>
               <div className="gold-line" />
-              <a
+              <Link
                 href="/film"
                 className="btn-outline-gold inline-flex"
                 aria-label="Watch On Grandpa's Shoulders film on the Film page"
               >
                 Watch the Film <ArrowRight size={18} />
-              </a>
+              </Link>
             </div>
 
             {/* Right — film image */}

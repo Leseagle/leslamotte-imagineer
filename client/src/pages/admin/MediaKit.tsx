@@ -95,7 +95,7 @@ export default function AdminMediaKit() {
             <span className="text-[#c9a84c]">Media Kit</span>
           </div>
           <h1 className="font-display text-2xl uppercase tracking-widest text-white">Media Kit Assets</h1>
-          <p className="text-white/40 text-sm mt-1">{assets.length} asset{assets.length !== 1 ? "s" : ""} · visible at <a href="/media-kit" className="text-[#c9a84c] hover:underline">/media-kit</a></p>
+          <p className="text-white/40 text-sm mt-1">{assets.length} asset{assets.length !== 1 ? "s" : ""} · visible at <Link href="/media-kit" className="text-[#c9a84c] hover:underline">/media-kit</Link></p>
         </div>
         <Button onClick={() => setModalOpen(true)} className="bg-[#c9a84c] hover:bg-[#e0be6e] text-black font-display tracking-widest uppercase text-xs gap-2">
           <Plus size={14} /> Add Asset

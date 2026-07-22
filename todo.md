@@ -598,3 +598,15 @@
 - [ ] Add delete button with confirmation dialog
 - [ ] Add CSV export
 - [ ] No public nav links anywhere on site
+
+## Mobile + Cross-Browser + Nav Link Fix (Round 111)
+- [x] Fix Footer links: replaced manual pushState with wouter <Link> for proper SPA navigation
+- [x] Fix Navbar mobile menu: added body scroll lock, full-screen overlay, explicit close on click + scroll to top
+- [x] Fix Home.tsx /film link: converted raw <a> to wouter <Link>
+- [x] Fix MediaKit.tsx /contact link: converted raw <a> to wouter <Link> + added import
+- [x] Fix admin/MediaKit.tsx /media-kit link: converted raw <a> to wouter <Link>
+- [x] Fix Shop.tsx /#newsletter link: converted broken hash route to button that scrolls to footer
+- [x] Cross-browser: replaced oklch in Tailwind arbitrary values with hex colors in Navbar.tsx
+- [x] Cross-browser: replaced oklch in Tailwind arbitrary values with hex colors in Footer.tsx
+- [x] Cross-browser: replaced oklch in SVG strokes with hex #d4a843 in Navbar logo
+- [x] Cross-browser: replaced oklch background in mobile menu with rgba() fallback
