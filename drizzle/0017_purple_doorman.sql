@@ -1,0 +1,20 @@
+CREATE TABLE `private_contacts` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`name` varchar(255),
+	`email` varchar(320),
+	`website` varchar(500),
+	`company` varchar(255),
+	`countryOfOrigin` varchar(255),
+	`content` text,
+	`contentOptions1` text,
+	`contentOptions2` text,
+	`whereIStand` text,
+	`myActionRequired` text,
+	`cost` varchar(255),
+	`lastContact` varchar(20),
+	`respondBy` varchar(20),
+	`dateEngaged` varchar(20),
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `private_contacts_id` PRIMARY KEY(`id`)
+);

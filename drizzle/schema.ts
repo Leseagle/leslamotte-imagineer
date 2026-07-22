@@ -153,3 +153,26 @@ export const businessProposals = mysqlTable("business_proposals", {
 });
 export type BusinessProposal = typeof businessProposals.$inferSelect;
 export type InsertBusinessProposal = typeof businessProposals.$inferInsert;
+
+// ── Private Contacts (token-gated, no public links) ──────────────────────────
+export const privateContacts = mysqlTable("private_contacts", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }),
+  email: varchar("email", { length: 320 }),
+  website: varchar("website", { length: 500 }),
+  company: varchar("company", { length: 255 }),
+  countryOfOrigin: varchar("countryOfOrigin", { length: 255 }),
+  content: text("content"),
+  contentOptions1: text("contentOptions1"),
+  contentOptions2: text("contentOptions2"),
+  whereIStand: text("whereIStand"),
+  myActionRequired: text("myActionRequired"),
+  cost: varchar("cost", { length: 255 }),
+  lastContact: varchar("lastContact", { length: 20 }),
+  respondBy: varchar("respondBy", { length: 20 }),
+  dateEngaged: varchar("dateEngaged", { length: 20 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type PrivateContact = typeof privateContacts.$inferSelect;
+export type InsertPrivateContact = typeof privateContacts.$inferInsert;

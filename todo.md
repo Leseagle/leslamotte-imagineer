@@ -588,3 +588,13 @@
 - [ ] Create useNavVisibility hook that fetches nav settings
 - [ ] Apply hook to Navbar to hide toggled-off links
 - [ ] Apply hook to all site-wide buttons/links that reference togglable pages (Home CTAs, Film page, Books page, etc.)
+
+## Private Contacts Database (Token-Gated)
+- [ ] Add private_contacts table to Drizzle schema
+- [ ] Generate and apply migration for private_contacts
+- [ ] Add tRPC CRUD procedures for private_contacts
+- [ ] Build private token-gated page at /private/contacts/[token]
+- [ ] Add add/edit modal with all 13 fields
+- [ ] Add delete button with confirmation dialog
+- [ ] Add CSV export
+- [ ] No public nav links anywhere on site

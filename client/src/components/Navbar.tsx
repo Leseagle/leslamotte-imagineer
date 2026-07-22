@@ -89,13 +89,13 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <ul className="hidden lg:flex items-center gap-1 flex-1 justify-center">
+        <ul className="hidden xl:flex items-center gap-0 flex-1 justify-center">
           {isAdmin && (
             <li ref={adminRef} className="relative">
               <button
                 onClick={() => setAdminOpen((o) => !o)}
                 className={`
-                  relative px-3 py-2 font-sans text-sm font-medium tracking-wide transition-colors duration-200 flex items-center gap-1.5
+                  relative px-2 py-1.5 font-sans text-xs font-medium tracking-wide transition-colors duration-200 flex items-center gap-1
                   ${location.startsWith("/admin")
                     ? "text-[oklch(0.82_0.1_75)]"
                     : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)]"
@@ -106,8 +106,8 @@ export default function Navbar() {
                 Admin
                 <ChevronDown size={11} className={`transition-transform ${adminOpen ? "rotate-180" : ""}`} />
                 {location.startsWith("/admin") && (
-                  <span
-                    className="absolute bottom-0 left-3 right-3 h-px"
+                    <span
+                      className="absolute bottom-0 left-2 right-2 h-px"
                     style={{ background: "var(--color-gold)" }}
                   />
                 )}
@@ -198,7 +198,7 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   className={`
-                    relative px-3 py-2 font-sans text-sm font-medium tracking-wide transition-colors duration-200
+                    relative px-2 py-1.5 font-sans text-xs font-medium tracking-wide transition-colors duration-200
                     ${isActive
                       ? "text-[oklch(0.82_0.1_75)]"
                       : "text-[oklch(0.75_0.005_75)] hover:text-[oklch(0.95_0.005_75)]"
@@ -208,7 +208,7 @@ export default function Navbar() {
                   {link.label}
                   {isActive && (
                     <span
-                      className="absolute bottom-0 left-3 right-3 h-px"
+                      className="absolute bottom-0 left-2 right-2 h-px"
                       style={{ background: "var(--color-gold)" }}
                     />
                   )}
@@ -220,7 +220,7 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
-          className="lg:hidden p-2 rounded transition-colors"
+          className="xl:hidden p-2 rounded transition-colors"
           style={{ color: "var(--color-foreground)" }}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
@@ -232,7 +232,7 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {menuOpen && (
         <div
-          className="lg:hidden border-t"
+          className="xl:hidden border-t"
           style={{
             background: "oklch(0.06 0.004 60 / 0.98)",
             borderColor: "var(--color-border)",

@@ -1,6 +1,6 @@
 import { eq, desc, count, and, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, contactTrackerNotes, mediaKitAssets, navSettings, businessProposals, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker, InsertContactTrackerNote, InsertMediaKitAsset, InsertBusinessProposal } from "../drizzle/schema";
+import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, contactTrackerNotes, mediaKitAssets, navSettings, businessProposals, privateContacts, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker, InsertContactTrackerNote, InsertMediaKitAsset, InsertBusinessProposal, InsertPrivateContact } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -503,4 +503,30 @@ export async function deleteBusinessProposal(id: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.delete(businessProposals).where(eq(businessProposals.id, id));
+}
+
+// ── Private Contacts ──────────────────────────────────────────────────────────
+export async function listPrivateContacts() {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return db.select().from(privateContacts).orderBy(privateContacts.createdAt);
+}
+
+export async function createPrivateContact(data: InsertPrivateContact) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const [result] = await db.insert(privateContacts).values(data);
+  return result;
+}
+
+export async function updatePrivateContact(id: number, data: Partial<InsertPrivateContact>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return db.update(privateContacts).set(data).where(eq(privateContacts.id, id));
+}
+
+export async function deletePrivateContact(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return db.delete(privateContacts).where(eq(privateContacts.id, id));
 }

@@ -47,6 +47,10 @@ import {
   saveBusinessProposal,
   listAllBusinessProposals,
   deleteBusinessProposal,
+  listPrivateContacts,
+  createPrivateContact,
+  updatePrivateContact,
+  deletePrivateContact,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { sendContactNotification, sendFilmInquiryNotification, sendBusinessProposalNotification } from "./email";
@@ -588,6 +592,74 @@ export const appRouter = router({
         if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         await bulkUpdateNavSettings(input);
         return { success: true };
+      }),
+  }),
+
+  // ── Private Contacts (admin + token-gated public) ─────────────────────────
+  privateContacts: router({
+    list: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+      return listPrivateContacts();
+    }),
+    create: protectedProcedure
+      .input(z.object({
+        name: z.string().optional(),
+        email: z.string().optional(),
+        website: z.string().optional(),
+        company: z.string().optional(),
+        countryOfOrigin: z.string().optional(),
+        content: z.string().optional(),
+        contentOptions1: z.string().optional(),
+        contentOptions2: z.string().optional(),
+        whereIStand: z.string().optional(),
+        myActionRequired: z.string().optional(),
+        cost: z.string().optional(),
+        lastContact: z.string().optional(),
+        respondBy: z.string().optional(),
+        dateEngaged: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+        await createPrivateContact(input);
+        return { success: true };
+      }),
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number(),
+        name: z.string().optional(),
+        email: z.string().optional(),
+        website: z.string().optional(),
+        company: z.string().optional(),
+        countryOfOrigin: z.string().optional(),
+        content: z.string().optional(),
+        contentOptions1: z.string().optional(),
+        contentOptions2: z.string().optional(),
+        whereIStand: z.string().optional(),
+        myActionRequired: z.string().optional(),
+        cost: z.string().optional(),
+        lastContact: z.string().optional(),
+        respondBy: z.string().optional(),
+        dateEngaged: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+        const { id, ...data } = input;
+        await updatePrivateContact(id, data);
+        return { success: true };
+      }),
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+        await deletePrivateContact(input.id);
+        return { success: true };
+      }),
+    listByToken: publicProcedure
+      .input(z.object({ token: z.string() }))
+      .query(async ({ input }) => {
+        const PRIVATE_TOKEN = process.env.PRIVATE_CONTACTS_TOKEN || 'les-private-xk9m-2026';
+        if (input.token !== PRIVATE_TOKEN) throw new Error('Invalid token');
+        return listPrivateContacts();
       }),
   }),
 });
