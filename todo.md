@@ -619,3 +619,8 @@
 - [x] Audit all pages for links/buttons pointing to togglable routes (books, speaking, music, portfolio, radio, film, media-kit, contact, members)
 - [x] Wire NavLink component into all affected pages: Home, Music, MusicStore, Portfolio, Radio, Shop, SolarTrek, Members, MediaKit, OrderSuccess, Privacy, Terms
 - [x] Created reusable NavLink component that wraps wouter Link and auto-hides when the target route is toggled off
+
+## Admin Nav Button Redesign (Round 114)
+- [x] Replace "Admin" text in navbar with an "X" icon
+- [x] When X is clicked, show email login prompt instead of immediate admin dropdown
+- [x] Only show admin dropdown after correct admin email is entered (session persists via sessionStorage)

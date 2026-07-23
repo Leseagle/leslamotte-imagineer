@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Shield, ChevronDown, Mail, BookOpen, Users, ImageIcon, Settings, Lock, Info } from "lucide-react";
+import { Menu, X, ChevronDown, Mail, BookOpen, Users, ImageIcon, Settings, Lock, Info } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useNavVisibility } from "@/hooks/useNavVisibility";
 
@@ -17,21 +17,33 @@ const NAV_LINKS = [
   { label: "Members",     href: "/members",  navKey: "members" },
 ];
 
+const ADMIN_EMAILS = ["les@leslamotte.com", "alamotte1956@gmail.com"];
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
+  const [adminUnlocked, setAdminUnlocked] = useState(() => {
+    return sessionStorage.getItem("admin_unlocked") === "true";
+  });
+  const [showEmailPrompt, setShowEmailPrompt] = useState(false);
+  const [emailInput, setEmailInput] = useState("");
+  const [emailError, setEmailError] = useState("");
   const [location] = useLocation();
   const { user } = useAuth();
   const isAdmin = user?.role === "admin";
   const { isVisible } = useNavVisibility();
   const adminRef = useRef<HTMLLIElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
 
   // Close admin dropdown on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (adminRef.current && !adminRef.current.contains(e.target as Node)) {
         setAdminOpen(false);
+        setShowEmailPrompt(false);
+        setEmailInput("");
+        setEmailError("");
       }
     };
     document.addEventListener("mousedown", handler);
@@ -62,6 +74,40 @@ export default function Navbar() {
     }
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
+
+  // Focus email input when prompt appears
+  useEffect(() => {
+    if (showEmailPrompt && emailInputRef.current) {
+      emailInputRef.current.focus();
+    }
+  }, [showEmailPrompt]);
+
+  const handleXClick = () => {
+    if (adminUnlocked) {
+      // Already unlocked, toggle dropdown
+      setAdminOpen((o) => !o);
+    } else {
+      // Show email prompt
+      setShowEmailPrompt(true);
+      setEmailError("");
+      setEmailInput("");
+    }
+  };
+
+  const handleEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const email = emailInput.trim().toLowerCase();
+    if (ADMIN_EMAILS.includes(email)) {
+      setAdminUnlocked(true);
+      sessionStorage.setItem("admin_unlocked", "true");
+      setShowEmailPrompt(false);
+      setEmailInput("");
+      setEmailError("");
+      setAdminOpen(true);
+    } else {
+      setEmailError("Access denied");
+    }
+  };
 
   return (
     <nav className={`navbar ${scrolled ? "navbar-solid" : "navbar-transparent"}`}>
@@ -111,21 +157,72 @@ export default function Navbar() {
           {isAdmin && (
             <li ref={adminRef} className="relative">
               <button
-                onClick={() => setAdminOpen((o) => !o)}
-                className="relative px-3 py-1.5 rounded-md font-sans text-xs font-medium tracking-wide transition-all duration-200 flex items-center gap-1"
+                onClick={handleXClick}
+                className="relative px-2 py-1.5 rounded-md font-sans text-xs font-bold tracking-wide transition-all duration-200 flex items-center gap-1"
                 style={{
-                  color: location.startsWith("/admin") ? "#d4a843" : "#c4c0b8",
-                  background: location.startsWith("/admin") ? "rgba(212,168,67,0.15)" : "transparent",
-                  fontWeight: location.startsWith("/admin") ? 600 : 500,
+                  color: (adminUnlocked && location.startsWith("/admin")) ? "#d4a843" : "#c4c0b8",
+                  background: (adminUnlocked && location.startsWith("/admin")) ? "rgba(212,168,67,0.15)" : "transparent",
+                  fontWeight: 700,
+                  fontSize: "0.8rem",
                 }}
-                onMouseEnter={(e) => { if (!location.startsWith("/admin")) { e.currentTarget.style.color = "#f2f0ec"; e.currentTarget.style.background = "rgba(255,255,255,0.05)"; }}}
-                onMouseLeave={(e) => { if (!location.startsWith("/admin")) { e.currentTarget.style.color = "#c4c0b8"; e.currentTarget.style.background = "transparent"; }}}
+                onMouseEnter={(e) => { if (!(adminUnlocked && location.startsWith("/admin"))) { e.currentTarget.style.color = "#f2f0ec"; e.currentTarget.style.background = "rgba(255,255,255,0.05)"; }}}
+                onMouseLeave={(e) => { if (!(adminUnlocked && location.startsWith("/admin"))) { e.currentTarget.style.color = "#c4c0b8"; e.currentTarget.style.background = "transparent"; }}}
+                aria-label="Admin access"
               >
-                <Shield size={13} />
-                Admin
-                <ChevronDown size={11} className={`transition-transform ${adminOpen ? "rotate-180" : ""}`} />
+                X
+                {adminUnlocked && <ChevronDown size={11} className={`transition-transform ${adminOpen ? "rotate-180" : ""}`} />}
               </button>
-              {adminOpen && (
+
+              {/* Email Prompt */}
+              {showEmailPrompt && !adminUnlocked && (
+                <div
+                  className="absolute top-full left-0 mt-1 w-64 rounded border p-4 z-50"
+                  style={{
+                    background: "#161410",
+                    borderColor: "var(--color-border)",
+                    boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
+                  }}
+                >
+                  <p className="font-sans text-xs mb-2" style={{ color: "var(--color-muted-foreground)" }}>
+                    Enter admin email to continue:
+                  </p>
+                  <form onSubmit={handleEmailSubmit}>
+                    <input
+                      ref={emailInputRef}
+                      type="email"
+                      value={emailInput}
+                      onChange={(e) => { setEmailInput(e.target.value); setEmailError(""); }}
+                      placeholder="admin@email.com"
+                      className="w-full px-3 py-2 rounded border font-sans text-sm mb-2"
+                      style={{
+                        background: "rgba(255,255,255,0.05)",
+                        borderColor: emailError ? "#ef4444" : "var(--color-border)",
+                        color: "var(--color-foreground)",
+                        outline: "none",
+                      }}
+                      onFocus={(e) => { e.currentTarget.style.borderColor = "#d4a843"; }}
+                      onBlur={(e) => { e.currentTarget.style.borderColor = emailError ? "#ef4444" : "var(--color-border)"; }}
+                    />
+                    {emailError && (
+                      <p className="font-sans text-xs mb-2" style={{ color: "#ef4444" }}>{emailError}</p>
+                    )}
+                    <button
+                      type="submit"
+                      className="w-full px-3 py-2 rounded font-sans text-xs font-semibold tracking-wider uppercase transition-all"
+                      style={{
+                        background: "rgba(212,168,67,0.15)",
+                        color: "#d4a843",
+                        border: "1px solid rgba(212,168,67,0.3)",
+                      }}
+                    >
+                      Unlock
+                    </button>
+                  </form>
+                </div>
+              )}
+
+              {/* Admin Dropdown */}
+              {adminOpen && adminUnlocked && (
                 <div
                   className="absolute top-full left-0 mt-1 w-52 rounded border py-1 z-50"
                   style={{
@@ -264,17 +361,75 @@ export default function Navbar() {
           <ul className="container py-4 flex flex-col gap-1">
             {isAdmin && (
               <li>
-                <Link
-                  href="/admin/subscribers"
-                  onClick={handleNavClick}
-                  className="flex items-center gap-2 px-3 py-3 font-sans text-sm font-medium tracking-wide rounded transition-colors"
+                <button
+                  onClick={() => {
+                    if (adminUnlocked) {
+                      handleNavClick();
+                      window.location.href = "/admin/subscribers";
+                    } else {
+                      setShowEmailPrompt(true);
+                    }
+                  }}
+                  className="flex items-center gap-2 px-3 py-3 font-sans text-sm font-bold tracking-wide rounded transition-colors w-full text-left"
                   style={{
-                    color: location === "/admin/subscribers" ? "#d4a843" : "#c4c0b8",
-                    background: location === "/admin/subscribers" ? "rgba(212,168,67,0.08)" : "transparent",
+                    color: (adminUnlocked && location.startsWith("/admin")) ? "#d4a843" : "#c4c0b8",
+                    background: (adminUnlocked && location.startsWith("/admin")) ? "rgba(212,168,67,0.08)" : "transparent",
                   }}
                 >
-                  <Shield size={14} /> Admin
-                </Link>
+                  X
+                </button>
+                {/* Mobile email prompt */}
+                {showEmailPrompt && !adminUnlocked && (
+                  <div className="px-3 py-3">
+                    <p className="font-sans text-xs mb-2" style={{ color: "var(--color-muted-foreground)" }}>
+                      Enter admin email:
+                    </p>
+                    <form onSubmit={(e) => {
+                      e.preventDefault();
+                      const email = emailInput.trim().toLowerCase();
+                      if (ADMIN_EMAILS.includes(email)) {
+                        setAdminUnlocked(true);
+                        sessionStorage.setItem("admin_unlocked", "true");
+                        setShowEmailPrompt(false);
+                        setEmailInput("");
+                        setEmailError("");
+                        handleNavClick();
+                        window.location.href = "/admin/subscribers";
+                      } else {
+                        setEmailError("Access denied");
+                      }
+                    }}>
+                      <input
+                        type="email"
+                        value={emailInput}
+                        onChange={(e) => { setEmailInput(e.target.value); setEmailError(""); }}
+                        placeholder="admin@email.com"
+                        className="w-full px-3 py-2 rounded border font-sans text-sm mb-2"
+                        style={{
+                          background: "rgba(255,255,255,0.05)",
+                          borderColor: emailError ? "#ef4444" : "var(--color-border)",
+                          color: "var(--color-foreground)",
+                          outline: "none",
+                        }}
+                        autoFocus
+                      />
+                      {emailError && (
+                        <p className="font-sans text-xs mb-2" style={{ color: "#ef4444" }}>{emailError}</p>
+                      )}
+                      <button
+                        type="submit"
+                        className="w-full px-3 py-2 rounded font-sans text-xs font-semibold tracking-wider uppercase"
+                        style={{
+                          background: "rgba(212,168,67,0.15)",
+                          color: "#d4a843",
+                          border: "1px solid rgba(212,168,67,0.3)",
+                        }}
+                      >
+                        Unlock
+                      </button>
+                    </form>
+                  </div>
+                )}
               </li>
             )}
             {NAV_LINKS.filter(link => isVisible(link.navKey)).map((link) => {
