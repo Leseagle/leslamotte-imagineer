@@ -105,8 +105,8 @@ export default function NewsletterPopup() {
       className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-4 sm:p-6"
       style={{
         background: "rgba(0,0,0,0.65)",
-        backdropFilter: "blur(4px)",
         WebkitBackdropFilter: "blur(4px)",
+        backdropFilter: "blur(4px)",
         opacity: visible ? 1 : 0,
         transition: "opacity 0.35s ease",
         pointerEvents: visible ? "auto" : "none",

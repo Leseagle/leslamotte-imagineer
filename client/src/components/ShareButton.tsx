@@ -49,9 +49,9 @@ export default function ShareButton({
           opacity: copied ? 1 : 0,
           transform: copied ? "translateX(0)" : "translateX(-6px)",
           pointerEvents: "none",
-          background: "oklch(0.82 0.1 75 / 0.15)",
-          color: "oklch(0.82 0.1 75)",
-          border: "1px solid oklch(0.82 0.1 75 / 0.4)",
+          background: "rgba(212,168,67,0.15)",
+          color: "#d4a843",
+          border: "1px solid rgba(212,168,67,0.4)",
           whiteSpace: "nowrap",
         }}
       >
@@ -80,7 +80,7 @@ export default function ShareButton({
             <div className="flex flex-col gap-1">
               <button
                 onClick={handleCopy}
-                className="flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors hover:text-[oklch(0.82_0.1_75)] text-left w-full"
+                className="flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors hover:text-[#d4a843] text-left w-full"
                 style={{ color: "var(--color-foreground)" }}
               >
                 {copied ? <Check size={15} /> : <Link size={15} />}

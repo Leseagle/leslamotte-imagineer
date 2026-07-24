@@ -144,9 +144,14 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
     overflow-x: hidden;
+    overscroll-behavior-y: none;
     /* Prevent content shift on scrollbar appear */
     scrollbar-gutter: stable;
+    /* iOS Safari: prevent tap highlight flash */
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* Custom scrollbar — Chrome/Edge only (Safari ignores gracefully) */

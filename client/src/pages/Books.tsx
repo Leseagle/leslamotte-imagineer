@@ -155,7 +155,7 @@ export default function Books() {
         className="pt-4 pb-2 text-center relative overflow-hidden"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.05) 0%, transparent 70%), oklch(0.07 0.004 60)",
+            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,67,0.05) 0%, transparent 70%), #121110",
           borderBottom: "1px solid var(--color-border)",
         }}
       >
@@ -186,7 +186,7 @@ export default function Books() {
               className="reveal grid grid-cols-1 lg:grid-cols-2 gap-12 items-center p-8 md:p-12 rounded-xl relative"
               style={{
                 background: "var(--color-card)",
-                border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+                border: "1px solid rgba(212,168,67,0.3)",
               }}
             >
               {/* Decorative corner accents */}
@@ -208,7 +208,7 @@ export default function Books() {
                     src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct-new_49786801.webp"
                     alt="Imagineer Your Future — 3D book render — Les LaMotte"
                     className="w-full rounded-lg shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]"
-                    style={{ border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}
+                    style={{ border: "1px solid rgba(212,168,67,0.3)" }}
                   />
                   <div
                     className="absolute inset-0 rounded-lg flex items-end justify-center pb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -231,8 +231,8 @@ export default function Books() {
                     className="font-sans text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest"
                     style={{
                       background: "var(--color-gold)",
-                      color: "oklch(0.06 0.004 60)",
-                      boxShadow: "0 0 12px oklch(0.82 0.1 75 / 0.5)",
+                      color: "#0e0d0b",
+                      boxShadow: "0 0 12px rgba(212,168,67,0.5)",
                     }}
                   >
                     ★ Bestseller
@@ -324,7 +324,7 @@ export default function Books() {
               className="flex items-center gap-2 rounded-full px-4 py-2.5 border transition-all duration-200"
               style={{
                 borderColor: searchQuery ? "var(--color-gold)" : "var(--color-border)",
-                background: "oklch(0.14 0.01 60 / 0.6)",
+                background: "rgba(35,31,27,0.6)",
                 maxWidth: "480px",
               }}
             >
@@ -364,7 +364,7 @@ export default function Books() {
                   className="font-sans text-xs px-3 py-1.5 rounded-full border transition-all duration-200"
                   style={{
                     borderColor: activeGenre === genre ? "var(--color-gold)" : "var(--color-border)",
-                    background: activeGenre === genre ? "oklch(0.82 0.1 75 / 0.15)" : "transparent",
+                    background: activeGenre === genre ? "rgba(212,168,67,0.15)" : "transparent",
                     color: activeGenre === genre ? "var(--color-gold)" : "var(--color-muted-foreground)",
                     fontWeight: activeGenre === genre ? 600 : 400,
                   }}
@@ -407,7 +407,7 @@ export default function Books() {
             {rest.map((book, i) => (
               <div
                 key={book.title}
-                className={`dark-card reveal delay-${Math.min((i + 1) * 100, 500)} group/card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_32px_oklch(0.82_0.1_75_/_0.18)]`}
+                className={`dark-card reveal delay-${Math.min((i + 1) * 100, 500)} group/card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(212,168,67,0.18)]`}
               >
                 {/* Book cover mini */}
                 <a
@@ -422,14 +422,14 @@ export default function Books() {
                       src={(book as any).coverImage}
                       alt={`${book.title} — cover`}
                       className="w-full h-56 object-contain transition-all duration-300 ease-out group-hover:scale-[1.06] group-hover:brightness-110"
-                      style={{ background: "oklch(0.1 0.004 60)" }}
+                      style={{ background: "#1a1816" }}
                     />
                   ) : (
                     <div
                       className="h-40 flex items-center justify-center"
                       style={{
                         background:
-                          "linear-gradient(135deg, oklch(0.1 0.004 60) 0%, oklch(0.13 0.007 60) 100%)",
+                          "linear-gradient(135deg, #1a1816 0%, #201e1a 100%)",
                       }}
                     >
                       <BookOpen size={36} style={{ color: "var(--color-gold-dim)" }} />
@@ -557,7 +557,7 @@ export default function Books() {
                     src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct-new_49786801.webp"
                     alt="Imagineer Your Future — 3D book render"
                     className="w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    style={{ height: "420px", objectFit: "contain", background: "oklch(0.1 0.004 60)" }}
+                    style={{ height: "420px", objectFit: "contain", background: "#1a1816" }}
                   />
                 </div>
                 <div
@@ -581,7 +581,7 @@ export default function Books() {
                     src="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/LesHollywoodTuxEyeF.remini-enhanced_d4f7145d.jpeg"
                     alt="Les LaMotte — author photo"
                     className="w-full object-contain group-hover:scale-105 transition-transform duration-500"
-                    style={{ height: "420px", background: "oklch(0.08 0.004 60)" }}
+                    style={{ height: "420px", background: "#141210" }}
                   />
                 </div>
                 <div
@@ -602,7 +602,7 @@ export default function Books() {
       <section
         className="py-16 reveal"
         style={{
-          background: "oklch(0.07 0.004 60)",
+          background: "#121110",
           borderTop: "1px solid var(--color-border)",
           borderBottom: "1px solid var(--color-border)",
         }}
@@ -612,8 +612,8 @@ export default function Books() {
             className="flex flex-col md:flex-row items-center gap-8 p-8 md:p-10 rounded-xl relative"
             style={{
               background: "var(--color-card)",
-              border: "1px solid oklch(0.82 0.1 75 / 0.3)",
-              boxShadow: "0 0 40px oklch(0.82 0.1 75 / 0.06)",
+              border: "1px solid rgba(212,168,67,0.3)",
+              boxShadow: "0 0 40px rgba(212,168,67,0.06)",
             }}
           >
             {/* Gold corner accents */}
@@ -626,8 +626,8 @@ export default function Books() {
             <div
               className="flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center"
               style={{
-                background: "oklch(0.82 0.1 75 / 0.1)",
-                border: "1px solid oklch(0.82 0.1 75 / 0.3)",
+                background: "rgba(212,168,67,0.1)",
+                border: "1px solid rgba(212,168,67,0.3)",
               }}
             >
               <Zap size={28} style={{ color: "var(--color-gold)" }} />
@@ -663,7 +663,7 @@ export default function Books() {
       <section
         className="py-16 text-center reveal"
         style={{
-          background: "oklch(0.07 0.004 60)",
+          background: "#121110",
           borderTop: "1px solid var(--color-border)",
         }}
       >
@@ -700,7 +700,7 @@ export default function Books() {
           <button
             onClick={() => setLightbox(null)}
             className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200"
-            style={{ background: "oklch(0.15 0.004 60)", border: "1px solid var(--color-border)", color: "var(--color-foreground)" }}
+            style={{ background: "#26231e", border: "1px solid var(--color-border)", color: "var(--color-foreground)" }}
             aria-label="Close lightbox"
           >
             <X size={20} />
@@ -710,7 +710,7 @@ export default function Books() {
             src={lightbox.src}
             alt={lightbox.alt}
             className="max-w-full max-h-[90vh] rounded-lg shadow-2xl"
-            style={{ border: "1px solid oklch(0.82 0.1 75 / 0.3)", objectFit: "contain" }}
+            style={{ border: "1px solid rgba(212,168,67,0.3)", objectFit: "contain" }}
             onClick={(e) => e.stopPropagation()}
           />
           {/* Caption */}
@@ -730,7 +730,7 @@ export default function Books() {
         className="fixed bottom-8 right-8 z-50 w-11 h-11 rounded-full flex items-center justify-center shadow-lg transition-all duration-300"
         style={{
           background: "var(--color-gold)",
-          color: "oklch(0.06 0.004 60)",
+          color: "#0e0d0b",
           opacity: showBackToTop ? 1 : 0,
           pointerEvents: showBackToTop ? "auto" : "none",
           transform: showBackToTop ? "translateY(0) scale(1)" : "translateY(16px) scale(0.85)",

@@ -40,7 +40,7 @@ export default function Contact() {
       <section
         className="py-20 text-center relative overflow-hidden"
         style={{
-          background: "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.05) 0%, transparent 70%), oklch(0.07 0.004 60)",
+          background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,67,0.05) 0%, transparent 70%), #121110",
           borderBottom: "1px solid var(--color-border)",
         }}
       >
@@ -81,13 +81,13 @@ export default function Contact() {
                   const Icon = item.icon;
                   return (
                     <div key={item.label} className="flex items-center gap-4 p-4 rounded-lg" style={{ background: "var(--color-card)", border: "1px solid var(--color-border)" }}>
-                      <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ background: "oklch(0.82 0.1 75 / 0.1)", border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ background: "rgba(212,168,67,0.1)", border: "1px solid rgba(212,168,67,0.3)" }}>
                         <Icon size={18} style={{ color: "var(--color-gold)" }} />
                       </div>
                       <div>
                         <div className="font-sans text-xs tracking-widest uppercase mb-0.5" style={{ color: "var(--color-muted-foreground)" }}>{item.label}</div>
                         {item.href ? (
-                          <a href={item.href} className="font-sans text-sm font-medium hover:text-[oklch(0.82_0.1_75)] transition-colors" style={{ color: "var(--color-foreground)" }}>{item.value}</a>
+                          <a href={item.href} className="font-sans text-sm font-medium hover:text-[#d4a843] transition-colors" style={{ color: "var(--color-foreground)" }}>{item.value}</a>
                         ) : (
                           <div className="font-sans text-sm font-medium" style={{ color: "var(--color-foreground)" }}>{item.value}</div>
                         )}
@@ -107,7 +107,7 @@ export default function Contact() {
               {submitted ? (
                 <div
                   className="h-full flex flex-col items-center justify-center text-center p-12 rounded-xl"
-                  style={{ background: "var(--color-card)", border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}
+                  style={{ background: "var(--color-card)", border: "1px solid rgba(212,168,67,0.3)" }}
                 >
                   <CheckCircle size={56} className="mb-4" style={{ color: "var(--color-gold)" }} />
                   <h3 className="font-display text-2xl mb-3" style={{ color: "var(--color-foreground)" }}>MESSAGE SENT!</h3>
@@ -182,7 +182,7 @@ export default function Contact() {
                   </button>
 
                   {submitContact.isError && (
-                    <p className="font-sans text-sm text-center" style={{ color: "oklch(0.65 0.15 25)" }}>
+                    <p className="font-sans text-sm text-center" style={{ color: "#d44a3a" }}>
                       Something went wrong. Please try again or email directly.
                     </p>
                   )}

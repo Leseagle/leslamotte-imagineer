@@ -109,13 +109,13 @@ export default function Shop() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            background: "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.38 0.12 10 / 0.5), transparent)",
+            background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(107,26,36,0.5), transparent)",
           }}
         />
         <div className="container relative z-10 text-center">
           <div
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-sans tracking-widest uppercase mb-6"
-            style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)", background: "oklch(0.82 0.1 75 / 0.08)" }}
+            style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)", background: "rgba(212,168,67,0.08)" }}
           >
             <ShoppingCart size={12} /> Specialty Shop
           </div>
@@ -153,13 +153,13 @@ export default function Shop() {
                   <div
                     className="md:col-span-2 min-h-72 flex flex-col items-center justify-center p-10 relative"
                     style={{
-                      background: "linear-gradient(135deg, oklch(0.38 0.12 10 / 0.25), oklch(0.12 0.008 60))",
+                      background: "linear-gradient(135deg, rgba(107,26,36,0.25), #1e1b17)",
                     }}
                   >
                     {/* Badge */}
                     <div
                       className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-sans font-medium"
-                      style={{ background: "var(--color-gold)", color: "oklch(0.06 0.004 60)" }}
+                      style={{ background: "var(--color-gold)", color: "#0e0d0b" }}
                     >
                       {product.badge}
                     </div>
@@ -167,7 +167,7 @@ export default function Shop() {
                     {/* Product Icon */}
                     <div
                       className="w-24 h-24 rounded-xl flex items-center justify-center mb-4 border-2 hover-scale"
-                      style={{ borderColor: "var(--color-gold)", background: "oklch(0.82 0.1 75 / 0.08)" }}
+                      style={{ borderColor: "var(--color-gold)", background: "rgba(212,168,67,0.08)" }}
                     >
                       <Package size={40} style={{ color: "var(--color-gold)" }} />
                     </div>
@@ -176,16 +176,16 @@ export default function Shop() {
                     </div>
                     <div className="flex items-center gap-1 mt-2">
                       {[1,2,3,4,5].map((s) => (
-                        <Star key={s} size={12} fill="oklch(0.82 0.1 75)" style={{ color: "var(--color-gold)" }} />
+                        <Star key={s} size={12} fill="#d4a843" style={{ color: "var(--color-gold)" }} />
                       ))}
                     </div>
                     {/* Status Badge */}
                     <div
                       className="mt-4 px-4 py-1.5 rounded-full text-xs font-sans font-semibold tracking-wide"
                       style={{
-                        background: product.status === "available" ? "oklch(0.5 0.15 150 / 0.2)" : "oklch(0.38 0.12 10 / 0.25)",
-                        color: product.status === "available" ? "oklch(0.7 0.15 150)" : "oklch(0.75 0.1 10)",
-                        border: `1px solid ${product.status === "available" ? "oklch(0.5 0.15 150 / 0.4)" : "oklch(0.38 0.12 10 / 0.5)"}`,
+                        background: product.status === "available" ? "rgba(26,140,62,0.2)" : "rgba(107,26,36,0.25)",
+                        color: product.status === "available" ? "#27ae60" : "#c45a5a",
+                        border: `1px solid ${product.status === "available" ? "rgba(26,140,62,0.4)" : "rgba(107,26,36,0.5)"}`,
                       }}
                     >
                       {product.status === "available" ? "In Stock" : product.status === "notify" ? "Notify Me When Available" : "Coming Soon"}
@@ -196,7 +196,7 @@ export default function Shop() {
                   <div className="md:col-span-3 p-8 flex flex-col justify-center">
                     <div
                       className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-sans tracking-wide w-fit"
-                      style={{ background: "oklch(0.82 0.1 75 / 0.08)", color: "var(--color-gold)", border: "1px solid oklch(0.82 0.1 75 / 0.2)" }}
+                      style={{ background: "rgba(212,168,67,0.08)", color: "var(--color-gold)", border: "1px solid rgba(212,168,67,0.2)" }}
                     >
                       {product.category}
                     </div>
@@ -297,7 +297,7 @@ export default function Shop() {
                 >
                   <div
                     className="inline-block mb-3 px-2 py-0.5 rounded text-xs font-sans"
-                    style={{ background: "oklch(0.82 0.1 75 / 0.08)", color: "var(--color-gold)" }}
+                    style={{ background: "rgba(212,168,67,0.08)", color: "var(--color-gold)" }}
                   >
                     {item.category}
                   </div>
@@ -309,7 +309,7 @@ export default function Shop() {
                   </p>
                   <div
                     className="mt-4 inline-block px-3 py-1 rounded-full text-xs font-sans"
-                    style={{ background: "oklch(0.3 0.005 60 / 0.5)", color: "var(--color-muted)", border: "1px solid var(--color-border)" }}
+                    style={{ background: "rgba(70,67,64,0.5)", color: "var(--color-muted)", border: "1px solid var(--color-border)" }}
                   >
                     Coming Soon
                   </div>

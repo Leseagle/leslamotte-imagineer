@@ -70,11 +70,11 @@ function ToolbarBtn({
       title={title}
       className="p-1.5 rounded transition-colors disabled:opacity-30"
       style={{
-        background: active ? "oklch(0.82 0.1 75 / 0.2)" : "transparent",
+        background: active ? "rgba(212,168,67,0.2)" : "transparent",
         color: active ? "var(--color-gold)" : "var(--color-muted-foreground)",
-        border: active ? "1px solid oklch(0.82 0.1 75 / 0.3)" : "1px solid transparent",
+        border: active ? "1px solid rgba(212,168,67,0.3)" : "1px solid transparent",
       }}
-      onMouseOver={(e) => { if (!active) (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.82 0.1 75 / 0.08)"; }}
+      onMouseOver={(e) => { if (!active) (e.currentTarget as HTMLButtonElement).style.background = "rgba(212,168,67,0.08)"; }}
       onMouseOut={(e) => { if (!active) (e.currentTarget as HTMLButtonElement).style.background = "transparent"; }}
     >
       {children}
@@ -290,7 +290,7 @@ export default function AdminBlogEditor({ postId }: { postId?: number }) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4" style={{ background: "var(--color-background)" }}>
         <Shield size={40} style={{ color: "var(--color-gold)" }} />
-        <a href={getLoginUrl()} className="font-sans text-sm px-5 py-2 rounded-lg" style={{ background: "oklch(0.38 0.12 10)", color: "#fff" }}>Sign In</a>
+        <a href={getLoginUrl()} className="font-sans text-sm px-5 py-2 rounded-lg" style={{ background: "#6b1a24", color: "#fff" }}>Sign In</a>
       </div>
     );
   }
@@ -298,7 +298,7 @@ export default function AdminBlogEditor({ postId }: { postId?: number }) {
   if (user?.role !== "admin") {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4" style={{ background: "var(--color-background)" }}>
-        <Shield size={40} style={{ color: "oklch(0.65 0.2 25)" }} />
+        <Shield size={40} style={{ color: "#e74c3c" }} />
         <p className="font-display text-2xl" style={{ color: "var(--color-foreground)" }}>Access Denied</p>
         <Link href="/" className="font-sans text-sm" style={{ color: "var(--color-gold)" }}>← Back to site</Link>
       </div>
@@ -325,10 +325,10 @@ export default function AdminBlogEditor({ postId }: { postId?: number }) {
           <div className="flex items-center gap-2">
             {/* Status indicator */}
             {saveStatus === "saved" && (
-              <span className="font-sans text-xs" style={{ color: "oklch(0.65 0.15 145)" }}>✓ Saved</span>
+              <span className="font-sans text-xs" style={{ color: "#1e8449" }}>✓ Saved</span>
             )}
             {saveStatus === "error" && (
-              <span className="font-sans text-xs" style={{ color: "oklch(0.65 0.2 25)" }}>Save failed</span>
+              <span className="font-sans text-xs" style={{ color: "#e74c3c" }}>Save failed</span>
             )}
 
             {/* Save as draft */}
@@ -347,7 +347,7 @@ export default function AdminBlogEditor({ postId }: { postId?: number }) {
               onClick={() => handleSave(true)}
               disabled={isSaving || !title.trim() || !excerpt.trim()}
               className="flex items-center gap-2 font-sans text-sm px-4 py-2 rounded-lg transition-opacity disabled:opacity-40 hover:opacity-90"
-              style={{ background: "var(--color-gold)", color: "oklch(0.06 0.004 60)" }}
+              style={{ background: "var(--color-gold)", color: "#0e0d0b" }}
             >
               {isSaving && published ? <Loader2 size={14} className="animate-spin" /> : <Eye size={14} />}
               {published ? "Update & Publish" : "Publish"}
@@ -410,9 +410,9 @@ export default function AdminBlogEditor({ postId }: { postId?: number }) {
                 onClick={() => setPublished((p) => !p)}
                 className="flex items-center gap-1.5 font-sans text-xs px-3 py-1.5 rounded-full transition-colors"
                 style={{
-                  background: published ? "oklch(0.65 0.15 145 / 0.12)" : "oklch(0.65 0.1 220 / 0.12)",
-                  border: `1px solid ${published ? "oklch(0.65 0.15 145 / 0.3)" : "oklch(0.65 0.1 220 / 0.3)"}`,
-                  color: published ? "oklch(0.65 0.15 145)" : "oklch(0.65 0.1 220)",
+                  background: published ? "rgba(30,132,73,0.12)" : "rgba(90,138,191,0.12)",
+                  border: `1px solid ${published ? "rgba(30,132,73,0.3)" : "rgba(90,138,191,0.3)"}`,
+                  color: published ? "#1e8449" : "#5a8abf",
                 }}
               >
                 {published ? <Eye size={12} /> : <EyeOff size={12} />}
@@ -442,7 +442,7 @@ export default function AdminBlogEditor({ postId }: { postId?: number }) {
                 placeholder="post-url-slug"
                 className="w-full font-mono text-xs px-3 py-2 rounded-lg outline-none transition-colors"
                 style={{
-                  background: "oklch(0.06 0.004 60 / 0.6)",
+                  background: "rgba(14,13,11,0.6)",
                   border: "1px solid var(--color-border)",
                   color: "var(--color-gold-dim)",
                 }}
@@ -462,13 +462,13 @@ export default function AdminBlogEditor({ postId }: { postId?: number }) {
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full font-sans text-sm px-3 py-2 rounded-lg outline-none transition-colors"
                 style={{
-                  background: "oklch(0.06 0.004 60 / 0.6)",
+                  background: "rgba(14,13,11,0.6)",
                   border: "1px solid var(--color-border)",
                   color: "var(--color-foreground)",
                 }}
               >
                 {CATEGORIES.map((c) => (
-                  <option key={c} value={c} style={{ background: "oklch(0.1 0.004 60)" }}>{c}</option>
+                  <option key={c} value={c} style={{ background: "#1a1816" }}>{c}</option>
                 ))}
               </select>
             </div>
@@ -486,7 +486,7 @@ export default function AdminBlogEditor({ postId }: { postId?: number }) {
                 onChange={(e) => setReadMinutes(Number(e.target.value))}
                 className="w-full font-sans text-sm px-3 py-2 rounded-lg outline-none transition-colors"
                 style={{
-                  background: "oklch(0.06 0.004 60 / 0.6)",
+                  background: "rgba(14,13,11,0.6)",
                   border: "1px solid var(--color-border)",
                   color: "var(--color-foreground)",
                 }}
@@ -509,7 +509,7 @@ export default function AdminBlogEditor({ postId }: { postId?: number }) {
               rows={4}
               className="w-full font-sans text-sm px-3 py-2 rounded-lg outline-none resize-none transition-colors"
               style={{
-                background: "oklch(0.06 0.004 60 / 0.6)",
+                background: "rgba(14,13,11,0.6)",
                 border: "1px solid var(--color-border)",
                 color: "var(--color-foreground)",
               }}

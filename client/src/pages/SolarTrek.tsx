@@ -43,7 +43,7 @@ export default function SolarTrek() {
       <section
         className="py-20 text-center relative overflow-hidden"
         style={{
-          background: "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.06) 0%, transparent 70%), oklch(0.07 0.004 60)",
+          background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,67,0.06) 0%, transparent 70%), #121110",
           borderBottom: "1px solid var(--color-border)",
         }}
       >
@@ -67,9 +67,9 @@ export default function SolarTrek() {
               <div
                 className="aspect-square rounded-xl flex items-center justify-center max-w-sm mx-auto w-full relative"
                 style={{
-                  background: "linear-gradient(135deg, oklch(0.1 0.004 60) 0%, oklch(0.14 0.008 60) 100%)",
-                  border: "1px solid oklch(0.82 0.1 75 / 0.3)",
-                  boxShadow: "0 0 60px oklch(0.82 0.1 75 / 0.08)",
+                  background: "linear-gradient(135deg, #1a1816 0%, #231f1b 100%)",
+                  border: "1px solid rgba(212,168,67,0.3)",
+                  boxShadow: "0 0 60px rgba(212,168,67,0.08)",
                 }}
               >
                 <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2" style={{ borderColor: "var(--color-gold)" }} />
@@ -112,7 +112,7 @@ export default function SolarTrek() {
       </section>
 
       {/* Features */}
-      <section className="py-16" style={{ background: "oklch(0.07 0.004 60)", borderTop: "1px solid var(--color-border)", borderBottom: "1px solid var(--color-border)" }}>
+      <section className="py-16" style={{ background: "#121110", borderTop: "1px solid var(--color-border)", borderBottom: "1px solid var(--color-border)" }}>
         <div className="container">
           <div className="reveal text-center mb-12">
             <span className="gold-badge mb-4 inline-block">What We Offer</span>
@@ -125,7 +125,7 @@ export default function SolarTrek() {
               const Icon = feat.icon;
               return (
                 <div key={feat.title} className={`dark-card reveal delay-${(i + 1) * 100} p-6 text-center`}>
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style={{ background: "oklch(0.82 0.1 75 / 0.1)", border: "1px solid oklch(0.82 0.1 75 / 0.3)" }}>
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style={{ background: "rgba(212,168,67,0.1)", border: "1px solid rgba(212,168,67,0.3)" }}>
                     <Icon size={22} style={{ color: "var(--color-gold)" }} />
                   </div>
                   <h3 className="font-display text-lg mb-2" style={{ color: "var(--color-foreground)" }}>{feat.title}</h3>

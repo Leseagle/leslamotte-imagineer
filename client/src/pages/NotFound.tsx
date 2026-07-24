@@ -20,7 +20,7 @@ export default function NotFound() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 60% 50% at 50% 40%, oklch(0.38 0.12 10 / 0.15), transparent)",
+              "radial-gradient(ellipse 60% 50% at 50% 40%, rgba(107,26,36,0.15), transparent)",
           }}
         />
 

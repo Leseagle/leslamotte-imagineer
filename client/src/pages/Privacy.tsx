@@ -84,7 +84,7 @@ export default function Privacy() {
       <section
         className="py-16 text-center relative overflow-hidden"
         style={{
-          background: "radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.82 0.1 75 / 0.04) 0%, transparent 70%), oklch(0.07 0.004 60)",
+          background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,67,0.04) 0%, transparent 70%), #121110",
           borderBottom: "1px solid var(--color-border)",
         }}
       >
@@ -105,7 +105,7 @@ export default function Privacy() {
         <div className="container max-w-3xl">
           <div
             className="p-6 rounded-lg mb-10"
-            style={{ background: "oklch(0.82 0.1 75 / 0.06)", border: "1px solid oklch(0.82 0.1 75 / 0.2)" }}
+            style={{ background: "rgba(212,168,67,0.06)", border: "1px solid rgba(212,168,67,0.2)" }}
           >
             <p className="font-sans text-sm leading-relaxed" style={{ color: "var(--color-foreground)" }}>
               Les LaMotte ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website and use our services. Please read this policy carefully.

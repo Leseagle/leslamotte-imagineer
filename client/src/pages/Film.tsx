@@ -324,8 +324,8 @@ export default function Film() {
                 border: "2px solid #c9a84c",
                 color: "#c9a84c",
                 background: "rgba(10,10,10,0.55)",
-                backdropFilter: "blur(6px)",
                 WebkitBackdropFilter: "blur(6px)",
+                backdropFilter: "blur(6px)",
                 letterSpacing: "0.18em",
                 boxShadow: "0 0 32px rgba(201,168,76,0.25), inset 0 0 16px rgba(201,168,76,0.05)",
               }}

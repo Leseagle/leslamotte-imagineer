@@ -624,3 +624,12 @@
 - [x] Replace "Admin" text in navbar with an "X" icon
 - [x] When X is clicked, show email login prompt instead of immediate admin dropdown
 - [x] Only show admin dropdown after correct admin email is entered (session persists via sessionStorage)
+
+## Cross-Platform Compatibility Deep Fix (Round 115)
+- [x] Replace all 291 inline oklch() values with hex/rgba fallbacks across 20 TSX files
+- [x] Add -webkit-backdrop-filter prefix for Safari (Navbar, NewsletterPopup, Film, Portfolio)
+- [x] Add iOS Safari meta tags (apple-mobile-web-app-capable, format-detection, maximum-scale=5.0)
+- [x] Add -webkit-text-size-adjust, -webkit-tap-highlight-color, overscroll-behavior for iOS
+- [x] Verified no CSS nesting or dvh/svh in critical paths (only in shadcn sidebar component)
+- [x] Existing prefers-reduced-motion media query has -webkit- prefixed animation/transition properties
+- [x] IntersectionObserver has graceful fallback for very old Safari (<12.1)
