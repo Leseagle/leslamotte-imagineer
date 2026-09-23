@@ -186,7 +186,7 @@ export default function Home() {
                 href="/manus-storage/Les_LaMotte_75th_Birthday_hd_0ad08363.mp4"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="gold-badge"
+                className="gold-badge hidden-video-link"
                 aria-label="Watch Les LaMotte's 75th Birthday video"
               >
                 Speaker · Author · Designer · Imagineer
