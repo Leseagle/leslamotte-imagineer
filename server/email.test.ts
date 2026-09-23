@@ -28,7 +28,7 @@ describe("email helpers", () => {
     process.env.RESEND_API_KEY = "re_test_mock_key";
   });
 
-  it("sendContactNotification sends to les@leslamotte.com with correct subject", async () => {
+  it("sendContactNotification sends to Les@LesLaMotte.com with correct subject", async () => {
     const { sendContactNotification } = await import("./email");
     const result = await sendContactNotification({
       name: "John Doe",
@@ -41,7 +41,7 @@ describe("email helpers", () => {
     expect(mockSend).toHaveBeenCalledOnce();
 
     const callArgs = mockSend.mock.calls[0][0];
-    expect(callArgs.to).toBe("les@leslamotte.com");
+    expect(callArgs.to).toBe("Les@LesLaMotte.com");
     expect(callArgs.subject).toContain("Test Subject");
     expect(callArgs.subject).toContain("John Doe");
     expect(callArgs.replyTo).toBe("john@example.com");
@@ -87,7 +87,7 @@ describe("email helpers", () => {
     errorSpy.mockRestore();
   });
 
-  it("sendSpeakingNotification sends to les@leslamotte.com with correct subject", async () => {
+  it("sendSpeakingNotification sends to Les@LesLaMotte.com with correct subject", async () => {
     const { sendSpeakingNotification } = await import("./email");
     const result = await sendSpeakingNotification({
       firstName: "Alice",
@@ -107,7 +107,7 @@ describe("email helpers", () => {
     expect(mockSend).toHaveBeenCalledOnce();
 
     const callArgs = mockSend.mock.calls[0][0];
-    expect(callArgs.to).toBe("les@leslamotte.com");
+    expect(callArgs.to).toBe("Les@LesLaMotte.com");
     expect(callArgs.subject).toContain("[Speaking]");
     expect(callArgs.subject).toContain("Alice Smith");
     expect(callArgs.subject).toContain("Acme Corp");

@@ -182,7 +182,15 @@ export default function Home() {
               className="inline-flex items-center gap-2 mb-8"
               style={{ animation: "hero-fade-in 0.8s ease forwards", opacity: 0 }}
             >
-              <span className="gold-badge">Speaker · Author · Designer · Imagineer</span>
+              <a
+                href="/manus-storage/Les_LaMotte_75th_Birthday_hd_0ad08363.mp4"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gold-badge"
+                aria-label="Watch Les LaMotte's 75th Birthday video"
+              >
+                Speaker · Author · Designer · Imagineer
+              </a>
             </div>
 
             {/* Main headline */}
