@@ -9,7 +9,8 @@ const NAV_LINKS = [
   { label: "Home",        href: "/",         navKey: "home" },
   { label: "Speaking",    href: "/speaking", navKey: "speaking" },
   { label: "Author",      href: "/books",    navKey: "books" },
-  { label: "Music",       href: "/music",    navKey: "music" },
+  { label: "Music",       href: "/music",       navKey: "music" },
+  { label: "Music Store", href: "/music-store", navKey: "music-store" },
   { label: "Portfolio",   href: "/portfolio",navKey: "portfolio" },
   { label: "Media",       href: "/radio",    navKey: "radio" },
   { label: "Film",        href: "/film",     navKey: "film" },
@@ -359,7 +360,7 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   onClick={() => window.scrollTo({ top: 0 })}
-                  className="relative px-3 py-1.5 rounded-md font-sans text-xs font-medium tracking-wide transition-all duration-200 block"
+                  className="relative px-2.5 py-1.5 rounded-md font-sans text-xs font-medium tracking-wide transition-all duration-200 block whitespace-nowrap"
                   style={{
                     color: isActive ? "#d4a843" : "#c4c0b8",
                     background: isActive ? "rgba(212,168,67,0.15)" : "transparent",
