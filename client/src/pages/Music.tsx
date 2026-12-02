@@ -159,7 +159,7 @@ export default function Music() {
                 className="font-display"
                 style={{ fontSize: "clamp(2rem, 4vw, 3rem)", color: "var(--color-foreground)" }}
               >
-                SONRISE A NEW TOMORROW
+                SONRISE: A NEW TOMORROW
               </h2>
               <blockquote className="pull-quote">
                 "Nine Multi Award Winning Original Songs — a journey of faith,
@@ -186,7 +186,7 @@ export default function Music() {
                 href="/music-store"
                 className="btn-outline-gold inline-flex"
               >
-                Listen &amp; Learn More <ArrowRight size={16} />
+                Visit Music Store <ArrowRight size={16} />
               </NavLink>
             </div>
           </div>

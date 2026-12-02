@@ -21,6 +21,7 @@ import {
   completeDemoOrder,
   buildDownloadTracksForOrder,
   listMusicOrders,
+  getStripeClient,
   getStripeMode,
   type OrderSummaryItem,
 } from "./musicStoreService";
@@ -427,7 +428,12 @@ export const appRouter = router({
         const product = STRIPE_PRODUCTS[input.productId];
         if (!product) throw new Error("Product not found");
 
-        const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" });
+        const stripe = getStripeClient();
+        if (!stripe) {
+          throw new Error(
+            "Live Stripe checkout is not configured yet. Set STRIPE_SECRET_KEY (sk_live_...) in your hosting environment."
+          );
+        }
 
         const session = await stripe.checkout.sessions.create({
           mode: "payment",
@@ -498,7 +504,12 @@ export const appRouter = router({
           };
         }
 
-        const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" });
+        const stripe = getStripeClient();
+        if (!stripe) {
+          throw new Error(
+            "Live Stripe checkout is not configured yet. Set STRIPE_SECRET_KEY (sk_live_...) in your hosting environment."
+          );
+        }
         const session = await stripe.checkout.sessions.retrieve(input.sessionId, {
           expand: ["line_items", "line_items.data.price.product", "payment_intent"],
         });

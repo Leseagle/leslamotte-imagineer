@@ -25,7 +25,7 @@ export const STRIPE_PRODUCTS: Record<string, StripeProduct> = {
   },
   "album-sunrise": {
     id: "album-sunrise",
-    name: "Sunrise: A New Tomorrow (Digital Album)",
+    name: "Sonrise: A New Tomorrow (Digital Album)",
     description:
       "AKA PIMA Award-winning gospel album by Les LaMotte. 8 original tracks blending country, gospel, and inspirational themes. Digital download.",
     priceInCents: 999, // $9.99

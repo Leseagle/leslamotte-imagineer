@@ -17,6 +17,8 @@ describe("Music Store catalog, 40+ songs, and Stripe Test Mode", () => {
     const catalog = await listMusicCatalog({ includeUnpublished: true });
     expect(catalog.stripeAccountEmail).toBe("les@leslamotte.com");
     expect(catalog.albums.length).toBeGreaterThanOrEqual(3);
+    expect(catalog.albums[0].title).toBe("Sonrise: A New Tomorrow");
+    expect(catalog.albums[0].tracks[0].title).toBe("Sonrise");
     for (const album of catalog.albums) {
       expect(album.priceInCents).toBeNull();
       for (const track of album.tracks) {
@@ -27,7 +29,7 @@ describe("Music Store catalog, 40+ songs, and Stripe Test Mode", () => {
 
   it("supports redo albums and 40+ individual songs without prices set", async () => {
     const redoAlbum = await createMusicAlbum({
-      title: "Sunrise (2026 Redo Edition)",
+      title: "Sonrise (2026 Redo Edition)",
       year: "2026",
       editionType: "redo",
       priceInCents: null,

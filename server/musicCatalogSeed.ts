@@ -28,7 +28,7 @@ export const LES_STRIPE_ACCOUNT_EMAIL = "les@leslamotte.com";
 export const SEED_MUSIC_ALBUMS: SeedAlbum[] = [
   {
     slug: "album-sunrise",
-    title: "Sunrise: A New Tomorrow",
+    title: "Sonrise: A New Tomorrow",
     year: "2022",
     description:
       "Les LaMotte's award-winning gospel album. Winner of the AKA PIMA Gospel Album of the Year. A powerful collection of original songs blending country, gospel, and inspirational themes.",
@@ -37,7 +37,7 @@ export const SEED_MUSIC_ALBUMS: SeedAlbum[] = [
     editionType: "original",
     sortOrder: 1,
     tracks: [
-      { slug: "sunrise-01-sunrise", title: "Sunrise", trackNumber: 1 },
+      { slug: "sunrise-01-sunrise", title: "Sonrise", trackNumber: 1 },
       { slug: "sunrise-02-a-new-tomorrow", title: "A New Tomorrow", trackNumber: 2 },
       { slug: "sunrise-03-walk-by-faith", title: "Walk By Faith", trackNumber: 3 },
       { slug: "sunrise-04-imagineer-your-future", title: "Imagineer Your Future", trackNumber: 4 },

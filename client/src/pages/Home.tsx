@@ -75,7 +75,7 @@ function StatCounter({
   icon: React.ElementType;
   active: boolean;
 }) {
-  const count = useCountUp(target, 1800, active);
+  const count = useCountUp(target, 1200, active);
   return (
     <div className="flex flex-col items-center text-center px-4 py-6">
       <Icon

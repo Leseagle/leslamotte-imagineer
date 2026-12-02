@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import NavLink from "@/components/NavLink";
 import { ShoppingCart, Star, Package, Mail, Bell, CreditCard, Loader2 } from "lucide-react";
@@ -103,7 +104,16 @@ export default function Shop() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
-    <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
+    <>
+      <Helmet>
+        <title>Shop — Les LaMotte</title>
+        <meta
+          name="description"
+          content="Shop handcrafted DIY kits, specialty holiday products, and Imagineer lifestyle goods by Les LaMotte."
+        />
+        <link rel="canonical" href="https://leslamotte.com/shop" />
+      </Helmet>
+      <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
       {/* Page Hero */}
       <section className="relative pt-32 pb-20 overflow-hidden">
         <div
@@ -267,7 +277,7 @@ export default function Shop() {
                           </NavLink>
                         </div>
                         <p className="font-sans text-xs mt-3" style={{ color: "var(--color-muted-foreground)" }}>
-                          Secure checkout powered by Stripe. Test card: 4242 4242 4242 4242
+                          Secure checkout powered by Stripe.
                         </p>
                       </div>
                     )}
@@ -343,5 +353,6 @@ export default function Shop() {
         </section>
       </RevealSection>
     </div>
+    </>
   );
 }

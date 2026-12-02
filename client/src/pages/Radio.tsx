@@ -234,8 +234,8 @@ function EpisodeCard({ ep }: { ep: typeof EPISODES[0] }) {
 export default function RadioPage() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
-  // The archive starts from EP 011 (index 1) — EP 012 is featured above
-  const archiveEpisodes = EPISODES.slice(1);
+  // Include all published episodes (EP 012 through EP 001) so archive totals match EP 012
+  const archiveEpisodes = EPISODES;
   const [visibleCount, setVisibleCount] = useState(EPISODES_PER_PAGE);
   const [isLoading, setIsLoading] = useState(false);
   const [sortOrder, setSortOrder] = useState<"latest" | "oldest">("latest");

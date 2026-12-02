@@ -441,7 +441,7 @@ export default function MusicStoreAdmin() {
                       required
                       value={newAlbum.title}
                       onChange={(e) => setNewAlbum({ ...newAlbum, title: e.target.value })}
-                      placeholder="e.g. Sunrise (2026 Redo Edition)"
+                      placeholder="e.g. Sonrise (2026 Redo Edition)"
                       className="w-full px-3 py-2 rounded border text-sm"
                       style={{ background: "#161410", borderColor: "var(--color-border)", color: "var(--color-foreground)" }}
                     />

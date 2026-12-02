@@ -143,7 +143,7 @@ export default function Footer({ hideNewsletter = false }: { hideNewsletter?: bo
                 style={{ color: "var(--color-muted-foreground)" }}
               >
                 <a
-                  href="https://www.leslamotte.com"
+                  href="https://leslamotte.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors"
@@ -178,29 +178,30 @@ export default function Footer({ hideNewsletter = false }: { hideNewsletter?: bo
           >
             © {new Date().getFullYear()} Les LaMotte · Imagineer. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-4 justify-center sm:justify-end">
-            <Link
-              href="/privacy"
-              onClick={scrollTop}
-              className="font-sans text-xs transition-colors cursor-pointer"
-              style={{ color: "var(--color-muted-foreground)" }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = "#d4a843"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--color-muted-foreground)"; }}
-            >
-              Privacy Policy
-            </Link>
-            <span style={{ color: "var(--color-border)" }}>|</span>
-            <Link
-              href="/terms"
-              onClick={scrollTop}
-              className="font-sans text-xs transition-colors cursor-pointer"
-              style={{ color: "var(--color-muted-foreground)" }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = "#d4a843"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--color-muted-foreground)"; }}
-            >
-              Terms of Service
-            </Link>
-            <span style={{ color: "var(--color-border)" }}>|</span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 justify-center sm:justify-end">
+            <div className="flex items-center gap-3">
+              <Link
+                href="/privacy"
+                onClick={scrollTop}
+                className="font-sans text-xs transition-colors cursor-pointer"
+                style={{ color: "var(--color-muted-foreground)" }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = "#d4a843"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = "var(--color-muted-foreground)"; }}
+              >
+                Privacy Policy
+              </Link>
+              <span style={{ color: "var(--color-border)" }}>|</span>
+              <Link
+                href="/terms"
+                onClick={scrollTop}
+                className="font-sans text-xs transition-colors cursor-pointer"
+                style={{ color: "var(--color-muted-foreground)" }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = "#d4a843"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = "var(--color-muted-foreground)"; }}
+              >
+                Terms of Service
+              </Link>
+            </div>
             <p
               className="font-sans text-xs"
               style={{ color: "var(--color-muted-foreground)" }}

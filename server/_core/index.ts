@@ -309,7 +309,11 @@ async function startServer() {
         return;
       }
 
-      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" });
+      const stripe = getStripeClient();
+      if (!stripe) {
+        res.status(503).json({ error: "Live Stripe configuration is required to retrieve receipts." });
+        return;
+      }
       const session = await stripe.checkout.sessions.retrieve(sessionId, {
         expand: ["line_items", "line_items.data.price.product", "payment_intent"],
       });

@@ -87,11 +87,10 @@ export default function OrderSuccess() {
   const isMusic =
     downloads.length > 0 ||
     data.lineItems.some((item) =>
-      ["album", "sunrise", "gospel", "country", "digital", "track", "single"].some((kw) =>
+      ["album", "sonrise", "sunrise", "gospel", "country", "digital", "track", "single"].some((kw) =>
         item.name.toLowerCase().includes(kw)
       )
     );
-  const isTestMode = data.stripeMode && data.stripeMode !== "live";
 
   return (
     <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
@@ -116,7 +115,6 @@ export default function OrderSuccess() {
             className="inline-block font-sans text-xs tracking-widest uppercase px-3 py-1 rounded mb-4"
             style={{ background: "rgba(212,168,67,0.12)", color: "#d4a843", border: "1px solid rgba(212,168,67,0.3)" }}
           >
-            {isTestMode ? "Test Mode · " : ""}
             {isMusic ? "Digital Purchase Confirmed" : "Order Confirmed"}
           </div>
 

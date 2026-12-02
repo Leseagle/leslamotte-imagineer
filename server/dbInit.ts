@@ -223,7 +223,7 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`id\` int AUTO_INCREMENT NOT NULL,
         \`sessionId\` varchar(255) NOT NULL,
         \`downloadToken\` varchar(128) NOT NULL,
-        \`stripeMode\` varchar(16) NOT NULL DEFAULT 'test',
+        \`stripeMode\` varchar(16) NOT NULL DEFAULT 'live',
         \`itemType\` varchar(32) NOT NULL DEFAULT 'cart',
         \`albumId\` int NULL,
         \`trackIdsJson\` text,
@@ -280,6 +280,14 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
       }
       console.log("[DB Init] Seeded initial music albums and tracks (prices left unset).");
     }
+
+    // Ensure existing DB rows match canonical "Sonrise" spelling across the site
+    await conn.execute(
+      "UPDATE `music_albums` SET `title` = 'Sonrise: A New Tomorrow' WHERE `slug` = 'album-sunrise' AND `title` = 'Sunrise: A New Tomorrow'"
+    );
+    await conn.execute(
+      "UPDATE `music_tracks` SET `title` = 'Sonrise' WHERE `slug` = 'sunrise-01-sunrise' AND `title` = 'Sunrise'"
+    );
 
     initialized = true;
     console.log("[DB Init] All MySQL tables verified and ready.");

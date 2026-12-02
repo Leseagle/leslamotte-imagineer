@@ -44,15 +44,39 @@ export interface OrderDownloadTrack {
   downloadUrl: string;
 }
 
+export function getStripeSecretKey(): string {
+  const liveKey = (process.env.STRIPE_LIVE_SECRET_KEY ?? "").trim();
+  if (liveKey) return liveKey;
+  return (process.env.STRIPE_SECRET_KEY ?? "").trim();
+}
+
+export function getStripePublishableKey(): string {
+  const livePub = (process.env.VITE_STRIPE_LIVE_PUBLISHABLE_KEY ?? "").trim();
+  if (livePub) return livePub;
+  return (process.env.VITE_STRIPE_PUBLISHABLE_KEY ?? "").trim();
+}
+
 export function getStripeMode(): StripeMode {
-  const key = (process.env.STRIPE_SECRET_KEY ?? "").trim();
+  const key = getStripeSecretKey();
   if (key.startsWith("sk_live_")) return "live";
   if (key.startsWith("sk_test_")) return "test";
   return "demo";
 }
 
 export function getStripeClient(): Stripe | null {
-  const key = (process.env.STRIPE_SECRET_KEY ?? "").trim();
+  const key = getStripeSecretKey();
+  const isProd = process.env.NODE_ENV === "production";
+  if (isProd) {
+    if (!key.startsWith("sk_live_")) {
+      if (key.startsWith("sk_test_")) {
+        console.warn(
+          "[Stripe] Refusing sk_test_ key in production. Configure STRIPE_SECRET_KEY (sk_live_...) for live checkout."
+        );
+      }
+      return null;
+    }
+    return new Stripe(key, { apiVersion: "2026-02-25.clover" });
+  }
   if (!key.startsWith("sk_test_") && !key.startsWith("sk_live_")) {
     return null;
   }
@@ -605,8 +629,12 @@ export async function createMusicCheckout(input: {
     });
     sessionId = session.id;
     checkoutUrl = session.url!;
+  } else if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "Live Stripe checkout is not configured yet. Set STRIPE_SECRET_KEY (sk_live_...) in your hosting environment."
+    );
   } else {
-    // Temporary Stripe Test Sandbox Mode (no STRIPE_SECRET_KEY configured yet)
+    // Non-production local/test sandbox fallback when STRIPE_SECRET_KEY is not set
     sessionId = `cs_demo_${crypto.randomBytes(12).toString("hex")}`;
     checkoutUrl = `${input.origin}/test-checkout?session_id=${encodeURIComponent(sessionId)}`;
   }

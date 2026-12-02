@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import NavLink from "@/components/NavLink";
 import {
   Music,
@@ -15,7 +16,6 @@ import {
   Trash2,
   X,
   Disc3,
-  FlaskConical,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
@@ -148,52 +148,53 @@ export default function MusicStore() {
   const cartTotalCents = cart.reduce((sum, item) => sum + item.priceInCents, 0);
   const albums = catalog?.albums ?? [];
   const singles = catalog?.standaloneSingles ?? [];
-  const stripeMode = catalog?.stripeMode ?? "demo";
 
   return (
-    <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
-      {/* Page Hero */}
-      <section className="relative pt-32 pb-16 overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(107,26,36,0.6), transparent)",
-          }}
+    <>
+      <Helmet>
+        <title>Music Store — Les LaMotte Official Digital Albums &amp; Singles</title>
+        <meta
+          name="description"
+          content="Stream or purchase digital albums and singles by Les LaMotte, including Sonrise: A New Tomorrow, Gospel Inspirations, and Country Roads &amp; Faith."
         />
-        <div className="container relative z-10 text-center">
+        <link rel="canonical" href="https://leslamotte.com/music-store" />
+      </Helmet>
+      <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
+        {/* Page Hero */}
+        <section className="relative pt-32 pb-16 overflow-hidden">
           <div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-sans tracking-widest uppercase mb-6"
-            style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)", background: "rgba(212,168,67,0.08)" }}
-          >
-            <Music size={12} /> Music Store
-          </div>
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl tracking-wider mb-6" style={{ color: "var(--color-foreground)" }}>
-            THE MUSIC
-          </h1>
-          <p className="font-serif italic text-xl md:text-2xl max-w-2xl mx-auto mb-6" style={{ color: "var(--color-gold)" }}>
-            "Award-winning gospel and country-inspirational music from the heart"
-          </p>
-          <p className="font-sans text-base max-w-xl mx-auto" style={{ color: "var(--color-muted-foreground)" }}>
-            Purchase complete digital albums or individual songs directly from Les LaMotte, or listen on your favorite streaming platform.
-          </p>
-
-          {stripeMode !== "live" && (
+            className="absolute inset-0 opacity-20"
+            style={{
+              background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(107,26,36,0.6), transparent)",
+            }}
+          />
+          <div className="container relative z-10 text-center">
             <div
-              className="inline-flex items-center gap-2 mt-6 px-4 py-2 rounded-full border font-sans text-xs"
-              style={{
-                borderColor: "rgba(212,168,67,0.35)",
-                background: "rgba(212,168,67,0.08)",
-                color: "#d4a843",
-              }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-sans tracking-widest uppercase mb-6"
+              style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)", background: "rgba(212,168,67,0.08)" }}
             >
-              <FlaskConical size={13} />
-              {stripeMode === "test"
-                ? "Stripe Test Mode Active — No real charges are processed"
-                : "Storefront Preview (Temporary Test Mode) — Pricing & direct checkout setup in progress"}
+              <Music size={12} /> Official Digital Store
             </div>
-          )}
-        </div>
-      </section>
+            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl tracking-wider mb-6" style={{ color: "var(--color-foreground)" }}>
+              MUSIC STORE
+            </h1>
+            <p className="font-serif italic text-xl md:text-2xl max-w-2xl mx-auto mb-6" style={{ color: "var(--color-gold)" }}>
+              "Award-winning gospel and country-inspirational music from the heart"
+            </p>
+            <p className="font-sans text-base max-w-xl mx-auto mb-6" style={{ color: "var(--color-muted-foreground)" }}>
+              Purchase complete digital albums like <em>Sonrise: A New Tomorrow</em> or individual songs directly from Les LaMotte, or listen on your favorite streaming platform.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <NavLink
+                href="/music"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded border font-sans text-xs font-semibold tracking-widest uppercase transition-all duration-200"
+                style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
+              >
+                <Award size={13} /> Music &amp; Awards Story
+              </NavLink>
+            </div>
+          </div>
+        </section>
 
       {/* Streaming Platforms Grid */}
       <section className="py-12 border-t" style={{ borderColor: "var(--color-border)" }}>
@@ -756,6 +757,7 @@ export default function MusicStore() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

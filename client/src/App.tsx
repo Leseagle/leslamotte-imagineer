@@ -36,7 +36,6 @@ import BusinessProposals from "./pages/BusinessProposals";
 import NavSettingsPage from "./pages/admin/NavSettings";
 import PrivateContacts from "./pages/admin/PrivateContacts";
 import MusicStoreAdmin from "./pages/admin/MusicStoreAdmin";
-import TestCheckout from "./pages/TestCheckout";
 
 function Router() {
   const [location] = useLocation();
@@ -71,7 +70,6 @@ function Router() {
         <Route path="/admin/media-kit" component={AdminMediaKit} />
         <Route path="/admin/forms-guide" component={FormsGuide} />
         <Route path="/order-success"    component={OrderSuccess} />
-        <Route path="/test-checkout"    component={TestCheckout} />
         <Route path="/proposals/pzpks2zcujnkljytrf9zl4hm" component={BusinessProposals} />
         <Route path="/admin/nav-settings" component={NavSettingsPage} />
         <Route path="/admin/private-contacts" component={PrivateContacts} />
