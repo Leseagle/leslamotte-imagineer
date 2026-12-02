@@ -11,15 +11,19 @@
     <meta name="color-scheme" content="dark" />
     <title>Les LaMotte — Speaker, Author &amp; Imagineer</title>
     <link rel="canonical" href="https://leslamotte.com/" />
-    <meta name="description" content="Les LaMotte — motivational speaker, author, designer, and Imagineer. Discover books, music, SolarTrek, and more." />
-    <meta name="keywords" content="Les LaMotte, motivational speaker, author, Imagineer, SolarTrek, ASCAP songwriter" />
+    <meta name="description" content="Les LaMotte — motivational speaker, author of Imagineer Your Future, multi-award winning ASCAP singer/songwriter, graphic designer, and SolarTrek innovator based in Minneapolis, Minnesota." />
+
+    <!-- Favicons & Apple Touch Icon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://leslamotte.com/" />
     <meta property="og:title" content="Les LaMotte — Speaker, Author &amp; Imagineer" />
-    <meta property="og:description" content="Les LaMotte — motivational speaker, author, designer, and Imagineer. Discover books, music, SolarTrek, and more." />
-    <meta property="og:image" content="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/hero-bg_bb65a73c.jpg" />
+    <meta property="og:description" content="Les LaMotte — motivational speaker, author, ASCAP singer/songwriter, designer, and Imagineer. Discover books, award-winning music, SolarTrek, and film projects." />
+    <meta property="og:image" content="https://leslamotte.com/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Les LaMotte" />
@@ -28,15 +32,127 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://leslamotte.com/" />
     <meta name="twitter:title" content="Les LaMotte — Speaker, Author &amp; Imagineer" />
-    <meta name="twitter:description" content="Les LaMotte — motivational speaker, author, designer, and Imagineer. Discover books, music, SolarTrek, and more." />
-    <meta name="twitter:image" content="https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/hero-bg_bb65a73c.jpg" />
+    <meta name="twitter:description" content="Les LaMotte — motivational speaker, author, ASCAP singer/songwriter, designer, and Imagineer. Discover books, award-winning music, SolarTrek, and film projects." />
+    <meta name="twitter:image" content="https://leslamotte.com/og-image.jpg" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://leslamotte.com/#website",
+            "url": "https://leslamotte.com/",
+            "name": "Les LaMotte — Speaker, Author & Imagineer",
+            "description": "Official website of Les LaMotte — motivational speaker, published author, ASCAP multi-award winning singer/songwriter, graphic designer, and SolarTrek innovator."
+          },
+          {
+            "@type": "Person",
+            "@id": "https://leslamotte.com/#person",
+            "name": "Les LaMotte",
+            "url": "https://leslamotte.com/",
+            "image": "https://leslamotte.com/og-image.jpg",
+            "email": "mailto:les@leslamotte.com",
+            "jobTitle": "Motivational Speaker, Author, ASCAP Singer/Songwriter & Designer",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Minneapolis",
+              "addressRegion": "MN",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@LesLaMotte",
+              "https://www.imdb.com/name/nm3527984/",
+              "https://open.spotify.com/search/Les%20LaMotte"
+            ]
+          },
+          {
+            "@type": "Book",
+            "name": "Imagineer Your Future",
+            "author": { "@id": "https://leslamotte.com/#person" },
+            "url": "https://leslamotte.com/books",
+            "bookFormat": "https://schema.org/Paperback"
+          },
+          {
+            "@type": "Book",
+            "name": "Sonrise A New Tomorrow: Song Book",
+            "author": { "@id": "https://leslamotte.com/#person" },
+            "url": "https://leslamotte.com/books"
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Sonrise: A New Tomorrow",
+            "byArtist": { "@id": "https://leslamotte.com/#person" },
+            "url": "https://leslamotte.com/music-store",
+            "datePublished": "2022",
+            "genre": ["Gospel", "Inspirational", "Country Gospel"]
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Gospel Inspirations",
+            "byArtist": { "@id": "https://leslamotte.com/#person" },
+            "url": "https://leslamotte.com/music-store",
+            "datePublished": "2019",
+            "genre": ["Gospel"]
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Country Roads & Faith",
+            "byArtist": { "@id": "https://leslamotte.com/#person" },
+            "url": "https://leslamotte.com/music-store",
+            "datePublished": "2016",
+            "genre": ["Country Gospel"]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Semantic initial HTML for non-JS crawlers, search indexing, and link previewers (replaced on client mount) -->
+      <main style="background:#0e0d0b;color:#f2f0ec;font-family:Inter,system-ui,sans-serif;max-width:960px;margin:0 auto;padding:48px 24px;">
+        <header>
+          <h1>Les LaMotte — Speaker, Author, Designer &amp; Imagineer</h1>
+          <p>Motivational speaker, published author, multi-award winning ASCAP singer/songwriter, designer, and SolarTrek innovator based in Minneapolis, Minnesota.</p>
+          <nav aria-label="Primary Navigation">
+            <a href="/speaking">Speaking</a> |
+            <a href="/books">Books</a> |
+            <a href="/music">Music &amp; Awards</a> |
+            <a href="/music-store">Music Store</a> |
+            <a href="/portfolio">Portfolio</a> |
+            <a href="/radio">Q&amp;A Radio</a> |
+            <a href="/film">Film</a> |
+            <a href="/solartrek">SolarTrek</a> |
+            <a href="/shop">Shop</a> |
+            <a href="/media-kit">Media Kit</a> |
+            <a href="/contact">Contact</a>
+          </nav>
+        </header>
+        <section>
+          <h2>Highlights</h2>
+          <ul>
+            <li>7+ Books Published — including <em>Imagineer Your Future</em> and <em>Sonrise A New Tomorrow: Song Book</em></li>
+            <li>9+ Music Awards — 2007 Hollywood Music Awards Worship Artist of the Year, Akademia Music Awards (2018, 2019), ASCAP Singer/Songwriter</li>
+            <li>36+ Countries Reached through music, radio broadcasts, and speaking</li>
+            <li>25+ Patented Products &amp; SolarTrek DIY Solar Energy Workshops since 2010</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Music &amp; Film</h2>
+          <p>Explore <em>Sonrise: A New Tomorrow</em>, <em>Gospel Inspirations</em>, and <em>Country Roads &amp; Faith</em> in the <a href="/music-store">Music Store</a>, or watch film projects on the <a href="/film">Film</a> page.</p>
+        </section>
+        <footer>
+          <p>Contact: <a href="mailto:les@leslamotte.com">les@leslamotte.com</a> · Minneapolis, Minnesota</p>
+          <p><a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p>
+        </footer>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 

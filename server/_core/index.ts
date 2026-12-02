@@ -129,6 +129,24 @@ async function startServer() {
       res.redirect(301, `https://leslamotte.com${req.originalUrl}`);
       return;
     }
+    // Canonicalize uppercase SPA paths (e.g. /Contact -> /contact) and /about -> /
+    const [pathname, query] = req.originalUrl.split("?");
+    const skipCaseNormalization =
+      pathname.startsWith("/api/") ||
+      pathname.startsWith("/assets/") ||
+      pathname.startsWith("/manus-storage/") ||
+      pathname.startsWith("/proposals/") ||
+      /\.[a-z0-9]+$/i.test(pathname);
+    if (!skipCaseNormalization) {
+      if (pathname.toLowerCase() === "/about") {
+        res.redirect(301, "/");
+        return;
+      }
+      if (pathname !== pathname.toLowerCase()) {
+        res.redirect(301, `${pathname.toLowerCase()}${query ? `?${query}` : ""}`);
+        return;
+      }
+    }
     next();
   });
 
