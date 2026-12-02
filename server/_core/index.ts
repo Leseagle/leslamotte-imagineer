@@ -65,6 +65,32 @@ async function startServer() {
 
   const app = express();
   const server = createServer(app);
+  app.set("trust proxy", true);
+
+  // ── Canonical SSL + Apex Redirect (www.leslamotte.com & http:// -> https://leslamotte.com) ──
+  app.use((req, res, next) => {
+    const rawHost = (req.headers["x-forwarded-host"] || req.headers.host || "")
+      .toString()
+      .split(",")[0]
+      .trim()
+      .toLowerCase();
+    const hostWithoutPort = rawHost.replace(/:\d+$/, "");
+    const rawProto = (req.headers["x-forwarded-proto"] || req.protocol || "")
+      .toString()
+      .split(",")[0]
+      .trim()
+      .toLowerCase();
+
+    if (hostWithoutPort === "www.leslamotte.com") {
+      res.redirect(301, `https://leslamotte.com${req.originalUrl}`);
+      return;
+    }
+    if (hostWithoutPort === "leslamotte.com" && rawProto === "http") {
+      res.redirect(301, `https://leslamotte.com${req.originalUrl}`);
+      return;
+    }
+    next();
+  });
 
   // ── Stripe Webhook (MUST be mounted BEFORE express.json for raw signature verification) ──
   app.post(

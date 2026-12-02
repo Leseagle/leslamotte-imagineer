@@ -119,21 +119,63 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  // Stats counter trigger
+  // Stats counter trigger (resilient across mobile viewports, fast scrolling, and older browsers)
   useEffect(() => {
     const el = statsRef.current;
-    if (!el) return;
+    if (!el) {
+      setStatsActive(true);
+      return;
+    }
+
+    let triggered = false;
+    const trigger = () => {
+      if (triggered) return;
+      triggered = true;
+      setStatsActive(true);
+    };
+
+    const isInOrAboveViewport = () => {
+      const rect = el.getBoundingClientRect();
+      return rect.top <= window.innerHeight + 80;
+    };
+
+    if (isInOrAboveViewport() || typeof IntersectionObserver === "undefined") {
+      trigger();
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setStatsActive(true);
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 80) {
+          trigger();
           observer.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+
+    const onScroll = () => {
+      if (isInOrAboveViewport()) {
+        trigger();
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Safety fallback so counters never remain stuck at 0+ in tall/headless viewports
+    const fallbackTimer = setTimeout(() => {
+      trigger();
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    }, 3000);
+
+    return () => {
+      clearTimeout(fallbackTimer);
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (
