@@ -17,6 +17,7 @@ import {
   Headphones,
   Save,
   X,
+  Video,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -44,6 +45,7 @@ interface EpisodeFormState {
   audioFileKey: string;
   audioSizeBytes: number | null;
   audioMimeType: string;
+  videoUrl: string;
   coverImageUrl: string;
   externalUrl: string;
   published: boolean;
@@ -60,6 +62,7 @@ const emptyForm = (nextNumber: number): EpisodeFormState => ({
   audioFileKey: "",
   audioSizeBytes: null,
   audioMimeType: "",
+  videoUrl: "",
   coverImageUrl: "",
   externalUrl: "",
   published: true,
@@ -109,6 +112,7 @@ export default function PodcastAdmin() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState<EpisodeFormState>(() => emptyForm(13));
   const [uploadingAudio, setUploadingAudio] = useState(false);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
 
   const rssUrl =
@@ -140,6 +144,7 @@ export default function PodcastAdmin() {
       audioFileKey: ep.audioFileKey ?? "",
       audioSizeBytes: ep.audioSizeBytes ?? null,
       audioMimeType: ep.audioMimeType ?? "",
+      videoUrl: ep.videoUrl ?? "",
       coverImageUrl: ep.coverImageUrl ?? "",
       externalUrl: ep.externalUrl ?? "",
       published: ep.published,
@@ -148,8 +153,9 @@ export default function PodcastAdmin() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleFileUpload = async (file: File, kind: "audio" | "cover") => {
+  const handleFileUpload = async (file: File, kind: "audio" | "video" | "cover") => {
     if (kind === "audio") setUploadingAudio(true);
+    else if (kind === "video") setUploadingVideo(true);
     else setUploadingCover(true);
 
     try {
@@ -174,6 +180,13 @@ export default function PodcastAdmin() {
           audioMimeType: data.mimeType,
         }));
         toast.success(`Uploaded audio: ${data.originalName}`);
+      } else if (kind === "video") {
+        setForm((prev) => ({
+          ...prev,
+          videoUrl: data.url,
+          audioSizeBytes: prev.audioSizeBytes ?? data.sizeBytes,
+        }));
+        toast.success(`Uploaded MP4 video: ${data.originalName}`);
       } else {
         setForm((prev) => ({ ...prev, coverImageUrl: data.url }));
         toast.success(`Uploaded cover art: ${data.originalName}`);
@@ -182,6 +195,7 @@ export default function PodcastAdmin() {
       toast.error(err?.message || "Upload failed.");
     } finally {
       if (kind === "audio") setUploadingAudio(false);
+      else if (kind === "video") setUploadingVideo(false);
       else setUploadingCover(false);
     }
   };
@@ -203,6 +217,7 @@ export default function PodcastAdmin() {
       audioFileKey: form.audioFileKey.trim() || null,
       audioSizeBytes: form.audioSizeBytes,
       audioMimeType: form.audioMimeType.trim() || null,
+      videoUrl: form.videoUrl.trim() || null,
       coverImageUrl: form.coverImageUrl.trim() || null,
       externalUrl: form.externalUrl.trim() || null,
       published: form.published,
@@ -243,6 +258,7 @@ export default function PodcastAdmin() {
   }
 
   const audioCount = episodes.filter((e) => Boolean(e.audioUrl)).length;
+  const videoCount = episodes.filter((e) => Boolean(e.videoUrl)).length;
 
   return (
     <div className="min-h-screen pt-28 pb-20" style={{ background: "var(--color-background)" }}>
@@ -261,7 +277,7 @@ export default function PodcastAdmin() {
               PODCAST &amp; RADIO MANAGER
             </h1>
             <p className="font-sans text-sm mt-1" style={{ color: "var(--color-muted-foreground)" }}>
-              Upload MP3/M4A/WAV podcast episodes, manage show notes, and publish automatically to your Apple Podcasts &amp; Spotify RSS feed.
+              Upload MP4 video &amp; MP3 audio podcast episodes, record in Riverside.fm, and publish automatically to your site &amp; RSS feed.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -295,7 +311,7 @@ export default function PodcastAdmin() {
                 {rssUrl}
               </div>
               <p className="font-sans text-xs mt-1.5" style={{ color: "var(--color-muted-foreground)" }}>
-                {episodes.length} total episodes ({audioCount} with uploaded audio). Paste this RSS URL into Apple Podcasts Connect or Spotify for Creators once you upload your first MP3 episode.
+                {episodes.length} total episodes ({videoCount} with video, {audioCount} with audio). Paste this RSS URL into Apple Podcasts Connect or Spotify for Creators.
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -312,6 +328,40 @@ export default function PodcastAdmin() {
                 <ExternalLink size={13} /> Preview XML
               </a>
             </div>
+          </div>
+        </div>
+
+        {/* Recording Studio Shortcuts (Riverside.fm, YouTube & Mac) */}
+        <div
+          className="rounded-xl border p-5 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4"
+          style={{ background: "var(--color-card)", borderColor: "var(--color-border)" }}
+        >
+          <div>
+            <div className="flex items-center gap-2 font-sans text-xs uppercase tracking-widest mb-1" style={{ color: "var(--color-gold)" }}>
+              <Video size={14} /> Record Video &amp; Audio Episodes
+            </div>
+            <p className="font-sans text-xs leading-relaxed" style={{ color: "var(--color-muted-foreground)" }}>
+              Record HD MP4 video podcasts solo or with remote guests in <strong style={{ color: "var(--color-foreground)" }}>Riverside.fm</strong> (free tier) or on your Mac with QuickTime / Zoom — then upload the MP4 right below or paste a YouTube link.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href="https://riverside.fm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline-gold py-2 px-4 text-xs"
+            >
+              <Video size={13} /> Open Riverside Studio
+            </a>
+            <a
+              href="https://studio.youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded border font-sans text-xs"
+              style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
+            >
+              <ExternalLink size={13} /> YouTube Studio
+            </a>
           </div>
         </div>
 
@@ -422,6 +472,45 @@ export default function PodcastAdmin() {
                 className="w-full px-3 py-2 rounded border font-sans text-sm"
                 style={{ background: "var(--color-input)", borderColor: "var(--color-border)", color: "var(--color-foreground)" }}
               />
+            </div>
+
+            {/* Video Upload (MP4/MOV/WebM) + YouTube/Vimeo URL */}
+            <div className="rounded-lg border p-4 space-y-3" style={{ borderColor: "rgba(212,168,67,0.35)", background: "rgba(212,168,67,0.04)" }}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="font-sans text-xs uppercase tracking-widest font-semibold flex items-center gap-1.5" style={{ color: "var(--color-gold)" }}>
+                    <Video size={13} /> Podcast Video (MP4, MOV, WebM up to 500 MB — or YouTube/Vimeo Link)
+                  </div>
+                  <div className="font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
+                    Upload an MP4 straight from Riverside / QuickTime / Zoom, or paste a YouTube or Vimeo link for unlimited 4K video streaming.
+                  </div>
+                </div>
+                <label className="btn-outline-gold py-2 px-4 text-xs cursor-pointer">
+                  {uploadingVideo ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
+                  {uploadingVideo ? "Uploading Video…" : "Upload MP4 Video"}
+                  <input
+                    type="file"
+                    accept="video/mp4,video/webm,video/quicktime,video/x-m4v,.mp4,.mov,.webm,.m4v"
+                    className="hidden"
+                    disabled={uploadingVideo}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) handleFileUpload(file, "video");
+                    }}
+                  />
+                </label>
+              </div>
+              <input
+                type="text"
+                placeholder="Or paste an MP4 URL, YouTube URL (https://youtu.be/...), or Vimeo link"
+                value={form.videoUrl}
+                onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
+                className="w-full px-3 py-2 rounded border font-sans text-xs"
+                style={{ background: "var(--color-input)", borderColor: "var(--color-border)", color: "var(--color-foreground)" }}
+              />
+              {form.videoUrl && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(form.videoUrl) && (
+                <video controls playsInline src={form.videoUrl} className="w-full max-h-64 rounded border mt-1" style={{ borderColor: "var(--color-border)" }} />
+              )}
             </div>
 
             {/* Audio Upload + Direct URL */}
@@ -568,6 +657,14 @@ export default function PodcastAdmin() {
                       >
                         {ep.category}
                       </span>
+                      {ep.videoUrl && (
+                        <span
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-sans text-[11px]"
+                          style={{ background: "rgba(96,165,250,0.15)", color: "#60a5fa" }}
+                        >
+                          <Video size={11} /> Video Ready
+                        </span>
+                      )}
                       <span
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-sans text-[11px]"
                         style={{
@@ -576,7 +673,7 @@ export default function PodcastAdmin() {
                         }}
                       >
                         {ep.audioUrl ? <CheckCircle2 size={11} /> : <Headphones size={11} />}
-                        {ep.audioUrl ? "Audio Ready (In RSS)" : "No MP3 Uploaded Yet"}
+                        {ep.audioUrl ? "Audio Ready (In RSS)" : ep.videoUrl ? "Video Only" : "No Media Uploaded Yet"}
                       </span>
                       {!ep.published && (
                         <span className="px-2 py-0.5 rounded-full font-sans text-[11px]" style={{ background: "rgba(239,68,68,0.15)", color: "#f87171" }}>
@@ -602,7 +699,7 @@ export default function PodcastAdmin() {
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded border font-sans text-xs"
                       style={{ borderColor: "var(--color-border)", color: "var(--color-gold)" }}
                     >
-                      <Edit3 size={12} /> {ep.audioUrl ? "Edit" : "Add Audio / Edit"}
+                      <Edit3 size={12} /> {ep.audioUrl || ep.videoUrl ? "Edit" : "Add Video / Audio"}
                     </button>
                     <button
                       type="button"

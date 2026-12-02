@@ -1114,6 +1114,7 @@ export const appRouter = router({
           audioFileKey: z.string().max(512).nullable().optional(),
           audioSizeBytes: z.number().int().min(0).nullable().optional(),
           audioMimeType: z.string().max(128).nullable().optional(),
+          videoUrl: z.string().max(2000).nullable().optional(),
           coverImageUrl: z.string().max(2000).nullable().optional(),
           externalUrl: z.string().max(2000).nullable().optional(),
           published: z.boolean().default(true),
@@ -1134,6 +1135,7 @@ export const appRouter = router({
           audioFileKey: input.audioFileKey?.trim() || null,
           audioSizeBytes: input.audioSizeBytes ?? null,
           audioMimeType: input.audioMimeType?.trim() || null,
+          videoUrl: input.videoUrl?.trim() || null,
           coverImageUrl: input.coverImageUrl?.trim() || null,
           externalUrl: input.externalUrl?.trim() || null,
           published: input.published,
@@ -1153,6 +1155,7 @@ export const appRouter = router({
           audioFileKey: z.string().max(512).nullable().optional(),
           audioSizeBytes: z.number().int().min(0).nullable().optional(),
           audioMimeType: z.string().max(128).nullable().optional(),
+          videoUrl: z.string().max(2000).nullable().optional(),
           coverImageUrl: z.string().max(2000).nullable().optional(),
           externalUrl: z.string().max(2000).nullable().optional(),
           published: z.boolean().optional(),
@@ -1170,6 +1173,7 @@ export const appRouter = router({
         if (rest.audioFileKey !== undefined) patch.audioFileKey = rest.audioFileKey?.trim() || null;
         if (rest.audioSizeBytes !== undefined) patch.audioSizeBytes = rest.audioSizeBytes;
         if (rest.audioMimeType !== undefined) patch.audioMimeType = rest.audioMimeType?.trim() || null;
+        if (rest.videoUrl !== undefined) patch.videoUrl = rest.videoUrl?.trim() || null;
         if (rest.coverImageUrl !== undefined) patch.coverImageUrl = rest.coverImageUrl?.trim() || null;
         if (rest.externalUrl !== undefined) patch.externalUrl = rest.externalUrl?.trim() || null;
         if (rest.published !== undefined) patch.published = rest.published;

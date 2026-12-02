@@ -277,6 +277,7 @@ export const podcastEpisodes = mysqlTable("podcast_episodes", {
   audioFileKey: varchar("audioFileKey", { length: 512 }),
   audioSizeBytes: int("audioSizeBytes"),
   audioMimeType: varchar("audioMimeType", { length: 128 }),
+  videoUrl: text("videoUrl"),
   coverImageUrl: text("coverImageUrl"),
   externalUrl: text("externalUrl"),
   published: boolean("published").default(true).notNull(),

@@ -40,10 +40,10 @@ const ADMIN_TOOLS = [
   {
     title: "Podcast & Radio Episodes",
     description:
-      "Upload MP3/M4A/WAV podcast episodes, manage show notes, play directly on your site (/podcast & /radio), and publish to your Apple Podcasts & Spotify RSS feed.",
+      "Upload MP4 video & MP3 audio podcast episodes, launch Riverside.fm studio, play directly on /podcast & /radio, and publish to your Apple Podcasts & Spotify RSS feed.",
     href: "/admin/podcast",
     icon: Mic,
-    badge: "Podcast + RSS",
+    badge: "Video + Audio RSS",
   },
   {
     title: "Contact Form Messages",

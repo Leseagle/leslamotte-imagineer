@@ -254,6 +254,7 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`audioFileKey\` varchar(512),
         \`audioSizeBytes\` int,
         \`audioMimeType\` varchar(128),
+        \`videoUrl\` text,
         \`coverImageUrl\` text,
         \`externalUrl\` text,
         \`published\` boolean NOT NULL DEFAULT true,
@@ -321,6 +322,16 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
     );
 
     // Seed initial 12 podcast episodes ONLY if podcast_episodes is empty
+    const [videoColRows] = await conn.execute<mysql.RowDataPacket[]>(
+      "SHOW COLUMNS FROM `podcast_episodes` LIKE 'videoUrl'"
+    );
+    if (videoColRows.length === 0) {
+      await conn.execute(
+        "ALTER TABLE `podcast_episodes` ADD COLUMN `videoUrl` text AFTER `audioMimeType`"
+      );
+      console.log("[DB Init] Added videoUrl column to podcast_episodes.");
+    }
+
     const [podRows] = await conn.execute<mysql.RowDataPacket[]>(
       "SELECT COUNT(*) AS cnt FROM `podcast_episodes`"
     );

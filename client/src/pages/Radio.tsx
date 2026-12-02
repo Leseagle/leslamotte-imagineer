@@ -18,6 +18,7 @@ import {
   RotateCw,
   Download,
   X,
+  Video,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
@@ -32,8 +33,31 @@ interface DisplayEpisode {
   date: string;
   category: string;
   audioUrl: string | null;
+  videoUrl: string | null;
   coverImageUrl: string | null;
   listenUrl: string;
+}
+
+function getEmbedVideoUrl(url: string): string | null {
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes("youtube.com")) {
+      const v = u.searchParams.get("v");
+      if (v) return `https://www.youtube.com/embed/${v}?autoplay=1`;
+      if (u.pathname.startsWith("/embed/")) return url;
+    }
+    if (u.hostname === "youtu.be") {
+      const id = u.pathname.replace(/^\/+/, "");
+      if (id) return `https://www.youtube.com/embed/${id}?autoplay=1`;
+    }
+    if (u.hostname.includes("vimeo.com")) {
+      const id = u.pathname.split("/").filter(Boolean).pop();
+      if (id && /^\d+$/.test(id)) return `https://player.vimeo.com/video/${id}?autoplay=1`;
+    }
+  } catch {
+    return null;
+  }
+  return null;
 }
 
 const FALLBACK_EPISODES: DisplayEpisode[] = [
@@ -47,6 +71,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "Jan 2024",
     category: "Motivation",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -60,6 +85,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "Nov 2023",
     category: "Faith & Creativity",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -73,6 +99,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "Sep 2023",
     category: "SolarTrek",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -86,6 +113,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "Jul 2023",
     category: "Publishing",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -99,6 +127,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "May 2023",
     category: "Entrepreneurship",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -112,6 +141,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "Mar 2023",
     category: "Q&A",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -125,6 +155,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "Jan 2023",
     category: "Motivation",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -138,6 +169,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "Nov 2022",
     category: "Faith & Creativity",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -151,6 +183,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "Sep 2022",
     category: "SolarTrek",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -164,6 +197,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "Jul 2022",
     category: "Entrepreneurship",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -177,6 +211,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "May 2022",
     category: "Publishing",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -190,6 +225,7 @@ const FALLBACK_EPISODES: DisplayEpisode[] = [
     date: "Mar 2022",
     category: "Motivation",
     audioUrl: null,
+    videoUrl: null,
     coverImageUrl: null,
     listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
@@ -264,10 +300,12 @@ function EpisodeCard({
   ep,
   isPlaying,
   onPlayEpisode,
+  onWatchVideo,
 }: {
   ep: DisplayEpisode;
   isPlaying: boolean;
   onPlayEpisode: (ep: DisplayEpisode) => void;
+  onWatchVideo: (ep: DisplayEpisode) => void;
 }) {
   const categoryColorRgb = CATEGORY_COLORS_RGB[ep.category] ?? "#d4a843";
 
@@ -316,10 +354,19 @@ function EpisodeCard({
             {ep.description}
           </p>
         </div>
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
           <div className="flex items-center gap-1 font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
             <Clock size={11} /> {ep.duration}
           </div>
+          {ep.videoUrl && (
+            <button
+              type="button"
+              onClick={() => onWatchVideo(ep)}
+              className="btn-outline-gold px-4 py-2 text-xs"
+            >
+              <Video size={12} /> Watch Video
+            </button>
+          )}
           {ep.audioUrl ? (
             <button
               type="button"
@@ -327,9 +374,9 @@ function EpisodeCard({
               className="btn-outline-gold px-4 py-2 text-xs"
             >
               {isPlaying ? <Pause size={12} /> : <Play size={12} fill="currentColor" />}
-              {isPlaying ? "Playing" : "Play Episode"}
+              {isPlaying ? "Playing" : "Play Audio"}
             </button>
-          ) : (
+          ) : !ep.videoUrl ? (
             <a
               href={ep.listenUrl}
               target="_blank"
@@ -349,7 +396,7 @@ function EpisodeCard({
             >
               <Play size={11} /> Listen
             </a>
-          )}
+          ) : null}
         </div>
       </div>
     </div>
@@ -374,6 +421,7 @@ export default function RadioPage() {
           date: formatDateLabel(ep.publishedAt),
           category: ep.category,
           audioUrl: ep.audioUrl ?? null,
+          videoUrl: ep.videoUrl ?? null,
           coverImageUrl: ep.coverImageUrl ?? null,
           listenUrl: ep.externalUrl || "https://www.youtube.com/@LesLaMotte",
         }))
@@ -386,10 +434,24 @@ export default function RadioPage() {
   const [sortOrder, setSortOrder] = useState<"latest" | "oldest">("latest");
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
-  // Built-in Podcast Audio Player state
+  // Built-in Podcast Audio + Video Player state
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const videoSectionRef = useRef<HTMLDivElement | null>(null);
   const [activeEpisode, setActiveEpisode] = useState<DisplayEpisode | null>(null);
+  const [activeVideoEpisode, setActiveVideoEpisode] = useState<DisplayEpisode | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+
+  const handleWatchVideo = (ep: DisplayEpisode) => {
+    if (!ep.videoUrl) return;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    }
+    setActiveVideoEpisode(ep);
+    setTimeout(() => {
+      videoSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 60);
+  };
   const [currentTime, setCurrentTime] = useState(0);
   const [audioDuration, setAudioDuration] = useState(0);
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -539,6 +601,54 @@ export default function RadioPage() {
           </div>
         </section>
 
+        {/* Active Video Podcast Theater Player */}
+        {activeVideoEpisode && activeVideoEpisode.videoUrl && (
+          <section ref={videoSectionRef} className="py-10 border-t" style={{ borderColor: "rgba(212, 168, 67, 0.35)" }}>
+            <div className="container max-w-4xl">
+              <div className="rounded-xl border overflow-hidden" style={{ borderColor: "var(--color-gold)", background: "#0b0a08" }}>
+                <div className="flex items-center justify-between px-5 py-3 border-b" style={{ borderColor: "var(--color-border)" }}>
+                  <div className="min-w-0">
+                    <span className="font-display text-sm tracking-wider mr-2" style={{ color: "var(--color-gold)" }}>
+                      {activeVideoEpisode.number}
+                    </span>
+                    <span className="font-sans text-sm font-semibold" style={{ color: "var(--color-foreground)" }}>
+                      {activeVideoEpisode.title}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideoEpisode(null)}
+                    className="p-1.5 rounded border shrink-0"
+                    style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+                <div className="w-full aspect-video bg-black">
+                  {getEmbedVideoUrl(activeVideoEpisode.videoUrl) ? (
+                    <iframe
+                      src={getEmbedVideoUrl(activeVideoEpisode.videoUrl)!}
+                      title={activeVideoEpisode.title}
+                      className="w-full h-full"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <video
+                      controls
+                      autoPlay
+                      playsInline
+                      src={activeVideoEpisode.videoUrl}
+                      poster={activeVideoEpisode.coverImageUrl || undefined}
+                      className="w-full h-full object-contain"
+                    />
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Featured / Latest Episode */}
         <RevealSection>
           <section className="py-16 border-t" style={{ borderColor: "var(--color-border)" }}>
@@ -600,10 +710,19 @@ export default function RadioPage() {
                     <p className="font-sans text-sm leading-relaxed mb-6" style={{ color: "var(--color-muted-foreground)" }}>
                       {latestEpisode.description}
                     </p>
-                    <div className="flex flex-wrap items-center gap-6">
+                    <div className="flex flex-wrap items-center gap-4">
                       <div className="flex items-center gap-2 font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                         <Clock size={12} /> {latestEpisode.duration}
                       </div>
+                      {latestEpisode.videoUrl && (
+                        <button
+                          type="button"
+                          onClick={() => handleWatchVideo(latestEpisode)}
+                          className="btn-outline-gold px-6 py-2"
+                        >
+                          <Video size={14} /> Watch Video
+                        </button>
+                      )}
                       {latestEpisode.audioUrl ? (
                         <button
                           type="button"
@@ -612,15 +731,15 @@ export default function RadioPage() {
                         >
                           {activeEpisode?.id === latestEpisode.id && isPlaying ? (
                             <>
-                              <Pause size={14} /> Pause Episode
+                              <Pause size={14} /> Pause Audio
                             </>
                           ) : (
                             <>
-                              <Play size={14} fill="currentColor" /> Play Episode
+                              <Play size={14} fill="currentColor" /> Play Audio
                             </>
                           )}
                         </button>
-                      ) : (
+                      ) : !latestEpisode.videoUrl ? (
                         <a
                           href={latestEpisode.listenUrl}
                           target="_blank"
@@ -629,7 +748,7 @@ export default function RadioPage() {
                         >
                           <Play size={14} fill="currentColor" /> Listen Now
                         </a>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 </div>
@@ -699,6 +818,7 @@ export default function RadioPage() {
                     ep={ep}
                     isPlaying={activeEpisode?.id === ep.id && isPlaying}
                     onPlayEpisode={handlePlayEpisode}
+                    onWatchVideo={handleWatchVideo}
                   />
                 </RevealSection>
               ))}

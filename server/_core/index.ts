@@ -57,6 +57,10 @@ const MIME_BY_EXT: Record<string, string> = {
   ".m4a": "audio/mp4",
   ".flac": "audio/flac",
   ".ogg": "audio/ogg",
+  ".mp4": "video/mp4",
+  ".m4v": "video/x-m4v",
+  ".mov": "video/quicktime",
+  ".webm": "video/webm",
 };
 
 async function startServer() {
@@ -237,8 +241,31 @@ async function startServer() {
         return;
       }
       const ext = path.extname(fullPath).toLowerCase();
-      res.setHeader("Content-Type", MIME_BY_EXT[ext] || "application/octet-stream");
+      const contentType = MIME_BY_EXT[ext] || "application/octet-stream";
+      const stat = fs.statSync(fullPath);
+      const fileSize = stat.size;
+      const rangeHeader = req.headers.range;
+
+      res.setHeader("Content-Type", contentType);
+      res.setHeader("Accept-Ranges", "bytes");
       res.setHeader("Cache-Control", "public, max-age=3600");
+
+      if (rangeHeader && /^bytes=\d*-\d*$/.test(rangeHeader)) {
+        const [startStr, endStr] = rangeHeader.replace(/^bytes=/, "").split("-");
+        const start = startStr ? parseInt(startStr, 10) : 0;
+        const end = endStr ? Math.min(parseInt(endStr, 10), fileSize - 1) : fileSize - 1;
+        if (Number.isNaN(start) || Number.isNaN(end) || start > end || start >= fileSize) {
+          res.status(416).setHeader("Content-Range", `bytes */${fileSize}`).end();
+          return;
+        }
+        res.status(206);
+        res.setHeader("Content-Range", `bytes ${start}-${end}/${fileSize}`);
+        res.setHeader("Content-Length", String(end - start + 1));
+        fs.createReadStream(fullPath, { start, end }).pipe(res);
+        return;
+      }
+
+      res.setHeader("Content-Length", String(fileSize));
       fs.createReadStream(fullPath).pipe(res);
     } catch {
       res.status(400).json({ error: "Invalid file path" });
@@ -487,10 +514,10 @@ async function startServer() {
     }
   });
 
-  // ── Podcast Audio & Cover Upload (admin only, up to 200 MB) ─────────────
+  // ── Podcast Audio, MP4 Video & Cover Upload (admin only, up to 500 MB) ──
   const podcastUpload = multer({
     storage: multer.memoryStorage(),
-    limits: { fileSize: 200 * 1024 * 1024 },
+    limits: { fileSize: 500 * 1024 * 1024 },
   });
   app.post("/api/podcast/upload", podcastUpload.single("file"), async (req: any, res: any) => {
     try {
@@ -514,23 +541,38 @@ async function startServer() {
         "audio/aac",
         "audio/flac",
       ];
+      const allowedVideo = [
+        "video/mp4",
+        "video/webm",
+        "video/quicktime",
+        "video/x-m4v",
+      ];
       const allowedImages = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-      const kind = req.body?.kind === "cover" ? "cover" : "audio";
-      const allowed = kind === "cover" ? allowedImages : allowedAudio;
+      const kind =
+        req.body?.kind === "cover"
+          ? "cover"
+          : req.body?.kind === "video"
+            ? "video"
+            : "audio";
+      const allowed =
+        kind === "cover" ? allowedImages : kind === "video" ? allowedVideo : allowedAudio;
       if (!allowed.includes(req.file.mimetype)) {
         res.status(400).json({
           error:
             kind === "cover"
               ? "Cover art must be JPG, PNG, WebP, or GIF"
-              : "Podcast audio must be MP3, M4A, WAV, OGG, AAC, or FLAC",
+              : kind === "video"
+                ? "Podcast video must be MP4, MOV, M4V, or WebM"
+                : "Podcast audio must be MP3, M4A, WAV, OGG, AAC, or FLAC",
         });
         return;
       }
       const suffix = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
-      const rawExt = (req.file.originalname.split(".").pop() || (kind === "cover" ? "jpg" : "mp3"))
+      const defaultExt = kind === "cover" ? "jpg" : kind === "video" ? "mp4" : "mp3";
+      const rawExt = (req.file.originalname.split(".").pop() || defaultExt)
         .toLowerCase()
         .replace(/[^a-z0-9]/g, "");
-      const ext = rawExt || (kind === "cover" ? "jpg" : "mp3");
+      const ext = rawExt || defaultExt;
       const key = `podcast/${kind}/${suffix}.${ext}`;
       const { url } = await storagePut(key, req.file.buffer, req.file.mimetype);
       res.json({

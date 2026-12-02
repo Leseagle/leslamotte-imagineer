@@ -164,6 +164,7 @@ function fallbackSeedEpisodes(): PodcastEpisode[] {
     audioFileKey: null,
     audioSizeBytes: null,
     audioMimeType: null,
+    videoUrl: null,
     coverImageUrl: null,
     externalUrl: ep.externalUrl,
     published: true,
@@ -275,8 +276,14 @@ export function buildPodcastRssXml(episodes: PodcastEpisode[], siteOrigin = "htt
     .map((ep) => {
       const pubDate = new Date(ep.publishedAt || ep.createdAt || Date.now()).toUTCString();
       const epLink = ep.externalUrl || showUrl;
-      const enclosureXml = ep.audioUrl
-        ? `\n      <enclosure url="${escapeXml(toAbsoluteUrl(ep.audioUrl, origin))}" length="${Math.max(0, ep.audioSizeBytes || 0)}" type="${escapeXml(ep.audioMimeType || "audio/mpeg")}" />`
+      const mediaEnclosureUrl = ep.audioUrl || (ep.videoUrl && /\.(mp4|m4v|mov|webm)(\?|$)/i.test(ep.videoUrl) ? ep.videoUrl : null);
+      const mediaEnclosureMime = ep.audioUrl
+        ? ep.audioMimeType || "audio/mpeg"
+        : ep.videoUrl?.toLowerCase().includes(".webm")
+          ? "video/webm"
+          : "video/mp4";
+      const enclosureXml = mediaEnclosureUrl
+        ? `\n      <enclosure url="${escapeXml(toAbsoluteUrl(mediaEnclosureUrl, origin))}" length="${Math.max(0, ep.audioSizeBytes || 0)}" type="${escapeXml(mediaEnclosureMime)}" />`
         : "";
       const imageXml = ep.coverImageUrl
         ? `\n      <itunes:image href="${escapeXml(toAbsoluteUrl(ep.coverImageUrl, origin))}" />`
