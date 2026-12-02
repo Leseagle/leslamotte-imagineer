@@ -1,10 +1,30 @@
 import { z } from "zod";
 import Stripe from "stripe";
 import { STRIPE_PRODUCTS } from "./stripeProducts";
-import { COOKIE_NAME } from "@shared/const";
+import { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
+import { sdk } from "./_core/sdk";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import {
+  listMusicCatalog,
+  createMusicAlbum,
+  updateMusicAlbum,
+  deleteMusicAlbum,
+  createMusicTrack,
+  bulkCreateMusicTracks,
+  updateMusicTrack,
+  deleteMusicTrack,
+  createMusicCheckout,
+  getMusicOrderBySessionId,
+  markMusicOrderPaid,
+  completeDemoOrder,
+  buildDownloadTracksForOrder,
+  listMusicOrders,
+  getStripeMode,
+  type OrderSummaryItem,
+} from "./musicStoreService";
+import { LES_STRIPE_ACCOUNT_EMAIL } from "./musicCatalogSeed";
 import {
   listPublishedPosts,
   getPostById,
@@ -62,6 +82,39 @@ export const appRouter = router({
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
+    adminLogin: publicProcedure
+      .input(
+        z.object({
+          email: z.string().email("Valid admin email required"),
+          passcode: z.string().optional(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        const email = input.email.trim().toLowerCase();
+        const allowedAdmins = ["les@leslamotte.com", "alamotte1956@gmail.com"];
+        if (!allowedAdmins.includes(email)) {
+          throw new Error("Access denied: unrecognized admin email.");
+        }
+        const expectedPasscode = (process.env.ADMIN_PASSWORD || "leslamotte2026").trim();
+        if (input.passcode !== undefined && input.passcode.trim() !== expectedPasscode) {
+          throw new Error("Invalid admin passcode.");
+        }
+        if (process.env.ADMIN_PASSWORD && !input.passcode) {
+          throw new Error("Admin passcode required.");
+        }
+        const openId = `local-admin:${email}`;
+        const displayName = email === "les@leslamotte.com" ? "Les LaMotte" : "Al LaMotte";
+        const token = await sdk.createSessionToken(openId, {
+          name: displayName,
+          expiresInMs: ONE_YEAR_MS,
+        });
+        const cookieOptions = getSessionCookieOptions(ctx.req);
+        ctx.res.cookie(COOKIE_NAME, token, { ...cookieOptions, maxAge: ONE_YEAR_MS });
+        return {
+          success: true,
+          user: { email, name: displayName, role: "admin" as const },
+        };
+      }),
     logout: publicProcedure.mutation(({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
@@ -408,6 +461,43 @@ export const appRouter = router({
     getOrderSummary: publicProcedure
       .input(z.object({ sessionId: z.string() }))
       .query(async ({ input }) => {
+        // Temporary Stripe Test Sandbox order (cs_demo_...)
+        if (input.sessionId.startsWith("cs_demo_")) {
+          const order = await getMusicOrderBySessionId(input.sessionId);
+          if (!order) throw new Error("Test order not found");
+          if (order.paymentStatus !== "paid") {
+            throw new Error("Payment not completed");
+          }
+          let items: OrderSummaryItem[] = [];
+          try {
+            items = JSON.parse(order.itemsSummaryJson || "[]");
+          } catch {
+            items = [];
+          }
+          const downloads = await buildDownloadTracksForOrder(order);
+          return {
+            sessionId: order.sessionId,
+            customerEmail: order.customerEmail ?? "",
+            customerName: order.customerName ?? "",
+            amountTotal: order.amountTotal,
+            currency: order.currency,
+            paymentStatus: order.paymentStatus,
+            createdAt: new Date(order.createdAt).getTime(),
+            productId: order.itemType,
+            stripeMode: "demo" as const,
+            lineItems: items.map((item) => ({
+              name: item.name,
+              quantity: item.quantity,
+              amountTotal: item.amountTotal,
+              currency: item.currency,
+            })),
+            paymentMethodType: "card",
+            cardBrand: "visa",
+            cardLast4: "4242",
+            downloads,
+          };
+        }
+
         const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" });
         const session = await stripe.checkout.sessions.retrieve(input.sessionId, {
           expand: ["line_items", "line_items.data.price.product", "payment_intent"],
@@ -415,6 +505,20 @@ export const appRouter = router({
 
         if (session.payment_status !== "paid") {
           throw new Error("Payment not completed");
+        }
+
+        // Sync music_orders table so downloads unlock immediately even without a webhook
+        let downloads: Awaited<ReturnType<typeof buildDownloadTracksForOrder>> = [];
+        const existingMusicOrder = await getMusicOrderBySessionId(session.id);
+        if (existingMusicOrder) {
+          const updated = await markMusicOrderPaid(session.id, {
+            customerEmail: session.customer_email ?? session.customer_details?.email ?? null,
+            customerName: session.customer_details?.name ?? null,
+            amountTotal: session.amount_total ?? undefined,
+          });
+          if (updated) {
+            downloads = await buildDownloadTracksForOrder(updated);
+          }
         }
 
         const lineItems = session.line_items?.data ?? [];
@@ -432,7 +536,8 @@ export const appRouter = router({
           currency: session.currency ?? "usd",
           paymentStatus: session.payment_status,
           createdAt: session.created * 1000, // convert to ms
-          productId: session.metadata?.product_id ?? "",
+          productId: session.metadata?.product_id ?? session.metadata?.item_type ?? "",
+          stripeMode: session.livemode ? ("live" as const) : ("test" as const),
           lineItems: lineItems.map((item) => ({
             name: item.description ?? (typeof item.price?.product === "object" ? (item.price?.product as import("stripe").Stripe.Product).name : "") ?? "",
             quantity: item.quantity ?? 1,
@@ -442,6 +547,7 @@ export const appRouter = router({
           paymentMethodType: paymentMethodDetails?.type ?? null,
           cardBrand: paymentMethodDetails?.card?.brand ?? null,
           cardLast4: paymentMethodDetails?.card?.last4 ?? null,
+          downloads,
         };
       }),
 
@@ -455,6 +561,240 @@ export const appRouter = router({
         category: p.category,
       }));
     }),
+  }),
+
+  // ── Music Store (Dynamic Albums + 40+ Individual Songs + Stripe Test Mode) ─
+  music: router({
+    listCatalog: publicProcedure.query(async () => {
+      return listMusicCatalog({ includeUnpublished: false });
+    }),
+
+    createCheckout: publicProcedure
+      .input(
+        z.object({
+          items: z
+            .array(
+              z.object({
+                type: z.enum(["album", "track"]),
+                id: z.number().int().positive(),
+              })
+            )
+            .min(1)
+            .max(50),
+          origin: z.string().url(),
+          customerEmail: z.string().email().optional(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        return createMusicCheckout({
+          items: input.items,
+          origin: input.origin,
+          customerEmail: input.customerEmail ?? ctx.user?.email ?? undefined,
+          customerName: ctx.user?.name ?? undefined,
+          allowTestSamplePricing: false,
+        });
+      }),
+
+    getDemoOrder: publicProcedure
+      .input(z.object({ sessionId: z.string() }))
+      .query(async ({ input }) => {
+        if (!input.sessionId.startsWith("cs_demo_")) {
+          throw new Error("Invalid test checkout session.");
+        }
+        const order = await getMusicOrderBySessionId(input.sessionId);
+        if (!order) throw new Error("Test checkout session not found.");
+        let items: OrderSummaryItem[] = [];
+        try {
+          items = JSON.parse(order.itemsSummaryJson || "[]");
+        } catch {
+          items = [];
+        }
+        return {
+          sessionId: order.sessionId,
+          amountTotal: order.amountTotal,
+          currency: order.currency,
+          paymentStatus: order.paymentStatus,
+          customerEmail: order.customerEmail ?? "",
+          customerName: order.customerName ?? "",
+          items,
+          stripeAccountEmail: LES_STRIPE_ACCOUNT_EMAIL,
+        };
+      }),
+
+    completeDemoOrder: publicProcedure
+      .input(
+        z.object({
+          sessionId: z.string(),
+          customerEmail: z.string().email("Please enter a valid email for your receipt & downloads"),
+          customerName: z.string().min(1, "Please enter a name"),
+        })
+      )
+      .mutation(async ({ input }) => {
+        return completeDemoOrder(input);
+      }),
+
+    // ── Admin Music Manager Procedures ──────────────────────────────────────
+    adminListCatalog: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+      return listMusicCatalog({ includeUnpublished: true });
+    }),
+
+    adminCreateAlbum: protectedProcedure
+      .input(
+        z.object({
+          title: z.string().min(1, "Album title is required"),
+          subtitle: z.string().nullable().optional(),
+          year: z.string().nullable().optional(),
+          description: z.string().nullable().optional(),
+          badge: z.string().nullable().optional(),
+          badgeColor: z.string().nullable().optional(),
+          editionType: z.enum(["original", "redo", "remastered", "deluxe"]).default("original"),
+          priceInCents: z.number().int().min(50).nullable().optional(),
+          coverImageUrl: z.string().nullable().optional(),
+          coverImageKey: z.string().nullable().optional(),
+          published: z.boolean().optional(),
+          sortOrder: z.number().int().optional(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Forbidden");
+        return createMusicAlbum(input);
+      }),
+
+    adminUpdateAlbum: protectedProcedure
+      .input(
+        z.object({
+          id: z.number().int().positive(),
+          title: z.string().min(1).optional(),
+          subtitle: z.string().nullable().optional(),
+          year: z.string().nullable().optional(),
+          description: z.string().nullable().optional(),
+          badge: z.string().nullable().optional(),
+          badgeColor: z.string().nullable().optional(),
+          editionType: z.enum(["original", "redo", "remastered", "deluxe"]).optional(),
+          priceInCents: z.number().int().min(50).nullable().optional(),
+          coverImageUrl: z.string().nullable().optional(),
+          coverImageKey: z.string().nullable().optional(),
+          published: z.boolean().optional(),
+          sortOrder: z.number().int().optional(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Forbidden");
+        const { id, ...data } = input;
+        return updateMusicAlbum(id, data);
+      }),
+
+    adminDeleteAlbum: protectedProcedure
+      .input(z.object({ id: z.number().int().positive() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Forbidden");
+        return deleteMusicAlbum(input.id);
+      }),
+
+    adminCreateTrack: protectedProcedure
+      .input(
+        z.object({
+          albumId: z.number().int().positive().nullable().optional(),
+          title: z.string().min(1, "Song title is required"),
+          trackNumber: z.number().int().min(1).optional(),
+          duration: z.string().nullable().optional(),
+          description: z.string().nullable().optional(),
+          priceInCents: z.number().int().min(50).nullable().optional(),
+          audioFileKey: z.string().nullable().optional(),
+          audioFileName: z.string().nullable().optional(),
+          audioMimeType: z.string().nullable().optional(),
+          previewFileKey: z.string().nullable().optional(),
+          previewUrl: z.string().nullable().optional(),
+          isSingle: z.boolean().optional(),
+          published: z.boolean().optional(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Forbidden");
+        return createMusicTrack(input);
+      }),
+
+    adminBulkCreateTracks: protectedProcedure
+      .input(
+        z.object({
+          albumId: z.number().int().positive().nullable().optional(),
+          titles: z.array(z.string().min(1)).min(1).max(100),
+          startingTrackNumber: z.number().int().min(1).optional(),
+          priceInCents: z.number().int().min(50).nullable().optional(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Forbidden");
+        return bulkCreateMusicTracks(input);
+      }),
+
+    adminUpdateTrack: protectedProcedure
+      .input(
+        z.object({
+          id: z.number().int().positive(),
+          albumId: z.number().int().positive().nullable().optional(),
+          title: z.string().min(1).optional(),
+          trackNumber: z.number().int().min(1).optional(),
+          duration: z.string().nullable().optional(),
+          description: z.string().nullable().optional(),
+          priceInCents: z.number().int().min(50).nullable().optional(),
+          audioFileKey: z.string().nullable().optional(),
+          audioFileName: z.string().nullable().optional(),
+          audioMimeType: z.string().nullable().optional(),
+          previewFileKey: z.string().nullable().optional(),
+          previewUrl: z.string().nullable().optional(),
+          isSingle: z.boolean().optional(),
+          published: z.boolean().optional(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Forbidden");
+        const { id, ...data } = input;
+        return updateMusicTrack(id, data);
+      }),
+
+    adminDeleteTrack: protectedProcedure
+      .input(z.object({ id: z.number().int().positive() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Forbidden");
+        return deleteMusicTrack(input.id);
+      }),
+
+    adminListOrders: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+      return listMusicOrders();
+    }),
+
+    adminCreateTestCheckout: protectedProcedure
+      .input(
+        z.object({
+          items: z
+            .array(
+              z.object({
+                type: z.enum(["album", "track"]),
+                id: z.number().int().positive(),
+              })
+            )
+            .min(1)
+            .max(50),
+          origin: z.string().url(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new Error("Forbidden");
+        const mode = getStripeMode();
+        if (mode === "live") {
+          throw new Error("Test sample checkout is disabled in Live Mode.");
+        }
+        return createMusicCheckout({
+          items: input.items,
+          origin: input.origin,
+          customerEmail: ctx.user.email ?? LES_STRIPE_ACCOUNT_EMAIL,
+          customerName: ctx.user.name ?? "Les LaMotte",
+          allowTestSamplePricing: true,
+        });
+      }),
   }),
   contactTracker: router({
     list: protectedProcedure.query(async ({ ctx }) => {

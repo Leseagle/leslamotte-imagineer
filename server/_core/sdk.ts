@@ -155,12 +155,15 @@ class SDKServer {
   }
 
   private getSessionSecret() {
-    const secret = ENV.cookieSecret;
+    const secret =
+      ENV.cookieSecret ||
+      process.env.ADMIN_PASSWORD ||
+      "leslamotte-imagineer-session-fallback-2026";
     return new TextEncoder().encode(secret);
   }
 
   /**
-   * Create a session token for a Manus user openId
+   * Create a session token for a user openId (works for both OAuth and standalone Admin login)
    * @example
    * const sessionToken = await sdk.createSessionToken(userInfo.openId);
    */
@@ -171,8 +174,8 @@ class SDKServer {
     return this.signSession(
       {
         openId,
-        appId: ENV.appId,
-        name: options.name || "",
+        appId: ENV.appId || "leslamotte-imagineer",
+        name: options.name || "Admin",
       },
       options
     );
@@ -268,6 +271,37 @@ class SDKServer {
 
     const sessionUserId = session.openId;
     const signedInAt = new Date();
+
+    // Standalone local admin session (works on Hostinger without Manus OAuth)
+    if (sessionUserId.startsWith("local-admin:")) {
+      const adminEmail = sessionUserId.slice("local-admin:".length).toLowerCase();
+      try {
+        await db.upsertUser({
+          openId: sessionUserId,
+          name: session.name || "Admin",
+          email: adminEmail,
+          loginMethod: "local-admin",
+          role: "admin",
+          lastSignedIn: signedInAt,
+        });
+        const dbUser = await db.getUserByOpenId(sessionUserId);
+        if (dbUser) return dbUser;
+      } catch {
+        // DB not reachable yet — return valid in-memory admin user so admin tools still work
+      }
+      return {
+        id: 0,
+        openId: sessionUserId,
+        name: session.name || "Admin",
+        email: adminEmail,
+        loginMethod: "local-admin",
+        role: "admin",
+        createdAt: signedInAt,
+        updatedAt: signedInAt,
+        lastSignedIn: signedInAt,
+      };
+    }
+
     let user = await db.getUserByOpenId(sessionUserId);
 
     // If user not in DB, sync from OAuth server automatically

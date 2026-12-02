@@ -1,9 +1,15 @@
-// Preconfigured storage helpers for Manus WebDev templates
-// Uses the Biz-provided storage proxy (Authorization: Bearer <token>)
+// Storage helper: uses Manus Forge proxy when configured, otherwise saves files
+// locally on disk (Hostinger / standalone Node.js) with separate public and protected paths.
 
-import { ENV } from './_core/env';
+import fs from "fs/promises";
+import path from "path";
+import { ENV } from "./_core/env";
 
 type StorageConfig = { baseUrl: string; apiKey: string };
+
+function hasForgeConfig(): boolean {
+  return Boolean(ENV.forgeApiUrl && ENV.forgeApiKey);
+}
 
 function getStorageConfig(): StorageConfig {
   const baseUrl = ENV.forgeApiUrl;
@@ -16,6 +22,23 @@ function getStorageConfig(): StorageConfig {
   }
 
   return { baseUrl: baseUrl.replace(/\/+$/, ""), apiKey };
+}
+
+export function getLocalStorageRoot(): string {
+  return path.resolve(process.env.STORAGE_DIR || path.join(process.cwd(), "storage_uploads"));
+}
+
+export function resolveLocalStoragePath(relKey: string): string {
+  const normalized = normalizeKey(relKey);
+  if (normalized.includes("..") || path.isAbsolute(normalized)) {
+    throw new Error("Invalid storage key");
+  }
+  const root = getLocalStorageRoot();
+  const fullPath = path.resolve(root, normalized);
+  if (!fullPath.startsWith(root + path.sep) && fullPath !== root) {
+    throw new Error("Invalid storage path traversal");
+  }
+  return fullPath;
 }
 
 function buildUploadUrl(baseUrl: string, relKey: string): URL {
@@ -46,7 +69,7 @@ function ensureTrailingSlash(value: string): string {
 }
 
 function normalizeKey(relKey: string): string {
-  return relKey.replace(/^\/+/, "");
+  return relKey.replace(/^\/+/, "").replace(/\\/g, "/");
 }
 
 function toFormData(
@@ -72,31 +95,69 @@ export async function storagePut(
   data: Buffer | Uint8Array | string,
   contentType = "application/octet-stream"
 ): Promise<{ key: string; url: string }> {
-  const { baseUrl, apiKey } = getStorageConfig();
   const key = normalizeKey(relKey);
-  const uploadUrl = buildUploadUrl(baseUrl, key);
-  const formData = toFormData(data, contentType, key.split("/").pop() ?? key);
-  const response = await fetch(uploadUrl, {
-    method: "POST",
-    headers: buildAuthHeaders(apiKey),
-    body: formData,
-  });
 
-  if (!response.ok) {
-    const message = await response.text().catch(() => response.statusText);
-    throw new Error(
-      `Storage upload failed (${response.status} ${response.statusText}): ${message}`
-    );
+  if (hasForgeConfig()) {
+    const { baseUrl, apiKey } = getStorageConfig();
+    const uploadUrl = buildUploadUrl(baseUrl, key);
+    const formData = toFormData(data, contentType, key.split("/").pop() ?? key);
+    const response = await fetch(uploadUrl, {
+      method: "POST",
+      headers: buildAuthHeaders(apiKey),
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const message = await response.text().catch(() => response.statusText);
+      throw new Error(
+        `Storage upload failed (${response.status} ${response.statusText}): ${message}`
+      );
+    }
+    const url = (await response.json()).url;
+    return { key, url };
   }
-  const url = (await response.json()).url;
+
+  // Standalone local disk storage (Hostinger / self-hosted Node.js)
+  const fullPath = resolveLocalStoragePath(key);
+  await fs.mkdir(path.dirname(fullPath), { recursive: true });
+  const buf = typeof data === "string" ? Buffer.from(data, "utf8") : Buffer.from(data);
+  await fs.writeFile(fullPath, buf);
+
+  // Private music files are never given a public URL — only served via paid download tokens
+  const isPrivate = key.startsWith("music-private/");
+  const url = isPrivate ? "" : `/api/uploads/${key}`;
   return { key, url };
 }
 
-export async function storageGet(relKey: string): Promise<{ key: string; url: string; }> {
-  const { baseUrl, apiKey } = getStorageConfig();
+export async function storageGet(relKey: string): Promise<{ key: string; url: string }> {
   const key = normalizeKey(relKey);
+  if (hasForgeConfig()) {
+    const { baseUrl, apiKey } = getStorageConfig();
+    return {
+      key,
+      url: await buildDownloadUrl(baseUrl, key, apiKey),
+    };
+  }
+  const isPrivate = key.startsWith("music-private/");
   return {
     key,
-    url: await buildDownloadUrl(baseUrl, key, apiKey),
+    url: isPrivate ? "" : `/api/uploads/${key}`,
   };
+}
+
+export async function storageReadBuffer(relKey: string): Promise<Buffer | null> {
+  const key = normalizeKey(relKey);
+  if (hasForgeConfig()) {
+    const { url } = await storageGet(key);
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const arr = await res.arrayBuffer();
+    return Buffer.from(arr);
+  }
+  try {
+    const fullPath = resolveLocalStoragePath(key);
+    return await fs.readFile(fullPath);
+  } catch {
+    return null;
+  }
 }

@@ -1,5 +1,7 @@
 import "dotenv/config";
 import express from "express";
+import fs from "fs";
+import path from "path";
 import { createServer } from "http";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
@@ -10,7 +12,16 @@ import { serveStatic, setupVite } from "./vite";
 import { registerStorageProxy } from "./storageProxy";
 import Stripe from "stripe";
 import { streamReceiptPdf } from "../receiptPdf";
-import { storagePut } from "../storage";
+import { storagePut, storageReadBuffer, resolveLocalStoragePath } from "../storage";
+import { sdk } from "./sdk";
+import { ensureDatabaseTables } from "../dbInit";
+import {
+  getStripeClient,
+  getMusicOrderBySessionId,
+  markMusicOrderPaid,
+  getRawTrackForDownload,
+  type OrderSummaryItem,
+} from "../musicStoreService";
 import multer from "multer";
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -32,9 +43,68 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
   throw new Error(`No available port found starting from ${startPort}`);
 }
 
+const MIME_BY_EXT: Record<string, string> = {
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".pdf": "application/pdf",
+  ".mp3": "audio/mpeg",
+  ".wav": "audio/wav",
+  ".m4a": "audio/mp4",
+  ".flac": "audio/flac",
+  ".ogg": "audio/ogg",
+};
+
 async function startServer() {
+  // Auto-initialize MySQL tables (including music_albums, music_tracks, music_orders) on boot
+  ensureDatabaseTables().catch((err) => {
+    console.warn("[Startup] Database init deferred:", err);
+  });
+
   const app = express();
   const server = createServer(app);
+
+  // ── Stripe Webhook (MUST be mounted BEFORE express.json for raw signature verification) ──
+  app.post(
+    "/api/stripe/webhook",
+    express.raw({ type: "application/json" }),
+    async (req, res) => {
+      try {
+        const stripe = getStripeClient();
+        if (!stripe) {
+          res.status(200).json({ received: true, mode: "demo" });
+          return;
+        }
+        const sig = req.headers["stripe-signature"];
+        const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+        let event: Stripe.Event;
+
+        if (webhookSecret && typeof sig === "string") {
+          event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
+        } else {
+          event = JSON.parse(req.body.toString("utf8")) as Stripe.Event;
+        }
+
+        if (event.type === "checkout.session.completed") {
+          const session = event.data.object as Stripe.Checkout.Session;
+          if (session.payment_status === "paid") {
+            await markMusicOrderPaid(session.id, {
+              customerEmail: session.customer_email ?? session.customer_details?.email ?? null,
+              customerName: session.customer_details?.name ?? null,
+              amountTotal: session.amount_total ?? undefined,
+            });
+          }
+        }
+        res.json({ received: true });
+      } catch (err) {
+        console.error("[Stripe Webhook] Error:", err);
+        res.status(400).json({ error: "Webhook error" });
+      }
+    }
+  );
+
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
@@ -42,7 +112,135 @@ async function startServer() {
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
 
-  // ── PDF Receipt download ──────────────────────────────────────────────────
+  // ── Public Local Uploads (covers, previews, media kit — NEVER music-private) ──
+  app.get("/api/uploads/*", (req, res) => {
+    try {
+      const relKey = decodeURIComponent((req.params as Record<string, string>)[0] || "");
+      if (!relKey || relKey.startsWith("music-private/") || relKey.includes("..")) {
+        res.status(403).json({ error: "Forbidden" });
+        return;
+      }
+      const fullPath = resolveLocalStoragePath(relKey);
+      if (!fs.existsSync(fullPath)) {
+        res.status(404).json({ error: "File not found" });
+        return;
+      }
+      const ext = path.extname(fullPath).toLowerCase();
+      res.setHeader("Content-Type", MIME_BY_EXT[ext] || "application/octet-stream");
+      res.setHeader("Cache-Control", "public, max-age=3600");
+      fs.createReadStream(fullPath).pipe(res);
+    } catch {
+      res.status(400).json({ error: "Invalid file path" });
+    }
+  });
+
+  // ── Protected Music Download (requires valid paid order downloadToken) ──
+  app.get("/api/music/download/:token/:trackId", async (req, res) => {
+    try {
+      const { token, trackId } = req.params;
+      const numericTrackId = Number(trackId);
+      if (!token || !Number.isInteger(numericTrackId) || numericTrackId <= 0) {
+        res.status(400).json({ error: "Invalid download request" });
+        return;
+      }
+      const access = await getRawTrackForDownload(token, numericTrackId);
+      if (!access) {
+        res.status(403).json({ error: "Download link is invalid or payment not verified." });
+        return;
+      }
+      const { track } = access;
+      if (!track.audioFileKey) {
+        res.status(404).json({
+          error: `The audio file for "${track.title}" has not been uploaded yet. Please upload it in Admin → Music Store.`,
+        });
+        return;
+      }
+      const buffer = await storageReadBuffer(track.audioFileKey);
+      if (!buffer) {
+        res.status(404).json({ error: "Audio file not found in storage." });
+        return;
+      }
+      const safeFileName = (track.audioFileName || `${track.slug}.mp3`).replace(/["\r\n]/g, "");
+      res.setHeader("Content-Type", track.audioMimeType || "audio/mpeg");
+      res.setHeader("Content-Disposition", `attachment; filename="${safeFileName}"`);
+      res.setHeader("Content-Length", String(buffer.length));
+      res.send(buffer);
+    } catch (err) {
+      console.error("[Music Download] Error:", err);
+      if (!res.headersSent) {
+        res.status(500).json({ error: "Failed to download track" });
+      }
+    }
+  });
+
+  // ── Admin Music File Upload (full audio -> protected music-private; preview/cover -> public) ──
+  const musicUpload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 100 * 1024 * 1024 }, // up to 100MB for WAV/FLAC masters
+  });
+  app.post("/api/music/upload", musicUpload.single("file"), async (req: any, res: any) => {
+    try {
+      const user = await sdk.authenticateRequest(req).catch(() => null);
+      if (!user || user.role !== "admin") {
+        res.status(401).json({ error: "Admin authentication required" });
+        return;
+      }
+      if (!req.file) {
+        res.status(400).json({ error: "No file provided" });
+        return;
+      }
+      const kind = String(req.body?.kind || "audio");
+      const allowedAudio = [
+        "audio/mpeg",
+        "audio/mp3",
+        "audio/wav",
+        "audio/x-wav",
+        "audio/wave",
+        "audio/mp4",
+        "audio/x-m4a",
+        "audio/aac",
+        "audio/flac",
+        "audio/ogg",
+        "application/octet-stream",
+      ];
+      const allowedImages = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+
+      if (kind === "cover") {
+        if (!allowedImages.includes(req.file.mimetype)) {
+          res.status(400).json({ error: "Cover art must be JPG, PNG, WebP, or GIF" });
+          return;
+        }
+      } else {
+        if (!allowedAudio.includes(req.file.mimetype)) {
+          res.status(400).json({ error: "Audio file must be MP3, WAV, M4A, FLAC, or OGG" });
+          return;
+        }
+      }
+
+      const suffix = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      const ext = (req.file.originalname.split(".").pop() ?? "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const prefix =
+        kind === "cover"
+          ? "music-public/covers"
+          : kind === "preview"
+          ? "music-public/previews"
+          : "music-private/tracks";
+      const key = `${prefix}/${suffix}.${ext}`;
+      const { url } = await storagePut(key, req.file.buffer, req.file.mimetype);
+      res.json({
+        key,
+        url,
+        fileName: req.file.originalname,
+        mimeType: req.file.mimetype,
+        size: req.file.size,
+      });
+    } catch (err) {
+      console.error("[Music Upload]", err);
+      res.status(500).json({ error: "Music file upload failed" });
+    }
+  });
+
+  // ── PDF Receipt download (supports real Stripe AND temporary cs_demo_ test orders) ──
   app.get("/api/receipt/:sessionId", async (req, res) => {
     try {
       const { sessionId } = req.params;
@@ -50,6 +248,41 @@ async function startServer() {
         res.status(400).json({ error: "Invalid session ID" });
         return;
       }
+
+      if (sessionId.startsWith("cs_demo_")) {
+        const order = await getMusicOrderBySessionId(sessionId);
+        if (!order || order.paymentStatus !== "paid") {
+          res.status(402).json({ error: "Test payment not completed" });
+          return;
+        }
+        let items: OrderSummaryItem[] = [];
+        try {
+          items = JSON.parse(order.itemsSummaryJson || "[]");
+        } catch {
+          items = [];
+        }
+        streamReceiptPdf(
+          {
+            sessionId: order.sessionId,
+            customerName: order.customerName ?? "Test Customer",
+            customerEmail: order.customerEmail ?? "test@example.com",
+            amountTotal: order.amountTotal,
+            currency: order.currency,
+            createdAt: new Date(order.createdAt).getTime(),
+            lineItems: items.map((item) => ({
+              name: `[TEST MODE] ${item.name}`,
+              quantity: item.quantity,
+              amountTotal: item.amountTotal,
+              currency: item.currency,
+            })),
+            cardBrand: "visa",
+            cardLast4: "4242",
+          },
+          res
+        );
+        return;
+      }
+
       const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" });
       const session = await stripe.checkout.sessions.retrieve(sessionId, {
         expand: ["line_items", "line_items.data.price.product", "payment_intent"],
@@ -87,6 +320,7 @@ async function startServer() {
       }
     }
   });
+
   // ── Media Kit file upload ─────────────────────────────────────────────────
   const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024 } });
   app.post("/api/media-kit/upload", upload.single("file"), async (req: any, res: any) => {

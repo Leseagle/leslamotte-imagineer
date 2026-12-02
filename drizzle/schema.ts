@@ -189,3 +189,77 @@ export const emailTemplates = mysqlTable("email_templates", {
 });
 export type EmailTemplate = typeof emailTemplates.$inferSelect;
 export type InsertEmailTemplate = typeof emailTemplates.$inferInsert;
+
+// ── Music Store: Albums (unlimited — supports original & redo/remastered editions) ──
+export const musicAlbums = mysqlTable("music_albums", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 140 }).notNull().unique(),
+  title: varchar("title", { length: 255 }).notNull(),
+  subtitle: varchar("subtitle", { length: 255 }),
+  year: varchar("year", { length: 16 }).default("2026"),
+  description: text("description"),
+  badge: varchar("badge", { length: 100 }),
+  badgeColor: varchar("badgeColor", { length: 32 }).default("gold"),
+  editionType: varchar("editionType", { length: 32 }).notNull().default("original"),
+  // Nullable: null means "price not set yet" (Les enters prices when ready)
+  priceInCents: int("priceInCents"),
+  coverImageUrl: varchar("coverImageUrl", { length: 1024 }),
+  coverImageKey: varchar("coverImageKey", { length: 512 }),
+  zipFileKey: varchar("zipFileKey", { length: 512 }),
+  stripeProductId: varchar("stripeProductId", { length: 128 }),
+  stripePriceId: varchar("stripePriceId", { length: 128 }),
+  published: boolean("published").notNull().default(true),
+  sortOrder: int("sortOrder").notNull().default(0),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type MusicAlbum = typeof musicAlbums.$inferSelect;
+export type InsertMusicAlbum = typeof musicAlbums.$inferInsert;
+
+// ── Music Store: Individual Songs / Tracks (unlimited — easily holds 40+ songs) ──
+export const musicTracks = mysqlTable("music_tracks", {
+  id: int("id").autoincrement().primaryKey(),
+  albumId: int("albumId"),
+  slug: varchar("slug", { length: 160 }).notNull().unique(),
+  title: varchar("title", { length: 255 }).notNull(),
+  trackNumber: int("trackNumber").notNull().default(1),
+  duration: varchar("duration", { length: 16 }),
+  description: text("description"),
+  // Nullable: null means "price not set yet" (Les enters prices when ready)
+  priceInCents: int("priceInCents"),
+  audioFileKey: varchar("audioFileKey", { length: 512 }),
+  audioFileName: varchar("audioFileName", { length: 255 }),
+  audioMimeType: varchar("audioMimeType", { length: 100 }),
+  previewFileKey: varchar("previewFileKey", { length: 512 }),
+  previewUrl: varchar("previewUrl", { length: 1024 }),
+  stripeProductId: varchar("stripeProductId", { length: 128 }),
+  stripePriceId: varchar("stripePriceId", { length: 128 }),
+  isSingle: boolean("isSingle").notNull().default(true),
+  published: boolean("published").notNull().default(true),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type MusicTrack = typeof musicTracks.$inferSelect;
+export type InsertMusicTrack = typeof musicTracks.$inferInsert;
+
+// ── Music Store: Orders & Verified Download Delivery ───────────────────────────
+export const musicOrders = mysqlTable("music_orders", {
+  id: int("id").autoincrement().primaryKey(),
+  sessionId: varchar("sessionId", { length: 255 }).notNull().unique(),
+  downloadToken: varchar("downloadToken", { length: 128 }).notNull().unique(),
+  stripeMode: varchar("stripeMode", { length: 16 }).notNull().default("test"),
+  itemType: varchar("itemType", { length: 32 }).notNull().default("cart"),
+  albumId: int("albumId"),
+  trackIdsJson: text("trackIdsJson"),
+  itemsSummaryJson: text("itemsSummaryJson"),
+  customerEmail: varchar("customerEmail", { length: 320 }),
+  customerName: varchar("customerName", { length: 255 }),
+  amountTotal: int("amountTotal").notNull().default(0),
+  currency: varchar("currency", { length: 16 }).notNull().default("usd"),
+  paymentStatus: varchar("paymentStatus", { length: 32 }).notNull().default("pending"),
+  downloadCount: int("downloadCount").notNull().default(0),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type MusicOrder = typeof musicOrders.$inferSelect;
+export type InsertMusicOrder = typeof musicOrders.$inferInsert;

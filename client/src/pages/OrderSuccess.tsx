@@ -83,11 +83,15 @@ export default function OrderSuccess() {
   // TypeScript guard — data is guaranteed non-null here (loading/error handled above)
   if (!data) return null;
 
-  const isMusic = data.lineItems.some((item) =>
-    ["album", "sunrise", "gospel", "country", "digital"].some((kw) =>
-      item.name.toLowerCase().includes(kw)
-    )
-  );
+  const downloads = data.downloads ?? [];
+  const isMusic =
+    downloads.length > 0 ||
+    data.lineItems.some((item) =>
+      ["album", "sunrise", "gospel", "country", "digital", "track", "single"].some((kw) =>
+        item.name.toLowerCase().includes(kw)
+      )
+    );
+  const isTestMode = data.stripeMode && data.stripeMode !== "live";
 
   return (
     <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
@@ -112,6 +116,7 @@ export default function OrderSuccess() {
             className="inline-block font-sans text-xs tracking-widest uppercase px-3 py-1 rounded mb-4"
             style={{ background: "rgba(212,168,67,0.12)", color: "#d4a843", border: "1px solid rgba(212,168,67,0.3)" }}
           >
+            {isTestMode ? "Test Mode · " : ""}
             {isMusic ? "Digital Purchase Confirmed" : "Order Confirmed"}
           </div>
 
@@ -119,7 +124,9 @@ export default function OrderSuccess() {
             THANK YOU{data.customerName ? `, ${data.customerName.split(" ")[0].toUpperCase()}` : ""}!
           </h1>
           <p className="font-sans text-base" style={{ color: "var(--color-muted)" }}>
-            {isMusic
+            {downloads.length > 0
+              ? "Your digital music purchase is complete. Download your tracks directly below."
+              : isMusic
               ? "Your digital album purchase is complete. A download link will be sent to your email."
               : "Your order has been placed successfully. You'll receive a confirmation email shortly."}
           </p>
@@ -128,6 +135,61 @@ export default function OrderSuccess() {
 
       {/* Order summary card */}
       <div className="max-w-2xl mx-auto px-4 py-12">
+
+        {/* Verified Music Downloads */}
+        {downloads.length > 0 && (
+          <div
+            className="rounded-lg overflow-hidden mb-6"
+            style={{ border: "1px solid rgba(212,168,67,0.45)", background: "#231f1b" }}
+          >
+            <div
+              className="px-6 py-4 flex items-center justify-between gap-2"
+              style={{ borderBottom: "1px solid var(--color-border)", background: "rgba(212,168,67,0.1)" }}
+            >
+              <div className="flex items-center gap-2">
+                <Music size={16} style={{ color: "#d4a843" }} />
+                <span className="font-sans text-xs tracking-widest uppercase font-semibold" style={{ color: "#d4a843" }}>
+                  Your Music Downloads ({downloads.length})
+                </span>
+              </div>
+              <span className="font-sans text-[11px]" style={{ color: "var(--color-muted)" }}>
+                Verified purchase links
+              </span>
+            </div>
+            <div className="divide-y" style={{ borderColor: "var(--color-border)" }}>
+              {downloads.map((track) => (
+                <div key={track.trackId} className="px-6 py-3.5 flex items-center justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="font-sans text-sm font-medium truncate" style={{ color: "var(--color-foreground)" }}>
+                      {String(track.trackNumber).padStart(2, "0")}. {track.title}
+                    </p>
+                    {track.albumTitle && (
+                      <p className="font-sans text-xs truncate" style={{ color: "var(--color-muted)" }}>
+                        {track.albumTitle}
+                        {track.duration ? ` · ${track.duration}` : ""}
+                      </p>
+                    )}
+                  </div>
+                  {track.hasAudioFile ? (
+                    <a
+                      href={track.downloadUrl}
+                      className="btn-outline-gold px-4 py-2 text-xs shrink-0 inline-flex items-center gap-1.5"
+                    >
+                      <Download size={13} /> Download
+                    </a>
+                  ) : (
+                    <span
+                      className="font-sans text-xs px-3 py-1.5 rounded border shrink-0"
+                      style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
+                    >
+                      Audio Upload Pending
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Order items */}
         <div

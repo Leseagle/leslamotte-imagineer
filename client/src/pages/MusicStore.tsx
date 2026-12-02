@@ -1,66 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "wouter";
 import NavLink from "@/components/NavLink";
-import { Music, ExternalLink, ShoppingCart, Headphones, Award, Play, CreditCard, Loader2 } from "lucide-react";
+import {
+  Music,
+  ExternalLink,
+  ShoppingCart,
+  Headphones,
+  Award,
+  Play,
+  Pause,
+  CreditCard,
+  Loader2,
+  Plus,
+  Check,
+  Trash2,
+  X,
+  Disc3,
+  FlaskConical,
+} from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
-
-const ALBUMS = [
-  {
-    title: "Sunrise: A New Tomorrow",
-    year: "2022",
-    description: "Les LaMotte's award-winning gospel album. Winner of the AKA PIMA Gospel Album of the Year. A powerful collection of original songs blending country, gospel, and inspirational themes.",
-    tracks: ["Sunrise", "A New Tomorrow", "Walk By Faith", "Imagineer Your Future", "His Amazing Grace", "Rise Up", "New Day Dawning", "Stand Firm"],
-    badge: "AKA PIMA Award Winner",
-    badgeColor: "gold",
-    streamLinks: [
-      { name: "Spotify", url: "https://open.spotify.com/search/Les%20LaMotte", icon: "🎵" },
-      { name: "Apple Music", url: "https://music.apple.com/search?term=Les+LaMotte", icon: "🎵" },
-      { name: "Amazon Music", url: "https://music.amazon.com/search/Les+LaMotte", icon: "🎵" },
-      { name: "YouTube Music", url: "https://music.youtube.com/search?q=Les+LaMotte", icon: "🎵" },
-    ],
-    buyLinks: [
-      { name: "Amazon", url: "https://www.amazon.com/s?k=Les+LaMotte+Sunrise", icon: "🛒" },
-      { name: "iTunes", url: "https://music.apple.com/search?term=Les+LaMotte", icon: "🛒" },
-    ],
-    stripeProductId: "album-sunrise",
-    price: "$9.99",
-  },
-  {
-    title: "Gospel Inspirations",
-    year: "2019",
-    description: "A heartfelt collection of gospel standards and original compositions. Les brings his signature blend of country warmth and spiritual depth to timeless hymns and new inspirational songs.",
-    tracks: ["Amazing Grace (New Arrangement)", "How Great Thou Art", "Blessed Assurance", "In The Garden", "His Eye Is On The Sparrow", "I'll Fly Away"],
-    badge: "Fan Favorite",
-    badgeColor: "burgundy",
-    streamLinks: [
-      { name: "Spotify", url: "https://open.spotify.com/search/Les%20LaMotte", icon: "🎵" },
-      { name: "Apple Music", url: "https://music.apple.com/search?term=Les+LaMotte", icon: "🎵" },
-    ],
-    buyLinks: [
-      { name: "Amazon", url: "https://www.amazon.com/s?k=Les+LaMotte+Gospel", icon: "🛒" },
-    ],
-    stripeProductId: "album-gospel",
-    price: "$9.99",
-  },
-  {
-    title: "Country Roads & Faith",
-    year: "2016",
-    description: "Les's debut album that launched his music career. A deeply personal record exploring themes of faith, family, and the American spirit through original country-gospel songwriting.",
-    tracks: ["Country Roads", "Faith Like A Mustard Seed", "Home Is Where The Heart Is", "Mama's Prayer", "Sunday Morning", "Simple Man"],
-    badge: "Debut Album",
-    badgeColor: "muted",
-    streamLinks: [
-      { name: "Spotify", url: "https://open.spotify.com/search/Les%20LaMotte", icon: "🎵" },
-      { name: "Apple Music", url: "https://music.apple.com/search?term=Les+LaMotte", icon: "🎵" },
-    ],
-    buyLinks: [
-      { name: "Amazon", url: "https://www.amazon.com/s?k=Les+LaMotte+Country", icon: "🛒" },
-    ],
-    stripeProductId: "album-country",
-    price: "$9.99",
-  },
-];
 
 const STREAMING_PLATFORMS = [
   { name: "Spotify", url: "https://open.spotify.com/search/Les%20LaMotte", color: "#1DB954", description: "Stream all albums" },
@@ -71,66 +29,131 @@ const STREAMING_PLATFORMS = [
   { name: "iHeart Radio", url: "https://www.iheart.com/search/?keywords=Les+LaMotte", color: "#C6002B", description: "Free streaming" },
 ];
 
-function useReveal() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { el.classList.add("revealed"); obs.disconnect(); } },
-      { threshold: 0.1 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-  return ref;
+type CartItem = {
+  key: string;
+  type: "album" | "track";
+  id: number;
+  title: string;
+  subtitle?: string;
+  priceInCents: number;
+};
+
+function formatPrice(cents: number | null | undefined): string | null {
+  if (cents == null || cents <= 0) return null;
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(cents / 100);
 }
 
-function RevealSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const ref = useReveal();
-  return <div ref={ref} className={`reveal-section ${className}`}>{children}</div>;
-}
-
-function BuyDirectButton({ productId, label = "Buy Direct" }: { productId: string; label?: string }) {
-  const [loading, setLoading] = useState(false);
-  const createCheckout = trpc.shop.createCheckout.useMutation();
-
-  const handleBuy = async () => {
-    setLoading(true);
-    try {
-      toast.info("Redirecting to secure checkout…");
-      const { url } = await createCheckout.mutateAsync({
-        productId,
-        origin: window.location.origin,
-        quantity: 1,
-      });
-      window.open(url, "_blank");
-    } catch {
-      toast.error("Could not open checkout. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <button
-      onClick={handleBuy}
-      disabled={loading}
-      className="btn-outline-gold px-4 py-2 text-xs disabled:opacity-60"
-    >
-      {loading ? <Loader2 size={11} className="animate-spin" /> : <CreditCard size={11} />}
-      {loading ? "Opening…" : label}
-    </button>
-  );
+function editionLabel(editionType?: string | null): string | null {
+  if (!editionType || editionType === "original") return null;
+  if (editionType === "redo") return "New Redo Edition";
+  if (editionType === "remastered") return "Remastered";
+  if (editionType === "deluxe") return "Deluxe Edition";
+  return editionType;
 }
 
 export default function MusicStore() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const { data: catalog, isLoading } = trpc.music.listCatalog.useQuery();
+  const createCheckout = trpc.music.createCheckout.useMutation();
+
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [checkingOutKey, setCheckingOutKey] = useState<string | null>(null);
+  const [playingTrackId, setPlayingTrackId] = useState<number | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      audioRef.current?.pause();
+    };
+  }, []);
+
+  const togglePreview = (trackId: number, previewUrl: string) => {
+    if (playingTrackId === trackId) {
+      audioRef.current?.pause();
+      setPlayingTrackId(null);
+      return;
+    }
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+    const audio = new Audio(previewUrl);
+    audio.onended = () => setPlayingTrackId(null);
+    audio.onerror = () => {
+      setPlayingTrackId(null);
+      toast.error("Preview could not be played.");
+    };
+    audio.play().catch(() => {
+      setPlayingTrackId(null);
+      toast.error("Preview could not be played.");
+    });
+    audioRef.current = audio;
+    setPlayingTrackId(trackId);
+  };
+
+  const addToCart = (item: CartItem) => {
+    setCart((prev) => {
+      if (prev.some((x) => x.key === item.key)) {
+        toast.info(`"${item.title}" is already in your cart.`);
+        return prev;
+      }
+      toast.success(`Added "${item.title}" to cart.`);
+      return [...prev, item];
+    });
+  };
+
+  const removeFromCart = (key: string) => {
+    setCart((prev) => prev.filter((x) => x.key !== key));
+  };
+
+  const handleInstantBuy = async (item: { type: "album" | "track"; id: number; key: string }) => {
+    setCheckingOutKey(item.key);
+    try {
+      toast.info("Opening secure checkout…");
+      const { url } = await createCheckout.mutateAsync({
+        items: [{ type: item.type, id: item.id }],
+        origin: window.location.origin,
+      });
+      window.location.href = url;
+    } catch (err: any) {
+      toast.error(err?.message || "Could not open checkout. Please try again.");
+    } finally {
+      setCheckingOutKey(null);
+    }
+  };
+
+  const handleCartCheckout = async () => {
+    if (cart.length === 0) return;
+    setCheckingOutKey("cart");
+    try {
+      toast.info("Opening secure checkout…");
+      const { url } = await createCheckout.mutateAsync({
+        items: cart.map((c) => ({ type: c.type, id: c.id })),
+        origin: window.location.origin,
+      });
+      window.location.href = url;
+    } catch (err: any) {
+      toast.error(err?.message || "Could not open checkout. Please try again.");
+    } finally {
+      setCheckingOutKey(null);
+    }
+  };
+
+  const cartTotalCents = cart.reduce((sum, item) => sum + item.priceInCents, 0);
+  const albums = catalog?.albums ?? [];
+  const singles = catalog?.standaloneSingles ?? [];
+  const stripeMode = catalog?.stripeMode ?? "demo";
 
   return (
     <div className="min-h-screen" style={{ background: "var(--color-background)" }}>
       {/* Page Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-32 pb-16 overflow-hidden">
         <div
           className="absolute inset-0 opacity-20"
           style={{
@@ -147,243 +170,592 @@ export default function MusicStore() {
           <h1 className="font-display text-5xl md:text-7xl lg:text-8xl tracking-wider mb-6" style={{ color: "var(--color-foreground)" }}>
             THE MUSIC
           </h1>
-          <p className="font-serif italic text-xl md:text-2xl max-w-2xl mx-auto mb-8" style={{ color: "var(--color-gold)" }}>
+          <p className="font-serif italic text-xl md:text-2xl max-w-2xl mx-auto mb-6" style={{ color: "var(--color-gold)" }}>
             "Award-winning gospel and country-inspirational music from the heart"
           </p>
           <p className="font-sans text-base max-w-xl mx-auto" style={{ color: "var(--color-muted)" }}>
-            Stream, download, or purchase Les LaMotte's complete discography. Available on all major platforms.
+            Purchase complete digital albums or individual songs directly from Les LaMotte, or listen on your favorite streaming platform.
           </p>
+
+          {stripeMode !== "live" && (
+            <div
+              className="inline-flex items-center gap-2 mt-6 px-4 py-2 rounded-full border font-sans text-xs"
+              style={{
+                borderColor: "rgba(212,168,67,0.35)",
+                background: "rgba(212,168,67,0.08)",
+                color: "#d4a843",
+              }}
+            >
+              <FlaskConical size={13} />
+              {stripeMode === "test"
+                ? "Stripe Test Mode Active — No real charges are processed"
+                : "Storefront Preview (Temporary Test Mode) — Pricing & direct checkout setup in progress"}
+            </div>
+          )}
         </div>
       </section>
 
       {/* Streaming Platforms Grid */}
-      <RevealSection>
-        <section className="py-16 border-t" style={{ borderColor: "var(--color-border)" }}>
-          <div className="container">
-            <div className="text-center mb-12">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <div className="h-px flex-1 max-w-16" style={{ background: "var(--color-gold)" }} />
-                <Headphones size={18} style={{ color: "var(--color-gold)" }} />
-                <div className="h-px flex-1 max-w-16" style={{ background: "var(--color-gold)" }} />
-              </div>
-              <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-3" style={{ color: "var(--color-foreground)" }}>
-                STREAM EVERYWHERE
-              </h2>
-              <p className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
-                Available on all major streaming platforms
-              </p>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {STREAMING_PLATFORMS.map((platform) => (
-                <a
-                  key={platform.name}
-                  href={platform.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col items-center gap-3 p-5 rounded-lg border transition-all duration-300 hover:-translate-y-1"
-                  style={{
-                    borderColor: "var(--color-border)",
-                    background: "var(--color-surface)",
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = platform.color;
-                    (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 24px ${platform.color}22`;
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                    (e.currentTarget as HTMLElement).style.boxShadow = "none";
-                  }}
-                >
-                  <Play size={20} style={{ color: platform.color }} />
-                  <div className="text-center">
-                    <div className="font-sans text-sm font-semibold" style={{ color: "var(--color-foreground)" }}>
-                      {platform.name}
-                    </div>
-                    <div className="font-sans text-xs mt-0.5" style={{ color: "var(--color-muted)" }}>
-                      {platform.description}
-                    </div>
-                  </div>
-                  <ExternalLink size={12} style={{ color: "var(--color-muted)" }} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-      </RevealSection>
-
-      {/* Albums */}
-      <section className="py-16">
+      <section className="py-12 border-t" style={{ borderColor: "var(--color-border)" }}>
         <div className="container">
-          <RevealSection>
-            <div className="text-center mb-16">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <div className="h-px flex-1 max-w-16" style={{ background: "var(--color-gold)" }} />
-                <Award size={18} style={{ color: "var(--color-gold)" }} />
-                <div className="h-px flex-1 max-w-16" style={{ background: "var(--color-gold)" }} />
-              </div>
-              <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-3" style={{ color: "var(--color-foreground)" }}>
-                DISCOGRAPHY
-              </h2>
-              <p className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
-                Three albums of original gospel and country-inspirational music
-              </p>
+          <div className="text-center mb-10">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="h-px flex-1 max-w-16" style={{ background: "var(--color-gold)" }} />
+              <Headphones size={18} style={{ color: "var(--color-gold)" }} />
+              <div className="h-px flex-1 max-w-16" style={{ background: "var(--color-gold)" }} />
             </div>
-          </RevealSection>
-
-          <div className="space-y-12">
-            {ALBUMS.map((album, i) => (
-              <RevealSection key={album.title}>
-                <div
-                  className="rounded-xl border overflow-hidden"
-                  style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
-                >
-                  <div className="grid md:grid-cols-5 gap-0">
-                    {/* Album Art Placeholder */}
-                    <div
-                      className="md:col-span-2 relative min-h-64 flex items-center justify-center"
-                      style={{
-                        background: i === 0
-                          ? "linear-gradient(135deg, rgba(107,26,36,0.4), #1e1b17)"
-                          : i === 1
-                          ? "linear-gradient(135deg, rgba(20,40,80,0.4), #1e1b17)"
-                          : "linear-gradient(135deg, rgba(20,50,40,0.4), #1e1b17)",
-                      }}
-                    >
-                      <div className="text-center p-8">
-                        <Music size={48} style={{ color: "var(--color-gold)", opacity: 0.6 }} className="mx-auto mb-4" />
-                        <div className="font-display text-2xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
-                          {album.title.split(":")[0]}
-                        </div>
-                        {album.title.includes(":") && (
-                          <div className="font-serif italic text-sm mt-1" style={{ color: "var(--color-gold)" }}>
-                            {album.title.split(":")[1].trim()}
-                          </div>
-                        )}
-                        <div className="font-sans text-xs mt-3 tracking-widest uppercase" style={{ color: "var(--color-muted)" }}>
-                          {album.year}
-                        </div>
-                        {album.badge && (
-                          <div
-                            className="inline-block mt-4 px-3 py-1 rounded-full text-xs font-sans tracking-wide"
-                            style={{
-                              background: album.badgeColor === "gold" ? "rgba(212,168,67,0.15)" : album.badgeColor === "burgundy" ? "rgba(107,26,36,0.2)" : "rgba(70,67,64,0.4)",
-                              color: album.badgeColor === "gold" ? "var(--color-gold)" : album.badgeColor === "burgundy" ? "#c45a5a" : "var(--color-muted)",
-                              border: `1px solid ${album.badgeColor === "gold" ? "rgba(212,168,67,0.3)" : album.badgeColor === "burgundy" ? "rgba(107,26,36,0.4)" : "var(--color-border)"}`,
-                            }}
-                          >
-                            {album.badge}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Album Details */}
-                    <div className="md:col-span-3 p-8">
-                      <h3 className="font-display text-2xl md:text-3xl tracking-wider mb-2" style={{ color: "var(--color-foreground)" }}>
-                        {album.title}
-                      </h3>
-                      <p className="font-sans text-sm mb-6 leading-relaxed" style={{ color: "var(--color-muted)" }}>
-                        {album.description}
-                      </p>
-
-                      {/* Track List */}
-                      <div className="mb-6">
-                        <div className="font-sans text-xs tracking-widest uppercase mb-3" style={{ color: "var(--color-gold)" }}>
-                          Track Listing
-                        </div>
-                        <div className="grid grid-cols-2 gap-1">
-                          {album.tracks.map((track, ti) => (
-                            <div key={track} className="flex items-center gap-2 font-sans text-sm" style={{ color: "var(--color-muted)" }}>
-                              <span className="text-xs" style={{ color: "var(--color-gold)", opacity: 0.6 }}>{String(ti + 1).padStart(2, "0")}</span>
-                              {track}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Stream & Buy Links */}
-                      <div className="space-y-4">
-                        <div>
-                          <div className="font-sans text-xs tracking-widest uppercase mb-2" style={{ color: "var(--color-gold)" }}>
-                            Stream Now
-                          </div>
-                          <div className="flex flex-wrap gap-2">
-                            {album.streamLinks.map((link) => (
-                              <a
-                                key={link.name}
-                                href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border font-sans text-xs transition-all duration-200 hover:border-[#d4a843] hover:text-[#d4a843]"
-                                style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
-                              >
-                                <Play size={10} /> {link.name}
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-                        <div>
-                          <div className="font-sans text-xs tracking-widest uppercase mb-2" style={{ color: "var(--color-gold)" }}>
-                            Purchase
-                          </div>
-                          <div className="flex flex-wrap gap-2 items-center">
-                            {/* Buy Direct via Stripe */}
-                            <BuyDirectButton productId={album.stripeProductId} label={`Buy Direct — ${album.price}`} />
-                            {/* External buy links */}
-                            {album.buyLinks.map((link) => (
-                              <a
-                                key={link.name}
-                                href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded border font-sans text-xs font-medium transition-all duration-200"
-                                style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
-                                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--color-gold)"; (e.currentTarget as HTMLElement).style.color = "var(--color-gold)"; }}
-                                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)"; (e.currentTarget as HTMLElement).style.color = "var(--color-muted)"; }}
-                              >
-                                <ShoppingCart size={11} /> {link.name}
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+            <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-2" style={{ color: "var(--color-foreground)" }}>
+              STREAM EVERYWHERE
+            </h2>
+            <p className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+              Available on all major streaming platforms
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {STREAMING_PLATFORMS.map((platform) => (
+              <a
+                key={platform.name}
+                href={platform.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col items-center gap-3 p-5 rounded-lg border transition-all duration-300 hover:-translate-y-1"
+                style={{
+                  borderColor: "var(--color-border)",
+                  background: "var(--color-surface)",
+                }}
+              >
+                <Play size={20} style={{ color: platform.color }} />
+                <div className="text-center">
+                  <div className="font-sans text-sm font-semibold" style={{ color: "var(--color-foreground)" }}>
+                    {platform.name}
+                  </div>
+                  <div className="font-sans text-xs mt-0.5" style={{ color: "var(--color-muted)" }}>
+                    {platform.description}
                   </div>
                 </div>
-              </RevealSection>
+                <ExternalLink size={12} style={{ color: "var(--color-muted)" }} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <RevealSection>
-        <section className="py-20 border-t" style={{ borderColor: "var(--color-border)" }}>
-          <div className="container text-center">
-            <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-4" style={{ color: "var(--color-foreground)" }}>
-              HEAR LES LIVE
+      {/* Albums & Individual Songs */}
+      <section className="py-16">
+        <div className="container">
+          <div className="text-center mb-14">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="h-px flex-1 max-w-16" style={{ background: "var(--color-gold)" }} />
+              <Award size={18} style={{ color: "var(--color-gold)" }} />
+              <div className="h-px flex-1 max-w-16" style={{ background: "var(--color-gold)" }} />
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-3" style={{ color: "var(--color-foreground)" }}>
+              ALBUMS &amp; INDIVIDUAL SONGS
             </h2>
-            <p className="font-sans text-base mb-8 max-w-xl mx-auto" style={{ color: "var(--color-muted)" }}>
-              Book Les for your next event — church services, corporate events, conferences, and more.
+            <p className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+              Buy a complete digital album or pick individual songs à la carte
             </p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <NavLink
-                href="/speaking"
-                className="btn-outline-gold px-8 py-3"
+          </div>
+
+          {isLoading ? (
+            <div className="flex justify-center py-20">
+              <Loader2 size={32} className="animate-spin" style={{ color: "var(--color-gold)" }} />
+            </div>
+          ) : (
+            <div className="space-y-12">
+              {albums.map((album, i) => {
+                const albumPriceStr = formatPrice(album.priceInCents);
+                const albumKey = `album-${album.id}`;
+                const inCart = cart.some((c) => c.key === albumKey);
+                const edition = editionLabel(album.editionType);
+
+                return (
+                  <div
+                    key={album.id}
+                    className="rounded-xl border overflow-hidden"
+                    style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
+                  >
+                    <div className="grid md:grid-cols-5 gap-0">
+                      {/* Album Art */}
+                      <div
+                        className="md:col-span-2 relative min-h-64 flex items-center justify-center overflow-hidden"
+                        style={{
+                          background:
+                            i % 3 === 0
+                              ? "linear-gradient(135deg, rgba(107,26,36,0.45), #1e1b17)"
+                              : i % 3 === 1
+                              ? "linear-gradient(135deg, rgba(20,40,80,0.45), #1e1b17)"
+                              : "linear-gradient(135deg, rgba(20,50,40,0.45), #1e1b17)",
+                        }}
+                      >
+                        {album.coverImageUrl ? (
+                          <img
+                            src={album.coverImageUrl}
+                            alt={album.title}
+                            className="w-full h-full object-cover min-h-72"
+                          />
+                        ) : (
+                          <div className="text-center p-8">
+                            <Disc3 size={52} style={{ color: "var(--color-gold)", opacity: 0.7 }} className="mx-auto mb-4" />
+                            <div className="font-display text-2xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
+                              {album.title.split(":")[0]}
+                            </div>
+                            {album.title.includes(":") && (
+                              <div className="font-serif italic text-sm mt-1" style={{ color: "var(--color-gold)" }}>
+                                {album.title.split(":")[1].trim()}
+                              </div>
+                            )}
+                            <div className="font-sans text-xs mt-3 tracking-widest uppercase" style={{ color: "var(--color-muted)" }}>
+                              {album.year || "Album"} · {album.tracks.length} {album.tracks.length === 1 ? "Song" : "Songs"}
+                            </div>
+                            <div className="flex flex-wrap gap-2 justify-center mt-4">
+                              {album.badge && (
+                                <span
+                                  className="inline-block px-3 py-1 rounded-full text-xs font-sans tracking-wide"
+                                  style={{
+                                    background:
+                                      album.badgeColor === "gold"
+                                        ? "rgba(212,168,67,0.15)"
+                                        : album.badgeColor === "burgundy"
+                                        ? "rgba(107,26,36,0.25)"
+                                        : "rgba(70,67,64,0.4)",
+                                    color:
+                                      album.badgeColor === "gold"
+                                        ? "var(--color-gold)"
+                                        : album.badgeColor === "burgundy"
+                                        ? "#e07070"
+                                        : "var(--color-muted)",
+                                    border: "1px solid rgba(212,168,67,0.25)",
+                                  }}
+                                >
+                                  {album.badge}
+                                </span>
+                              )}
+                              {edition && (
+                                <span
+                                  className="inline-block px-3 py-1 rounded-full text-xs font-sans tracking-wide"
+                                  style={{
+                                    background: "rgba(212,168,67,0.18)",
+                                    color: "#d4a843",
+                                    border: "1px solid rgba(212,168,67,0.35)",
+                                  }}
+                                >
+                                  {edition}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Album Details + Individual Track Purchase List */}
+                      <div className="md:col-span-3 p-6 md:p-8 flex flex-col justify-between">
+                        <div>
+                          <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
+                            <div>
+                              <h3 className="font-display text-2xl md:text-3xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
+                                {album.title}
+                              </h3>
+                              {album.subtitle && (
+                                <p className="font-serif italic text-sm mt-0.5" style={{ color: "var(--color-gold)" }}>
+                                  {album.subtitle}
+                                </p>
+                              )}
+                            </div>
+                            {/* Whole Album Purchase Controls */}
+                            <div className="flex flex-wrap items-center gap-2">
+                              {albumPriceStr && album.priceInCents ? (
+                                <>
+                                  <button
+                                    onClick={() => handleInstantBuy({ type: "album", id: album.id, key: albumKey })}
+                                    disabled={checkingOutKey === albumKey}
+                                    className="btn-outline-gold px-4 py-2 text-xs disabled:opacity-60"
+                                  >
+                                    {checkingOutKey === albumKey ? (
+                                      <Loader2 size={12} className="animate-spin" />
+                                    ) : (
+                                      <CreditCard size={12} />
+                                    )}
+                                    Buy Full Album — {albumPriceStr}
+                                  </button>
+                                  <button
+                                    onClick={() =>
+                                      addToCart({
+                                        key: albumKey,
+                                        type: "album",
+                                        id: album.id,
+                                        title: `${album.title} (Full Album)`,
+                                        subtitle: `${album.tracks.length} tracks`,
+                                        priceInCents: album.priceInCents!,
+                                      })
+                                    }
+                                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded border font-sans text-xs transition-all"
+                                    style={{
+                                      borderColor: inCart ? "#d4a843" : "var(--color-border)",
+                                      color: inCart ? "#d4a843" : "var(--color-muted)",
+                                      background: inCart ? "rgba(212,168,67,0.1)" : "transparent",
+                                    }}
+                                  >
+                                    {inCart ? <Check size={12} /> : <Plus size={12} />}
+                                    {inCart ? "In Cart" : "Add to Cart"}
+                                  </button>
+                                </>
+                              ) : (
+                                <span
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border font-sans text-xs"
+                                  style={{
+                                    borderColor: "var(--color-border)",
+                                    color: "var(--color-muted)",
+                                    background: "rgba(255,255,255,0.03)",
+                                  }}
+                                >
+                                  Album Price Coming Soon
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          {album.description && (
+                            <p className="font-sans text-sm mb-6 leading-relaxed" style={{ color: "var(--color-muted)" }}>
+                              {album.description}
+                            </p>
+                          )}
+
+                          {/* Individual Tracks */}
+                          <div className="mb-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <span className="font-sans text-xs tracking-widest uppercase" style={{ color: "var(--color-gold)" }}>
+                                Track Listing ({album.tracks.length})
+                              </span>
+                              <span className="font-sans text-[11px]" style={{ color: "var(--color-muted)" }}>
+                                Buy whole album or individual songs
+                              </span>
+                            </div>
+
+                            {album.tracks.length === 0 ? (
+                              <p className="font-sans text-xs italic py-3" style={{ color: "var(--color-muted)" }}>
+                                Tracks will appear here once added in Admin → Music Store.
+                              </p>
+                            ) : (
+                              <div className="divide-y rounded-lg border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
+                                {album.tracks.map((track, ti) => {
+                                  const trackPriceStr = formatPrice(track.priceInCents);
+                                  const trackKey = `track-${track.id}`;
+                                  const trackInCart = cart.some((c) => c.key === trackKey);
+                                  const isPlaying = playingTrackId === track.id;
+
+                                  return (
+                                    <div
+                                      key={track.id}
+                                      className="px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors hover:bg-white/[0.02]"
+                                      style={{ borderColor: "var(--color-border)" }}
+                                    >
+                                      <div className="flex items-center gap-3 min-w-0">
+                                        {track.previewUrl ? (
+                                          <button
+                                            onClick={() => togglePreview(track.id, track.previewUrl!)}
+                                            className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 border"
+                                            style={{
+                                              borderColor: "rgba(212,168,67,0.4)",
+                                              color: "#d4a843",
+                                              background: isPlaying ? "rgba(212,168,67,0.18)" : "transparent",
+                                            }}
+                                            title={isPlaying ? "Pause preview" : "Play preview"}
+                                          >
+                                            {isPlaying ? <Pause size={11} /> : <Play size={11} />}
+                                          </button>
+                                        ) : (
+                                          <span
+                                            className="w-6 text-center font-mono text-xs shrink-0"
+                                            style={{ color: "var(--color-gold)", opacity: 0.7 }}
+                                          >
+                                            {String(track.trackNumber || ti + 1).padStart(2, "0")}
+                                          </span>
+                                        )}
+                                        <div className="min-w-0">
+                                          <div className="font-sans text-sm truncate" style={{ color: "var(--color-foreground)" }}>
+                                            {track.title}
+                                          </div>
+                                          {track.duration && (
+                                            <div className="font-sans text-[11px]" style={{ color: "var(--color-muted)" }}>
+                                              {track.duration}
+                                            </div>
+                                          )}
+                                        </div>
+                                      </div>
+
+                                      {/* Per-song purchase button */}
+                                      <div className="flex items-center gap-2 shrink-0">
+                                        {track.isSingle && trackPriceStr && track.priceInCents ? (
+                                          <>
+                                            <button
+                                              onClick={() => handleInstantBuy({ type: "track", id: track.id, key: trackKey })}
+                                              disabled={checkingOutKey === trackKey}
+                                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded border font-sans text-xs transition-all hover:border-[#d4a843] hover:text-[#d4a843] disabled:opacity-60"
+                                              style={{ borderColor: "rgba(212,168,67,0.35)", color: "#d4a843" }}
+                                            >
+                                              {checkingOutKey === trackKey ? (
+                                                <Loader2 size={10} className="animate-spin" />
+                                              ) : (
+                                                <CreditCard size={10} />
+                                              )}
+                                              {trackPriceStr}
+                                            </button>
+                                            <button
+                                              onClick={() =>
+                                                addToCart({
+                                                  key: trackKey,
+                                                  type: "track",
+                                                  id: track.id,
+                                                  title: track.title,
+                                                  subtitle: album.title,
+                                                  priceInCents: track.priceInCents!,
+                                                })
+                                              }
+                                              className="w-7 h-7 rounded border flex items-center justify-center transition-all"
+                                              style={{
+                                                borderColor: trackInCart ? "#d4a843" : "var(--color-border)",
+                                                color: trackInCart ? "#d4a843" : "var(--color-muted)",
+                                              }}
+                                              title={trackInCart ? "In Cart" : "Add song to cart"}
+                                            >
+                                              {trackInCart ? <Check size={12} /> : <Plus size={12} />}
+                                            </button>
+                                          </>
+                                        ) : (
+                                          <span className="font-sans text-[11px]" style={{ color: "var(--color-muted)", opacity: 0.7 }}>
+                                            Price TBD
+                                          </span>
+                                        )}
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Standalone Singles Section */}
+              {singles.length > 0 && (
+                <div
+                  className="rounded-xl border p-6 md:p-8"
+                  style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <div>
+                      <h3 className="font-display text-2xl md:text-3xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
+                        SINGLES &amp; INDIVIDUAL RELEASES
+                      </h3>
+                      <p className="font-sans text-xs mt-1" style={{ color: "var(--color-muted)" }}>
+                        Standalone songs available for direct download
+                      </p>
+                    </div>
+                  </div>
+                  <div className="divide-y rounded-lg border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
+                    {singles.map((track, idx) => {
+                      const trackPriceStr = formatPrice(track.priceInCents);
+                      const trackKey = `track-${track.id}`;
+                      const trackInCart = cart.some((c) => c.key === trackKey);
+                      const isPlaying = playingTrackId === track.id;
+
+                      return (
+                        <div key={track.id} className="px-4 py-3 flex items-center justify-between gap-4">
+                          <div className="flex items-center gap-3 min-w-0">
+                            {track.previewUrl ? (
+                              <button
+                                onClick={() => togglePreview(track.id, track.previewUrl!)}
+                                className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 border"
+                                style={{ borderColor: "rgba(212,168,67,0.4)", color: "#d4a843" }}
+                              >
+                                {isPlaying ? <Pause size={12} /> : <Play size={12} />}
+                              </button>
+                            ) : (
+                              <span className="w-6 text-center font-mono text-xs" style={{ color: "var(--color-gold)" }}>
+                                {String(idx + 1).padStart(2, "0")}
+                              </span>
+                            )}
+                            <div className="min-w-0">
+                              <div className="font-sans text-sm font-medium truncate" style={{ color: "var(--color-foreground)" }}>
+                                {track.title}
+                              </div>
+                              {track.duration && (
+                                <div className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                                  {track.duration}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            {trackPriceStr && track.priceInCents ? (
+                              <>
+                                <button
+                                  onClick={() => handleInstantBuy({ type: "track", id: track.id, key: trackKey })}
+                                  disabled={checkingOutKey === trackKey}
+                                  className="btn-outline-gold px-3 py-1.5 text-xs"
+                                >
+                                  Buy — {trackPriceStr}
+                                </button>
+                                <button
+                                  onClick={() =>
+                                    addToCart({
+                                      key: trackKey,
+                                      type: "track",
+                                      id: track.id,
+                                      title: track.title,
+                                      subtitle: "Single",
+                                      priceInCents: track.priceInCents!,
+                                    })
+                                  }
+                                  className="w-8 h-8 rounded border flex items-center justify-center"
+                                  style={{
+                                    borderColor: trackInCart ? "#d4a843" : "var(--color-border)",
+                                    color: trackInCart ? "#d4a843" : "var(--color-muted)",
+                                  }}
+                                >
+                                  {trackInCart ? <Check size={13} /> : <Plus size={13} />}
+                                </button>
+                              </>
+                            ) : (
+                              <span className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                                Price Coming Soon
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Floating Cart Button */}
+      {cart.length > 0 && (
+        <div className="fixed bottom-6 right-6 z-40">
+          <button
+            onClick={() => setCartOpen(true)}
+            className="flex items-center gap-3 px-5 py-3.5 rounded-full shadow-2xl font-sans text-sm font-semibold transition-transform hover:scale-105"
+            style={{
+              background: "#d4a843",
+              color: "#161410",
+            }}
+          >
+            <ShoppingCart size={18} />
+            <span>
+              Cart ({cart.length}) · {formatPrice(cartTotalCents)}
+            </span>
+          </button>
+        </div>
+      )}
+
+      {/* Slide-over Cart Drawer */}
+      {cartOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end" style={{ background: "rgba(0,0,0,0.65)" }}>
+          <div
+            className="w-full max-w-md h-full flex flex-col border-l p-6 overflow-y-auto"
+            style={{ background: "#161410", borderColor: "var(--color-border)" }}
+          >
+            <div className="flex items-center justify-between pb-4 border-b" style={{ borderColor: "var(--color-border)" }}>
+              <div className="flex items-center gap-2">
+                <ShoppingCart size={18} style={{ color: "#d4a843" }} />
+                <h3 className="font-display text-xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
+                  YOUR MUSIC CART
+                </h3>
+              </div>
+              <button onClick={() => setCartOpen(false)} style={{ color: "var(--color-muted)" }}>
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="flex-1 py-4 space-y-3">
+              {cart.map((item) => (
+                <div
+                  key={item.key}
+                  className="p-3.5 rounded-lg border flex items-center justify-between gap-3"
+                  style={{ borderColor: "var(--color-border)", background: "#231f1b" }}
+                >
+                  <div className="min-w-0">
+                    <div className="font-sans text-sm font-medium truncate" style={{ color: "var(--color-foreground)" }}>
+                      {item.title}
+                    </div>
+                    {item.subtitle && (
+                      <div className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                        {item.subtitle}
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="font-sans text-sm font-semibold" style={{ color: "#d4a843" }}>
+                      {formatPrice(item.priceInCents)}
+                    </span>
+                    <button
+                      onClick={() => removeFromCart(item.key)}
+                      className="p-1 rounded hover:bg-white/5"
+                      style={{ color: "var(--color-muted)" }}
+                      title="Remove"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-4 border-t space-y-4" style={{ borderColor: "var(--color-border)" }}>
+              <div className="flex items-center justify-between">
+                <span className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+                  Total ({cart.length} {cart.length === 1 ? "item" : "items"})
+                </span>
+                <span className="font-display text-2xl tracking-wider" style={{ color: "#d4a843" }}>
+                  {formatPrice(cartTotalCents)}
+                </span>
+              </div>
+              <button
+                onClick={handleCartCheckout}
+                disabled={checkingOutKey === "cart"}
+                className="w-full py-3 rounded font-sans text-sm font-semibold tracking-wider uppercase flex items-center justify-center gap-2 disabled:opacity-60"
+                style={{ background: "#d4a843", color: "#161410" }}
               >
-                Book Les to Perform
-              </NavLink>
-              <NavLink
-                href="/music"
-                className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
-                style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
-              >
-                Music & Awards
-              </NavLink>
+                {checkingOutKey === "cart" ? <Loader2 size={16} className="animate-spin" /> : <CreditCard size={16} />}
+                {checkingOutKey === "cart" ? "Opening Checkout…" : "Proceed to Checkout"}
+              </button>
             </div>
           </div>
-        </section>
-      </RevealSection>
+        </div>
+      )}
+
+      {/* CTA */}
+      <section className="py-20 border-t" style={{ borderColor: "var(--color-border)" }}>
+        <div className="container text-center">
+          <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-4" style={{ color: "var(--color-foreground)" }}>
+            HEAR LES LIVE
+          </h2>
+          <p className="font-sans text-base mb-8 max-w-xl mx-auto" style={{ color: "var(--color-muted)" }}>
+            Book Les for your next event — church services, corporate events, conferences, and more.
+          </p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <NavLink href="/speaking" className="btn-outline-gold px-8 py-3">
+              Book Les to Perform
+            </NavLink>
+            <NavLink
+              href="/music"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all duration-200"
+              style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
+            >
+              Music &amp; Awards
+            </NavLink>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
