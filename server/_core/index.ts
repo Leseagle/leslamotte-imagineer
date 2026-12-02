@@ -6,6 +6,7 @@ import { createServer } from "http";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
+import { registerDecapAuthRoutes } from "./decapAuth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
@@ -73,6 +74,8 @@ async function startServer() {
       "STRIPE_SECRET_KEY",
       "STRIPE_WEBHOOK_SECRET",
       "RESEND_API_KEY",
+      "DECAP_GITHUB_CLIENT_ID",
+      "DECAP_GITHUB_CLIENT_SECRET",
     ];
     const missingRecommended = recommendedEnvVars.filter(
       (name) => !(process.env[name] ?? "").trim()
@@ -198,6 +201,16 @@ async function startServer() {
   registerStorageProxy(app);
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+  // Decap CMS GitHub OAuth endpoints under /api/decap/*
+  registerDecapAuthRoutes(app);
+  // Ensure /decap (without trailing slash) redirects cleanly to /decap/ so config.yml resolves reliably
+  app.use((req, res, next) => {
+    if (req.method === "GET" && req.path === "/decap") {
+      res.redirect(301, "/decap/");
+      return;
+    }
+    next();
+  });
 
   // ── Public Local Uploads (STRICT allowlist: music-public/ & media-kit/ ONLY — NEVER music-private) ──
   app.get("/api/uploads/*", (req, res) => {

@@ -1,0 +1,62 @@
+backend:
+  name: github
+  repo: Leseagle/leslamotte-imagineer
+  branch: main
+  base_url: https://leslamotte.com
+  auth_endpoint: api/decap/auth
+
+site_url: https://leslamotte.com
+display_url: https://leslamotte.com
+logo_url: https://leslamotte.com/favicon.svg
+
+media_folder: "client/public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "settings"
+    label: "Site Profile & Settings"
+    files:
+      - name: "site"
+        label: "Site Profile & Bio"
+        file: "content/settings/site.json"
+        fields:
+          - { label: "Site Title", name: "title", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Hero Headline", name: "heroHeadline", widget: "string" }
+          - { label: "Short Bio", name: "bio", widget: "text" }
+          - { label: "Contact Email", name: "contactEmail", widget: "string" }
+
+  - name: "blog"
+    label: "Blog Articles (GitHub)"
+    folder: "content/blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "books"
+    label: "Books & Publications"
+    folder: "content/books"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Book Title", name: "title", widget: "string" }
+      - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+      - { label: "Purchase Link", name: "buyUrl", widget: "string", required: false }
+      - { label: "Cover Image", name: "cover", widget: "image", required: false }
+      - { label: "Description", name: "body", widget: "markdown" }
+
+  - name: "music"
+    label: "Music Releases"
+    folder: "content/music"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Album / Release Title", name: "title", widget: "string" }
+      - { label: "Release Year", name: "year", widget: "string", required: false }
+      - { label: "Cover Art", name: "cover", widget: "image", required: false }
+      - { label: "Notes & Tracklist", name: "body", widget: "markdown" }

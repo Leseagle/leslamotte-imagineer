@@ -17,6 +17,10 @@ import {
   ExternalLink,
   Loader2,
   LayoutDashboard,
+  GitBranch,
+  CheckCircle2,
+  AlertCircle,
+  Copy,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -120,6 +124,30 @@ export default function AdminDashboard() {
   const catalogQuery = trpc.music.adminListCatalog.useQuery(undefined, { enabled: isAdmin });
   const contactStats = trpc.contact.adminStats.useQuery(undefined, { enabled: isAdmin });
   const subscriberStats = trpc.newsletter.adminStats.useQuery(undefined, { enabled: isAdmin });
+
+  const [decapStatus, setDecapStatus] = useState<{
+    configured: boolean;
+    repo: string;
+    branch: string;
+    cmsUrl: string;
+    callbackUrl: string;
+  } | null>(null);
+  const [showDecapSetup, setShowDecapSetup] = useState(false);
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    fetch("/api/decap/status")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data) setDecapStatus(data);
+      })
+      .catch(() => {});
+  }, [isAdmin]);
+
+  const copyText = (value: string, label: string) => {
+    navigator.clipboard?.writeText(value);
+    toast.success(`Copied ${label}`);
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -315,6 +343,136 @@ export default function AdminDashboard() {
               Active mailing list members
             </div>
           </div>
+        </div>
+
+        {/* Decap CMS GitHub Connection Panel */}
+        <div
+          className="rounded-xl border p-6 mb-8"
+          style={{
+            background: "linear-gradient(135deg, rgba(212,168,67,0.08), rgba(22,20,16,0.96))",
+            borderColor: decapStatus?.configured ? "rgba(74,222,128,0.4)" : "rgba(212,168,67,0.4)",
+          }}
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div className="flex items-start gap-4">
+              <div
+                className="w-11 h-11 rounded-lg flex items-center justify-center border shrink-0 mt-0.5"
+                style={{ borderColor: "rgba(212,168,67,0.35)", background: "rgba(212,168,67,0.1)" }}
+              >
+                <GitBranch size={21} style={{ color: "var(--color-gold)" }} />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5 mb-1">
+                  <h2 className="font-display text-2xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
+                    DECAP CMS — GITHUB CONNECTION
+                  </h2>
+                  <span
+                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-sans text-[11px] uppercase tracking-wider"
+                    style={{
+                      background: decapStatus?.configured ? "rgba(74,222,128,0.14)" : "rgba(212,168,67,0.15)",
+                      color: decapStatus?.configured ? "#4ade80" : "var(--color-gold)",
+                    }}
+                  >
+                    {decapStatus?.configured ? <CheckCircle2 size={12} /> : <AlertCircle size={12} />}
+                    {decapStatus?.configured ? "GitHub OAuth Connected" : "Finish GitHub OAuth Setup"}
+                  </span>
+                </div>
+                <p className="font-sans text-sm leading-relaxed" style={{ color: "var(--color-muted-foreground)" }}>
+                  Connected to GitHub repository{" "}
+                  <a
+                    href={`https://github.com/${decapStatus?.repo ?? "Leseagle/leslamotte-imagineer"}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                    style={{ color: "var(--color-gold)" }}
+                  >
+                    {decapStatus?.repo ?? "Leseagle/leslamotte-imagineer"}
+                  </a>{" "}
+                  (<code className="text-xs">{decapStatus?.branch ?? "main"}</code> branch, full Owner Read/Write access). Edit site profile, blog markdown, books, and music notes straight into GitHub.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="/decap/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline-gold py-2.5 px-5 text-xs"
+              >
+                <ExternalLink size={14} />
+                Open Decap CMS
+              </a>
+              <button
+                type="button"
+                onClick={() => setShowDecapSetup((v) => !v)}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded border font-sans text-xs transition-colors"
+                style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
+              >
+                {showDecapSetup ? "Hide Setup Steps" : "GitHub Connection Setup"}
+              </button>
+            </div>
+          </div>
+
+          {showDecapSetup && (
+            <div
+              className="mt-5 pt-5 border-t space-y-3 font-sans text-xs"
+              style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
+            >
+              <div className="font-semibold uppercase tracking-wider" style={{ color: "var(--color-foreground)" }}>
+                1-Minute GitHub OAuth Connection (Run once as Leseagle)
+              </div>
+              <ol className="list-decimal list-inside space-y-1.5">
+                <li>
+                  Signed into GitHub as <strong style={{ color: "var(--color-foreground)" }}>Leseagle</strong>, open{" "}
+                  <a
+                    href="https://github.com/settings/applications/new"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                    style={{ color: "var(--color-gold)" }}
+                  >
+                    github.com/settings/applications/new
+                  </a>
+                  .
+                </li>
+                <li>
+                  Application name: <strong style={{ color: "var(--color-foreground)" }}>Les LaMotte Decap CMS</strong> &nbsp;|&nbsp; Homepage URL:{" "}
+                  <button
+                    type="button"
+                    onClick={() => copyText("https://leslamotte.com", "Homepage URL")}
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border"
+                    style={{ borderColor: "var(--color-border)", color: "var(--color-gold)" }}
+                  >
+                    https://leslamotte.com <Copy size={11} />
+                  </button>
+                </li>
+                <li>
+                  Authorization callback URL:{" "}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      copyText(
+                        decapStatus?.callbackUrl ?? "https://leslamotte.com/api/decap/callback",
+                        "Callback URL"
+                      )
+                    }
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border"
+                    style={{ borderColor: "var(--color-border)", color: "var(--color-gold)" }}
+                  >
+                    {decapStatus?.callbackUrl ?? "https://leslamotte.com/api/decap/callback"} <Copy size={11} />
+                  </button>
+                </li>
+                <li>
+                  Click <strong style={{ color: "var(--color-foreground)" }}>Register application</strong>, copy the{" "}
+                  <strong style={{ color: "var(--color-foreground)" }}>Client ID</strong> and generate a{" "}
+                  <strong style={{ color: "var(--color-foreground)" }}>Client Secret</strong>, then save them in Hostinger Environment Variables as{" "}
+                  <code style={{ color: "var(--color-gold)" }}>DECAP_GITHUB_CLIENT_ID</code> and{" "}
+                  <code style={{ color: "var(--color-gold)" }}>DECAP_GITHUB_CLIENT_SECRET</code>.
+                </li>
+              </ol>
+            </div>
+          )}
         </div>
 
         {/* All Admin Tools Grid */}
