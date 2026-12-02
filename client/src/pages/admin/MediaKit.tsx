@@ -63,7 +63,7 @@ export default function AdminMediaKit() {
     try {
       const fd = new FormData();
       fd.append("file", file);
-      const res = await fetch("/api/media-kit/upload", { method: "POST", body: fd });
+      const res = await fetch("/api/media-kit/upload", { method: "POST", body: fd, credentials: "include" });
       if (!res.ok) { const err = await res.json(); throw new Error(err.error ?? "Upload failed"); }
       const { url, key, fileType } = await res.json();
       await createMutation.mutateAsync({

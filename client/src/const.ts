@@ -10,7 +10,7 @@ export const getLoginUrl = () => {
   const oauthPortalUrl = import.meta.env.VITE_OAUTH_PORTAL_URL;
   const appId = import.meta.env.VITE_APP_ID;
   if (!oauthPortalUrl || !/^https?:\/\//i.test(String(oauthPortalUrl))) {
-    return "/admin/music-store";
+    return "/admin";
   }
   const redirectUri = `${window.location.origin}/api/oauth/callback`;
   const state = btoa(redirectUri);
@@ -23,6 +23,6 @@ export const getLoginUrl = () => {
     url.searchParams.set("type", "signIn");
     return url.toString();
   } catch {
-    return "/admin/music-store";
+    return "/admin";
   }
 };

@@ -54,9 +54,21 @@ function streamLocalFile(req: Request, res: Response, fullPath: string) {
 
 export function registerStorageProxy(app: Express) {
   app.get("/manus-storage/*", async (req, res) => {
-    const key = (req.params as Record<string, string | undefined>)[0];
-    if (!key) {
+    const rawKey = (req.params as Record<string, string | undefined>)[0];
+    if (!rawKey) {
       res.status(400).send("Missing storage key");
+      return;
+    }
+    let decodedKey: string;
+    try {
+      decodedKey = decodeURIComponent(rawKey);
+    } catch {
+      res.status(400).send("Invalid storage key");
+      return;
+    }
+    const key = decodedKey.replace(/\\/g, "/").replace(/^\/+/, "");
+    if (!key || decodedKey.includes("\0") || key.includes("..") || key.startsWith("music-private/") || key.includes("/music-private/")) {
+      res.status(403).send("Forbidden");
       return;
     }
     if (!ENV.forgeApiUrl || !ENV.forgeApiKey) {

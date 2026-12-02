@@ -21,6 +21,9 @@ import Speaking from "./pages/Speaking";
 import AdminSubscribers from "./pages/AdminSubscribers";
 import AdminBlog from "./pages/AdminBlog";
 import AdminBlogEditor from "./pages/AdminBlogEditor";
+import AdminContact from "./pages/AdminContact";
+import AdminFilmInquiries from "./pages/AdminFilmInquiries";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 import Film from "./pages/Film";
 import FilmInquiry from "./pages/FilmInquiry";
 import ContactTrackerPage from "./pages/admin/ContactTracker";
@@ -56,6 +59,9 @@ function Router() {
         <Route path="/privacy"   component={Privacy} />
         <Route path="/terms"     component={Terms} />
         <Route path="/speaking"  component={Speaking} />
+        <Route path="/admin" component={AdminDashboard} />
+        <Route path="/admin/contact" component={AdminContact} />
+        <Route path="/admin/film-inquiries" component={AdminFilmInquiries} />
         <Route path="/admin/subscribers" component={AdminSubscribers} />
         <Route path="/admin/blog/new" component={() => <AdminBlogEditor />} />
         <Route path="/admin/blog/edit/:id" component={({ params }: { params: { id: string } }) => <AdminBlogEditor postId={Number(params.id)} />} />

@@ -91,7 +91,21 @@ async function startServer() {
 
   const app = express();
   const server = createServer(app);
-  app.set("trust proxy", true);
+  // Trust only the immediate reverse proxy hop (Hostinger) so req.ip cannot be spoofed via X-Forwarded-For
+  app.set("trust proxy", 1);
+
+  // ── Standard Security Headers ────────────────────────────────────────────
+  app.use((req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "SAMEORIGIN");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    const proto = (req.headers["x-forwarded-proto"] || req.protocol || "").toString().split(",")[0].trim().toLowerCase();
+    if (proto === "https") {
+      res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    }
+    next();
+  });
 
   // ── Canonical SSL + Apex Redirect (www.leslamotte.com & http:// -> https://leslamotte.com) ──
   app.use((req, res, next) => {
@@ -130,14 +144,17 @@ async function startServer() {
           return;
         }
         const sig = req.headers["stripe-signature"];
-        const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-        let event: Stripe.Event;
-
-        if (webhookSecret && typeof sig === "string") {
-          event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
-        } else {
-          event = JSON.parse(req.body.toString("utf8")) as Stripe.Event;
+        const webhookSecret = (process.env.STRIPE_WEBHOOK_SECRET ?? "").trim();
+        if (!webhookSecret) {
+          console.warn("[Stripe Webhook] Rejected: STRIPE_WEBHOOK_SECRET is not configured.");
+          res.status(503).json({ error: "Webhook signature verification is not configured" });
+          return;
         }
+        if (typeof sig !== "string" || !sig.trim()) {
+          res.status(400).json({ error: "Missing stripe-signature header" });
+          return;
+        }
+        const event: Stripe.Event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
 
         if (event.type === "checkout.session.completed") {
           const session = event.data.object as Stripe.Checkout.Session;
@@ -157,18 +174,26 @@ async function startServer() {
     }
   );
 
-  // Configure body parser with larger size limit for file uploads
-  app.use(express.json({ limit: "50mb" }));
-  app.use(express.urlencoded({ limit: "50mb", extended: true }));
+  // Configure standard JSON/form body limits (file uploads use dedicated admin multer endpoints)
+  app.use(express.json({ limit: "2mb" }));
+  app.use(express.urlencoded({ limit: "2mb", extended: true }));
   registerStorageProxy(app);
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
 
-  // ── Public Local Uploads (covers, previews, media kit — NEVER music-private) ──
+  // ── Public Local Uploads (STRICT allowlist: music-public/ & media-kit/ ONLY — NEVER music-private) ──
   app.get("/api/uploads/*", (req, res) => {
     try {
-      const relKey = decodeURIComponent((req.params as Record<string, string>)[0] || "");
-      if (!relKey || relKey.startsWith("music-private/") || relKey.includes("..")) {
+      const rawParam = (req.params as Record<string, string>)[0] || "";
+      const decoded = decodeURIComponent(rawParam);
+      if (decoded.includes("\0")) {
+        res.status(403).json({ error: "Forbidden" });
+        return;
+      }
+      const relKey = decoded.replace(/\\/g, "/").replace(/^\/+/, "");
+      const isAllowedPublicPrefix =
+        relKey.startsWith("music-public/") || relKey.startsWith("media-kit/");
+      if (!relKey || !isAllowedPublicPrefix || relKey.includes("..") || relKey.includes("music-private/")) {
         res.status(403).json({ error: "Forbidden" });
         return;
       }
@@ -377,10 +402,15 @@ async function startServer() {
     }
   });
 
-  // ── Media Kit file upload ─────────────────────────────────────────────────
+  // ── Media Kit file upload (admin only) ──────────────────────────────────
   const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024 } });
   app.post("/api/media-kit/upload", upload.single("file"), async (req: any, res: any) => {
     try {
+      const user = await sdk.authenticateRequest(req).catch(() => null);
+      if (!user || user.role !== "admin") {
+        res.status(401).json({ error: "Admin authentication required" });
+        return;
+      }
       if (!req.file) { res.status(400).json({ error: "No file provided" }); return; }
       const allowed = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "image/jpeg", "image/png", "image/webp", "image/gif"];
       if (!allowed.includes(req.file.mimetype)) { res.status(400).json({ error: "File must be PDF, Word document, or image" }); return; }
@@ -410,8 +440,11 @@ async function startServer() {
     serveStatic(app);
   }
 
-  const preferredPort = parseInt(process.env.PORT || "3000");
-  const port = await findAvailablePort(preferredPort);
+  const preferredPort = parseInt(process.env.PORT || "3000", 10);
+  const port =
+    process.env.NODE_ENV === "production"
+      ? preferredPort
+      : await findAvailablePort(preferredPort);
 
   if (port !== preferredPort) {
     console.log(`Port ${preferredPort} is busy, using port ${port} instead`);

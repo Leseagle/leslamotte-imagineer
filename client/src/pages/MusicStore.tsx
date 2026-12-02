@@ -325,7 +325,7 @@ export default function MusicStore() {
                                         ? "var(--color-gold)"
                                         : album.badgeColor === "burgundy"
                                         ? "#e07070"
-                                        : "var(--color-muted)",
+                                        : "var(--color-muted-foreground)",
                                     border: "1px solid rgba(212,168,67,0.25)",
                                   }}
                                 >

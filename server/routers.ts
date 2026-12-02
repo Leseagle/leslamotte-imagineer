@@ -89,12 +89,9 @@ const ADMIN_LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const ADMIN_LOGIN_MAX_ATTEMPTS = 5;
 const adminLoginAttempts = new Map<string, { count: number; resetAt: number }>();
 
-function getClientIp(req: { headers?: Record<string, unknown>; ip?: string; socket?: { remoteAddress?: string } }): string {
-  const fwd = req.headers?.["x-forwarded-for"];
-  if (typeof fwd === "string" && fwd.trim()) {
-    return fwd.split(",")[0].trim();
-  }
-  return req.ip || req.socket?.remoteAddress || "unknown";
+function getClientIp(req: { ip?: string; socket?: { remoteAddress?: string } }): string {
+  // Relies on Express `trust proxy = 1` so visitors cannot spoof X-Forwarded-For to bypass rate limits
+  return (req.ip || req.socket?.remoteAddress || "unknown").trim();
 }
 
 function checkAdminRateLimit(key: string): { limited: boolean; retryAfterSec: number } {
@@ -134,14 +131,17 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         const email = input.email.trim().toLowerCase();
         const clientIp = getClientIp(ctx.req);
-        const rateKey = `${clientIp}:${email}`;
+        const ipRateKey = `ip:${clientIp}:${email}`;
+        const emailRateKey = `email:${email}`;
 
-        const rate = checkAdminRateLimit(rateKey);
-        if (rate.limited) {
+        const ipRate = checkAdminRateLimit(ipRateKey);
+        const emailRate = checkAdminRateLimit(emailRateKey);
+        if (ipRate.limited || emailRate.limited) {
+          const retrySec = Math.max(ipRate.retryAfterSec, emailRate.retryAfterSec);
           console.warn(`[Auth] Rate-limited adminLogin for ${email} from ${clientIp}`);
           throw new TRPCError({
             code: "TOO_MANY_REQUESTS",
-            message: `Too many failed login attempts. Try again in ${Math.ceil(rate.retryAfterSec / 60)} minute(s).`,
+            message: `Too many failed login attempts. Try again in ${Math.ceil(retrySec / 60)} minute(s).`,
           });
         }
 
@@ -158,7 +158,8 @@ export const appRouter = router({
         const emailAllowed = allowedAdmins.includes(email);
         const passcodeMatches = timingSafeEqualStrings(input.passcode.trim(), expectedPasscode);
         if (!emailAllowed || !passcodeMatches) {
-          recordFailedAdminAttempt(rateKey);
+          recordFailedAdminAttempt(ipRateKey);
+          recordFailedAdminAttempt(emailRateKey);
           console.warn(`[Auth] Failed adminLogin attempt for ${email} from ${clientIp}`);
           throw new TRPCError({
             code: "UNAUTHORIZED",
@@ -166,7 +167,8 @@ export const appRouter = router({
           });
         }
 
-        adminLoginAttempts.delete(rateKey);
+        adminLoginAttempts.delete(ipRateKey);
+        adminLoginAttempts.delete(emailRateKey);
         const openId = `local-admin:${email}`;
         const displayName = email.split("@")[0] || "Admin";
         const token = await sdk.createSessionToken(openId, {

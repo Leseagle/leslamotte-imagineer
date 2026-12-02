@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, Mail, BookOpen, Users, ImageIcon, Settings, Lock, Info, Disc3 } from "lucide-react";
+import { Menu, X, ChevronDown, Mail, BookOpen, Users, ImageIcon, Settings, Lock, Info, Disc3, LayoutDashboard, MessageSquare, Film } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useNavVisibility } from "@/hooks/useNavVisibility";
 import { trpc } from "@/lib/trpc";
@@ -261,6 +261,18 @@ export default function Navbar() {
                   }}
                 >
                   <Link
+                    href="/admin"
+                    onClick={() => { setAdminOpen(false); window.scrollTo({ top: 0 }); }}
+                    className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm font-semibold transition-colors"
+                    style={{
+                      color: location === "/admin" ? "var(--color-gold)" : "var(--color-foreground)",
+                      background: location === "/admin" ? "rgba(212,168,67,0.08)" : "transparent",
+                    }}
+                  >
+                    <LayoutDashboard size={13} /> Admin Dashboard
+                  </Link>
+                  <div style={{ borderTop: "1px solid var(--color-border)", margin: "4px 0" }} />
+                  <Link
                     href="/admin/music-store"
                     onClick={() => { setAdminOpen(false); window.scrollTo({ top: 0 }); }}
                     className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
@@ -270,6 +282,28 @@ export default function Navbar() {
                     }}
                   >
                     <Disc3 size={13} /> Music Store Manager
+                  </Link>
+                  <Link
+                    href="/admin/contact"
+                    onClick={() => { setAdminOpen(false); window.scrollTo({ top: 0 }); }}
+                    className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
+                    style={{
+                      color: location === "/admin/contact" ? "var(--color-gold)" : "var(--color-foreground)",
+                      background: location === "/admin/contact" ? "rgba(212,168,67,0.08)" : "transparent",
+                    }}
+                  >
+                    <MessageSquare size={13} /> Contact Messages
+                  </Link>
+                  <Link
+                    href="/admin/film-inquiries"
+                    onClick={() => { setAdminOpen(false); window.scrollTo({ top: 0 }); }}
+                    className="flex items-center gap-2 px-4 py-2.5 font-sans text-sm transition-colors"
+                    style={{
+                      color: location === "/admin/film-inquiries" ? "var(--color-gold)" : "var(--color-foreground)",
+                      background: location === "/admin/film-inquiries" ? "rgba(212,168,67,0.08)" : "transparent",
+                    }}
+                  >
+                    <Film size={13} /> Film Inquiries
                   </Link>
                   <Link
                     href="/admin/subscribers"
@@ -400,7 +434,7 @@ export default function Navbar() {
           <ul className="container py-4 flex flex-col gap-1">
               <li>
                 <Link
-                  href="/admin/music-store"
+                  href="/admin"
                   onClick={handleNavClick}
                   className="flex items-center gap-2 px-3 py-3 font-sans text-sm font-bold tracking-wide rounded transition-colors w-full text-left"
                   style={{
@@ -408,12 +442,15 @@ export default function Navbar() {
                     background: location.startsWith("/admin") ? "rgba(212,168,67,0.08)" : "transparent",
                   }}
                 >
-                  X (Admin{adminUnlocked && isAdmin ? " — Music Store" : ""})
+                  X (Admin{adminUnlocked && isAdmin ? " — Dashboard" : ""})
                 </Link>
               </li>
               {adminUnlocked && isAdmin && (
                 <>
                   {[
+                    { label: "Music Store Manager", href: "/admin/music-store" },
+                    { label: "Contact Messages", href: "/admin/contact" },
+                    { label: "Film Inquiries", href: "/admin/film-inquiries" },
                     { label: "Newsletter Subscribers", href: "/admin/subscribers" },
                     { label: "Blog Posts", href: "/admin/blog" },
                     { label: "Contact Tracker", href: "/admin/contact-tracker" },
