@@ -83,6 +83,14 @@ import { notifyOwner } from "./_core/notification";
 import { sendContactNotification, sendFilmInquiryNotification, sendBusinessProposalNotification } from "./email";
 import { getEmailPreview, getAllEmailPreviews, sendTestEmail, type EmailPreviewKey } from "./emailPreview";
 import { getEmailTemplate, upsertEmailTemplate, deleteEmailTemplate } from "./db";
+import {
+  listPublishedPodcastEpisodes,
+  listAllPodcastEpisodes,
+  createPodcastEpisode,
+  updatePodcastEpisode,
+  deletePodcastEpisode,
+  slugifyPodcastTitle,
+} from "./podcastService";
 
 // In-memory rate limiter for admin login attempts (max 5 failed tries per 15 min per IP/email)
 const ADMIN_LOGIN_WINDOW_MS = 15 * 60 * 1000;
@@ -1082,6 +1090,99 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         await deleteEmailTemplate(input.key);
         return { success: true };
+      }),
+  }),
+
+  // ── Podcast & Radio Hub ──────────────────────────────────────────────────
+  podcast: router({
+    listPublished: publicProcedure.query(async () => {
+      return listPublishedPodcastEpisodes();
+    }),
+    adminList: adminProcedure.query(async () => {
+      return listAllPodcastEpisodes();
+    }),
+    create: adminProcedure
+      .input(
+        z.object({
+          episodeNumber: z.number().int().min(1).max(9999),
+          title: z.string().min(2).max(255),
+          description: z.string().min(5).max(5000),
+          category: z.string().min(1).max(100).default("Motivation"),
+          duration: z.string().min(1).max(32).default("30:00"),
+          publishedAt: z.string().optional(),
+          audioUrl: z.string().max(2000).nullable().optional(),
+          audioFileKey: z.string().max(512).nullable().optional(),
+          audioSizeBytes: z.number().int().min(0).nullable().optional(),
+          audioMimeType: z.string().max(128).nullable().optional(),
+          coverImageUrl: z.string().max(2000).nullable().optional(),
+          externalUrl: z.string().max(2000).nullable().optional(),
+          published: z.boolean().default(true),
+        })
+      )
+      .mutation(async ({ input }) => {
+        const slug = slugifyPodcastTitle(input.title, input.episodeNumber);
+        const pubDate = input.publishedAt ? new Date(input.publishedAt) : new Date();
+        return createPodcastEpisode({
+          episodeNumber: input.episodeNumber,
+          slug,
+          title: input.title.trim(),
+          description: input.description.trim(),
+          category: input.category.trim() || "Motivation",
+          duration: input.duration.trim() || "30:00",
+          publishedAt: Number.isNaN(pubDate.getTime()) ? new Date() : pubDate,
+          audioUrl: input.audioUrl?.trim() || null,
+          audioFileKey: input.audioFileKey?.trim() || null,
+          audioSizeBytes: input.audioSizeBytes ?? null,
+          audioMimeType: input.audioMimeType?.trim() || null,
+          coverImageUrl: input.coverImageUrl?.trim() || null,
+          externalUrl: input.externalUrl?.trim() || null,
+          published: input.published,
+        });
+      }),
+    update: adminProcedure
+      .input(
+        z.object({
+          id: z.number().int().positive(),
+          episodeNumber: z.number().int().min(1).max(9999).optional(),
+          title: z.string().min(2).max(255).optional(),
+          description: z.string().min(5).max(5000).optional(),
+          category: z.string().min(1).max(100).optional(),
+          duration: z.string().min(1).max(32).optional(),
+          publishedAt: z.string().optional(),
+          audioUrl: z.string().max(2000).nullable().optional(),
+          audioFileKey: z.string().max(512).nullable().optional(),
+          audioSizeBytes: z.number().int().min(0).nullable().optional(),
+          audioMimeType: z.string().max(128).nullable().optional(),
+          coverImageUrl: z.string().max(2000).nullable().optional(),
+          externalUrl: z.string().max(2000).nullable().optional(),
+          published: z.boolean().optional(),
+        })
+      )
+      .mutation(async ({ input }) => {
+        const { id, publishedAt, ...rest } = input;
+        const patch: Record<string, unknown> = {};
+        if (rest.episodeNumber !== undefined) patch.episodeNumber = rest.episodeNumber;
+        if (rest.title !== undefined) patch.title = rest.title.trim();
+        if (rest.description !== undefined) patch.description = rest.description.trim();
+        if (rest.category !== undefined) patch.category = rest.category.trim();
+        if (rest.duration !== undefined) patch.duration = rest.duration.trim();
+        if (rest.audioUrl !== undefined) patch.audioUrl = rest.audioUrl?.trim() || null;
+        if (rest.audioFileKey !== undefined) patch.audioFileKey = rest.audioFileKey?.trim() || null;
+        if (rest.audioSizeBytes !== undefined) patch.audioSizeBytes = rest.audioSizeBytes;
+        if (rest.audioMimeType !== undefined) patch.audioMimeType = rest.audioMimeType?.trim() || null;
+        if (rest.coverImageUrl !== undefined) patch.coverImageUrl = rest.coverImageUrl?.trim() || null;
+        if (rest.externalUrl !== undefined) patch.externalUrl = rest.externalUrl?.trim() || null;
+        if (rest.published !== undefined) patch.published = rest.published;
+        if (publishedAt) {
+          const parsed = new Date(publishedAt);
+          if (!Number.isNaN(parsed.getTime())) patch.publishedAt = parsed;
+        }
+        return updatePodcastEpisode(id, patch);
+      }),
+    delete: adminProcedure
+      .input(z.object({ id: z.number().int().positive() }))
+      .mutation(async ({ input }) => {
+        return deletePodcastEpisode(input.id);
       }),
   }),
 });

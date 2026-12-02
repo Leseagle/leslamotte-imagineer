@@ -1,5 +1,6 @@
 import mysql from "mysql2/promise";
 import { SEED_MUSIC_ALBUMS } from "./musicCatalogSeed";
+import { SEED_PODCAST_EPISODES } from "./podcastService";
 
 let initialized = false;
 
@@ -240,6 +241,27 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         UNIQUE KEY \`music_orders_sessionId_unique\` (\`sessionId\`),
         UNIQUE KEY \`music_orders_downloadToken_unique\` (\`downloadToken\`)
       )`,
+      `CREATE TABLE IF NOT EXISTS \`podcast_episodes\` (
+        \`id\` int AUTO_INCREMENT NOT NULL,
+        \`episodeNumber\` int NOT NULL DEFAULT 1,
+        \`slug\` varchar(191) NOT NULL,
+        \`title\` varchar(255) NOT NULL,
+        \`description\` text NOT NULL,
+        \`category\` varchar(100) NOT NULL DEFAULT 'Motivation',
+        \`duration\` varchar(32) NOT NULL DEFAULT '30 min',
+        \`publishedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`audioUrl\` text,
+        \`audioFileKey\` varchar(512),
+        \`audioSizeBytes\` int,
+        \`audioMimeType\` varchar(128),
+        \`coverImageUrl\` text,
+        \`externalUrl\` text,
+        \`published\` boolean NOT NULL DEFAULT true,
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`updatedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        PRIMARY KEY (\`id\`),
+        UNIQUE KEY \`podcast_episodes_slug_unique\` (\`slug\`)
+      )`,
     ];
 
     let allTablesOk = true;
@@ -297,6 +319,32 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
     await conn.execute(
       "UPDATE `music_tracks` SET `title` = 'Sonrise' WHERE `slug` = 'sunrise-01-sunrise' AND `title` = 'Sunrise'"
     );
+
+    // Seed initial 12 podcast episodes ONLY if podcast_episodes is empty
+    const [podRows] = await conn.execute<mysql.RowDataPacket[]>(
+      "SELECT COUNT(*) AS cnt FROM `podcast_episodes`"
+    );
+    const podcastCount = Number(podRows[0]?.cnt ?? 0);
+    if (podcastCount === 0) {
+      for (const ep of SEED_PODCAST_EPISODES) {
+        await conn.execute(
+          `INSERT INTO \`podcast_episodes\`
+            (\`episodeNumber\`, \`slug\`, \`title\`, \`description\`, \`category\`, \`duration\`, \`publishedAt\`, \`externalUrl\`, \`published\`)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, true)`,
+          [
+            ep.episodeNumber,
+            ep.slug,
+            ep.title,
+            ep.description,
+            ep.category,
+            ep.duration,
+            new Date(ep.publishedAt),
+            ep.externalUrl,
+          ]
+        );
+      }
+      console.log("[DB Init] Seeded initial 12 podcast episodes.");
+    }
 
     if (allTablesOk) {
       initialized = true;

@@ -263,3 +263,25 @@ export const musicOrders = mysqlTable("music_orders", {
 });
 export type MusicOrder = typeof musicOrders.$inferSelect;
 export type InsertMusicOrder = typeof musicOrders.$inferInsert;
+
+export const podcastEpisodes = mysqlTable("podcast_episodes", {
+  id: int("id").autoincrement().primaryKey(),
+  episodeNumber: int("episodeNumber").notNull().default(1),
+  slug: varchar("slug", { length: 191 }).notNull().unique(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description").notNull(),
+  category: varchar("category", { length: 100 }).notNull().default("Motivation"),
+  duration: varchar("duration", { length: 32 }).notNull().default("30 min"),
+  publishedAt: timestamp("publishedAt").defaultNow().notNull(),
+  audioUrl: text("audioUrl"),
+  audioFileKey: varchar("audioFileKey", { length: 512 }),
+  audioSizeBytes: int("audioSizeBytes"),
+  audioMimeType: varchar("audioMimeType", { length: 128 }),
+  coverImageUrl: text("coverImageUrl"),
+  externalUrl: text("externalUrl"),
+  published: boolean("published").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type PodcastEpisode = typeof podcastEpisodes.$inferSelect;
+export type InsertPodcastEpisode = typeof podcastEpisodes.$inferInsert;

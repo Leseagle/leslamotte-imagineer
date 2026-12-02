@@ -16,6 +16,7 @@ import { streamReceiptPdf } from "../receiptPdf";
 import { storagePut, storageReadBuffer, resolveLocalStoragePath } from "../storage";
 import { sdk } from "./sdk";
 import { ensureDatabaseTables } from "../dbInit";
+import { buildPodcastRssXml, listPublishedPodcastEpisodes } from "../podcastService";
 import {
   getStripeClient,
   getMusicOrderBySessionId,
@@ -223,7 +224,9 @@ async function startServer() {
       }
       const relKey = decoded.replace(/\\/g, "/").replace(/^\/+/, "");
       const isAllowedPublicPrefix =
-        relKey.startsWith("music-public/") || relKey.startsWith("media-kit/");
+        relKey.startsWith("music-public/") ||
+        relKey.startsWith("media-kit/") ||
+        relKey.startsWith("podcast/");
       if (!relKey || !isAllowedPublicPrefix || relKey.includes("..") || relKey.includes("music-private/")) {
         res.status(403).json({ error: "Forbidden" });
         return;
@@ -453,6 +456,93 @@ async function startServer() {
     } catch (err) {
       console.error("[MediaKit Upload]", err);
       res.status(500).json({ error: "Upload failed" });
+    }
+  });
+
+  // ── Podcast RSS Feed (Apple Podcasts / Spotify / RSS 2.0 + iTunes) ──────
+  app.get("/api/podcast/rss.xml", async (req, res) => {
+    try {
+      const episodes = await listPublishedPodcastEpisodes();
+      const rawHost = (req.headers["x-forwarded-host"] || req.headers.host || "leslamotte.com")
+        .toString()
+        .split(",")[0]
+        .trim()
+        .toLowerCase();
+      const rawProto = (req.headers["x-forwarded-proto"] || req.protocol || "https")
+        .toString()
+        .split(",")[0]
+        .trim()
+        .toLowerCase();
+      const origin =
+        rawHost === "leslamotte.com" || rawHost === "www.leslamotte.com"
+          ? "https://leslamotte.com"
+          : `${rawProto === "http" ? "http" : "https"}://${rawHost}`;
+      const xml = buildPodcastRssXml(episodes, origin);
+      res.setHeader("Content-Type", "application/rss+xml; charset=utf-8");
+      res.setHeader("Cache-Control", "public, max-age=300");
+      res.status(200).send(xml);
+    } catch (err) {
+      console.error("[Podcast RSS] Failed to build feed:", err);
+      res.status(500).type("text/plain").send("Failed to generate podcast RSS feed");
+    }
+  });
+
+  // ── Podcast Audio & Cover Upload (admin only, up to 200 MB) ─────────────
+  const podcastUpload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 200 * 1024 * 1024 },
+  });
+  app.post("/api/podcast/upload", podcastUpload.single("file"), async (req: any, res: any) => {
+    try {
+      const user = await sdk.authenticateRequest(req).catch(() => null);
+      if (!user || user.role !== "admin") {
+        res.status(401).json({ error: "Admin authentication required" });
+        return;
+      }
+      if (!req.file) {
+        res.status(400).json({ error: "No file provided" });
+        return;
+      }
+      const allowedAudio = [
+        "audio/mpeg",
+        "audio/mp3",
+        "audio/mp4",
+        "audio/x-m4a",
+        "audio/wav",
+        "audio/x-wav",
+        "audio/ogg",
+        "audio/aac",
+        "audio/flac",
+      ];
+      const allowedImages = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+      const kind = req.body?.kind === "cover" ? "cover" : "audio";
+      const allowed = kind === "cover" ? allowedImages : allowedAudio;
+      if (!allowed.includes(req.file.mimetype)) {
+        res.status(400).json({
+          error:
+            kind === "cover"
+              ? "Cover art must be JPG, PNG, WebP, or GIF"
+              : "Podcast audio must be MP3, M4A, WAV, OGG, AAC, or FLAC",
+        });
+        return;
+      }
+      const suffix = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      const rawExt = (req.file.originalname.split(".").pop() || (kind === "cover" ? "jpg" : "mp3"))
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+      const ext = rawExt || (kind === "cover" ? "jpg" : "mp3");
+      const key = `podcast/${kind}/${suffix}.${ext}`;
+      const { url } = await storagePut(key, req.file.buffer, req.file.mimetype);
+      res.json({
+        url,
+        key,
+        sizeBytes: req.file.size,
+        mimeType: req.file.mimetype,
+        originalName: req.file.originalname,
+      });
+    } catch (err) {
+      console.error("[Podcast Upload]", err);
+      res.status(500).json({ error: "Podcast file upload failed" });
     }
   });
 

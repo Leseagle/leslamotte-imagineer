@@ -21,6 +21,7 @@ import {
   CheckCircle2,
   AlertCircle,
   Copy,
+  Mic,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -35,6 +36,14 @@ const ADMIN_TOOLS = [
     icon: Disc3,
     badge: "Sales & Uploads",
     featured: true,
+  },
+  {
+    title: "Podcast & Radio Episodes",
+    description:
+      "Upload MP3/M4A/WAV podcast episodes, manage show notes, play directly on your site (/podcast & /radio), and publish to your Apple Podcasts & Spotify RSS feed.",
+    href: "/admin/podcast",
+    icon: Mic,
+    badge: "Podcast + RSS",
   },
   {
     title: "Contact Form Messages",

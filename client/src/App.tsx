@@ -39,6 +39,7 @@ import BusinessProposals from "./pages/BusinessProposals";
 import NavSettingsPage from "./pages/admin/NavSettings";
 import PrivateContacts from "./pages/admin/PrivateContacts";
 import MusicStoreAdmin from "./pages/admin/MusicStoreAdmin";
+import PodcastAdmin from "./pages/admin/PodcastAdmin";
 
 function Router() {
   const [location] = useLocation();
@@ -68,6 +69,7 @@ function Router() {
         <Route path="/admin/blog" component={AdminBlog} />
         <Route path="/music-store"  component={MusicStore} />
         <Route path="/radio"        component={RadioPage} />
+        <Route path="/podcast"      component={RadioPage} />
         <Route path="/shop"         component={Shop} />
         <Route path="/film"         component={Film} />
         <Route path="/film-inquiry" component={FilmInquiry} />
@@ -80,6 +82,7 @@ function Router() {
         <Route path="/admin/nav-settings" component={NavSettingsPage} />
         <Route path="/admin/private-contacts" component={PrivateContacts} />
         <Route path="/admin/music-store" component={MusicStoreAdmin} />
+        <Route path="/admin/podcast" component={PodcastAdmin} />
         <Route path="/404"       component={NotFound} />
         <Route                   component={NotFound} />
       </Switch>
