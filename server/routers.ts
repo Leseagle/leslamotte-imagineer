@@ -1,11 +1,17 @@
-import { z } from "zod";
-import Stripe from "stripe";
+﻿import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import { STRIPE_PRODUCTS } from "./stripeProducts";
-import { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
+import { COOKIE_NAME, SESSION_TTL_MS } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
+import {
+  getAdminPassword,
+  getAllowedAdminEmails,
+  getPrivateContactsToken,
+  timingSafeEqualStrings,
+} from "./_core/env";
 import { sdk } from "./_core/sdk";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { adminProcedure, publicProcedure, router } from "./_core/trpc";
 import {
   listMusicCatalog,
   createMusicAlbum,
@@ -78,6 +84,41 @@ import { sendContactNotification, sendFilmInquiryNotification, sendBusinessPropo
 import { getEmailPreview, getAllEmailPreviews, sendTestEmail, type EmailPreviewKey } from "./emailPreview";
 import { getEmailTemplate, upsertEmailTemplate, deleteEmailTemplate } from "./db";
 
+// In-memory rate limiter for admin login attempts (max 5 failed tries per 15 min per IP/email)
+const ADMIN_LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const ADMIN_LOGIN_MAX_ATTEMPTS = 5;
+const adminLoginAttempts = new Map<string, { count: number; resetAt: number }>();
+
+function getClientIp(req: { headers?: Record<string, unknown>; ip?: string; socket?: { remoteAddress?: string } }): string {
+  const fwd = req.headers?.["x-forwarded-for"];
+  if (typeof fwd === "string" && fwd.trim()) {
+    return fwd.split(",")[0].trim();
+  }
+  return req.ip || req.socket?.remoteAddress || "unknown";
+}
+
+function checkAdminRateLimit(key: string): { limited: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const entry = adminLoginAttempts.get(key);
+  if (!entry || now >= entry.resetAt) {
+    return { limited: false, retryAfterSec: 0 };
+  }
+  if (entry.count >= ADMIN_LOGIN_MAX_ATTEMPTS) {
+    return { limited: true, retryAfterSec: Math.ceil((entry.resetAt - now) / 1000) };
+  }
+  return { limited: false, retryAfterSec: 0 };
+}
+
+function recordFailedAdminAttempt(key: string) {
+  const now = Date.now();
+  const entry = adminLoginAttempts.get(key);
+  if (!entry || now >= entry.resetAt) {
+    adminLoginAttempts.set(key, { count: 1, resetAt: now + ADMIN_LOGIN_WINDOW_MS });
+  } else {
+    entry.count += 1;
+  }
+}
+
 export const appRouter = router({
   system: systemRouter,
 
@@ -87,30 +128,53 @@ export const appRouter = router({
       .input(
         z.object({
           email: z.string().email("Valid admin email required"),
-          passcode: z.string().optional(),
+          passcode: z.string().min(1, "Admin passcode is required"),
         })
       )
       .mutation(async ({ ctx, input }) => {
         const email = input.email.trim().toLowerCase();
-        const allowedAdmins = ["les@leslamotte.com", "alamotte1956@gmail.com"];
-        if (!allowedAdmins.includes(email)) {
-          throw new Error("Access denied: unrecognized admin email.");
+        const clientIp = getClientIp(ctx.req);
+        const rateKey = `${clientIp}:${email}`;
+
+        const rate = checkAdminRateLimit(rateKey);
+        if (rate.limited) {
+          console.warn(`[Auth] Rate-limited adminLogin for ${email} from ${clientIp}`);
+          throw new TRPCError({
+            code: "TOO_MANY_REQUESTS",
+            message: `Too many failed login attempts. Try again in ${Math.ceil(rate.retryAfterSec / 60)} minute(s).`,
+          });
         }
-        const expectedPasscode = (process.env.ADMIN_PASSWORD || "leslamotte2026").trim();
-        if (input.passcode !== undefined && input.passcode.trim() !== expectedPasscode) {
-          throw new Error("Invalid admin passcode.");
+
+        const allowedAdmins = getAllowedAdminEmails();
+        const expectedPasscode = getAdminPassword();
+        if (allowedAdmins.length === 0 || !expectedPasscode) {
+          console.warn("[Auth] adminLogin blocked: ADMIN_EMAILS or ADMIN_PASSWORD env var is not configured.");
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Admin login is not configured on this server.",
+          });
         }
-        if (process.env.ADMIN_PASSWORD && !input.passcode) {
-          throw new Error("Admin passcode required.");
+
+        const emailAllowed = allowedAdmins.includes(email);
+        const passcodeMatches = timingSafeEqualStrings(input.passcode.trim(), expectedPasscode);
+        if (!emailAllowed || !passcodeMatches) {
+          recordFailedAdminAttempt(rateKey);
+          console.warn(`[Auth] Failed adminLogin attempt for ${email} from ${clientIp}`);
+          throw new TRPCError({
+            code: "UNAUTHORIZED",
+            message: "Invalid admin credentials.",
+          });
         }
+
+        adminLoginAttempts.delete(rateKey);
         const openId = `local-admin:${email}`;
-        const displayName = email === "les@leslamotte.com" ? "Les LaMotte" : "Al LaMotte";
+        const displayName = email.split("@")[0] || "Admin";
         const token = await sdk.createSessionToken(openId, {
           name: displayName,
-          expiresInMs: ONE_YEAR_MS,
+          expiresInMs: SESSION_TTL_MS,
         });
         const cookieOptions = getSessionCookieOptions(ctx.req);
-        ctx.res.cookie(COOKIE_NAME, token, { ...cookieOptions, maxAge: ONE_YEAR_MS });
+        ctx.res.cookie(COOKIE_NAME, token, { ...cookieOptions, maxAge: SESSION_TTL_MS });
         return {
           success: true,
           user: { email, name: displayName, role: "admin" as const },
@@ -123,7 +187,7 @@ export const appRouter = router({
     }),
   }),
 
-  // ── Blog ────────────────────────────────────────────────────────────────
+  // â”€â”€ Blog â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   blog: router({
     listPosts: publicProcedure.query(async () => {
       return listPublishedPosts();
@@ -135,7 +199,7 @@ export const appRouter = router({
         return getPostById(input.id);
       }),
 
-    createPost: protectedProcedure
+    createPost: adminProcedure
       .input(
         z.object({
           title: z.string().min(1),
@@ -148,25 +212,22 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await createPost({ ...input, publishedAt: new Date() });
         return { success: true };
       }),
 
-    // ── Admin-only blog procedures ─────────────────────────────────────────
-    adminList: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+    // â”€â”€ Admin-only blog procedures â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    adminList: adminProcedure.query(async ({ ctx }) => {
       return listAllPosts();
     }),
 
-    adminGetPost: protectedProcedure
+    adminGetPost: adminProcedure
       .input(z.object({ id: z.number() }))
       .query(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         return getPostById(input.id);
       }),
 
-    adminUpdate: protectedProcedure
+    adminUpdate: adminProcedure
       .input(
         z.object({
           id: z.number(),
@@ -180,31 +241,28 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         const { id, ...data } = input;
         if (data.published) data.published = true;
         await updatePost(id, data);
         return { success: true };
       }),
 
-    adminDelete: protectedProcedure
+    adminDelete: adminProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await deletePost(input.id);
         return { success: true };
       }),
 
-    adminTogglePublish: protectedProcedure
+    adminTogglePublish: adminProcedure
       .input(z.object({ id: z.number(), published: z.boolean() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await togglePostPublished(input.id, input.published);
         return { success: true };
       }),
   }),
 
-  // ── Contact ─────────────────────────────────────────────────────────────
+  // â”€â”€ Contact â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   contact: router({
     submit: publicProcedure
       .input(
@@ -237,34 +295,30 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    listSubmissions: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+    listSubmissions: adminProcedure.query(async ({ ctx }) => {
       return listContactSubmissions();
     }),
 
-    // ── Admin-only contact procedures ──────────────────────────────────────
-    adminList: protectedProcedure
+    // â”€â”€ Admin-only contact procedures â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    adminList: adminProcedure
       .input(z.object({ search: z.string().optional() }))
       .query(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         return listAllContactSubmissions(input.search);
       }),
 
-    adminStats: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+    adminStats: adminProcedure.query(async ({ ctx }) => {
       return getContactStats();
     }),
 
-    adminDelete: protectedProcedure
+    adminDelete: adminProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await deleteContactSubmission(input.id);
         return { success: true };
       }),
   }),
 
-  // ── Newsletter ────────────────────────────────────────────────────────────────────────
+  // â”€â”€ Newsletter â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   newsletter: router({
     subscribe: publicProcedure
       .input(
@@ -291,50 +345,44 @@ export const appRouter = router({
         return { success: true, isNew };
       }),
 
-    listSubscribers: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+    listSubscribers: adminProcedure.query(async ({ ctx }) => {
       return listNewsletterSubscribers();
     }),
 
-    // ── Admin-only procedures ──────────────────────────────────────────────
-    adminList: protectedProcedure
+    // â”€â”€ Admin-only procedures â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    adminList: adminProcedure
       .input(z.object({ search: z.string().optional() }))
       .query(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         return listAllSubscribers(input.search);
       }),
 
-    adminStats: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+    adminStats: adminProcedure.query(async ({ ctx }) => {
       return getSubscriberStats();
     }),
 
-    adminDeactivate: protectedProcedure
+    adminDeactivate: adminProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await deactivateSubscriber(input.id);
         return { success: true };
       }),
 
-    adminReactivate: protectedProcedure
+    adminReactivate: adminProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await reactivateSubscriber(input.id);
         return { success: true };
       }),
 
-    adminDelete: protectedProcedure
+    adminDelete: adminProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await hardDeleteSubscriber(input.id);
         return { success: true };
       }),
   }),
 
-  // ── Film Inquiries ───────────────────────────────────────────────────────────────────────
+  // â”€â”€ Film Inquiries â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   filmInquiry: router({
     submit: publicProcedure
       .input(
@@ -379,44 +427,39 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    adminList: protectedProcedure
+    adminList: adminProcedure
       .input(z.object({ search: z.string().optional() }))
       .query(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         return listAllFilmInquiries(input.search);
       }),
 
-    adminStats: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Unauthorized");
+    adminStats: adminProcedure.query(async ({ ctx }) => {
       return getFilmInquiryStats();
     }),
 
-    adminDelete: protectedProcedure
+    adminDelete: adminProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await deleteFilmInquiry(input.id);
         return { success: true };
       }),
 
-    adminTogglePriority: protectedProcedure
+    adminTogglePriority: adminProcedure
       .input(z.object({ id: z.number(), priority: z.boolean() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await toggleFilmInquiryPriority(input.id, input.priority);
         return { success: true };
       }),
 
-    adminSaveNotes: protectedProcedure
+    adminSaveNotes: adminProcedure
       .input(z.object({ id: z.number(), notes: z.string().max(10000) }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Unauthorized");
         await updateFilmInquiryNotes(input.id, input.notes.trim() || null);
         return { success: true };
       }),
   }),
 
-  // ── Stripe Checkout ─────────────────────────────────────────────────────
+  // â”€â”€ Stripe Checkout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   shop: router({
     createCheckout: publicProcedure
       .input(z.object({
@@ -574,7 +617,7 @@ export const appRouter = router({
     }),
   }),
 
-  // ── Music Store (Dynamic Albums + 40+ Individual Songs + Stripe Test Mode) ─
+  // â”€â”€ Music Store (Dynamic Albums + 40+ Individual Songs + Stripe Test Mode) â”€
   music: router({
     listCatalog: publicProcedure.query(async () => {
       return listMusicCatalog({ includeUnpublished: false });
@@ -644,13 +687,12 @@ export const appRouter = router({
         return completeDemoOrder(input);
       }),
 
-    // ── Admin Music Manager Procedures ──────────────────────────────────────
-    adminListCatalog: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+    // â”€â”€ Admin Music Manager Procedures â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    adminListCatalog: adminProcedure.query(async ({ ctx }) => {
       return listMusicCatalog({ includeUnpublished: true });
     }),
 
-    adminCreateAlbum: protectedProcedure
+    adminCreateAlbum: adminProcedure
       .input(
         z.object({
           title: z.string().min(1, "Album title is required"),
@@ -668,11 +710,10 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Forbidden");
         return createMusicAlbum(input);
       }),
 
-    adminUpdateAlbum: protectedProcedure
+    adminUpdateAlbum: adminProcedure
       .input(
         z.object({
           id: z.number().int().positive(),
@@ -691,19 +732,17 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Forbidden");
         const { id, ...data } = input;
         return updateMusicAlbum(id, data);
       }),
 
-    adminDeleteAlbum: protectedProcedure
+    adminDeleteAlbum: adminProcedure
       .input(z.object({ id: z.number().int().positive() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Forbidden");
         return deleteMusicAlbum(input.id);
       }),
 
-    adminCreateTrack: protectedProcedure
+    adminCreateTrack: adminProcedure
       .input(
         z.object({
           albumId: z.number().int().positive().nullable().optional(),
@@ -722,11 +761,10 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Forbidden");
         return createMusicTrack(input);
       }),
 
-    adminBulkCreateTracks: protectedProcedure
+    adminBulkCreateTracks: adminProcedure
       .input(
         z.object({
           albumId: z.number().int().positive().nullable().optional(),
@@ -736,11 +774,10 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Forbidden");
         return bulkCreateMusicTracks(input);
       }),
 
-    adminUpdateTrack: protectedProcedure
+    adminUpdateTrack: adminProcedure
       .input(
         z.object({
           id: z.number().int().positive(),
@@ -760,24 +797,21 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Forbidden");
         const { id, ...data } = input;
         return updateMusicTrack(id, data);
       }),
 
-    adminDeleteTrack: protectedProcedure
+    adminDeleteTrack: adminProcedure
       .input(z.object({ id: z.number().int().positive() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Forbidden");
         return deleteMusicTrack(input.id);
       }),
 
-    adminListOrders: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+    adminListOrders: adminProcedure.query(async ({ ctx }) => {
       return listMusicOrders();
     }),
 
-    adminCreateTestCheckout: protectedProcedure
+    adminCreateTestCheckout: adminProcedure
       .input(
         z.object({
           items: z
@@ -793,7 +827,6 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new Error("Forbidden");
         const mode = getStripeMode();
         if (mode === "live") {
           throw new Error("Test sample checkout is disabled in Live Mode.");
@@ -808,15 +841,13 @@ export const appRouter = router({
       }),
   }),
   contactTracker: router({
-    list: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+    list: adminProcedure.query(async ({ ctx }) => {
       return listContactTrackers();
     }),
-    get: protectedProcedure.input(z.object({ id: z.number() })).query(async ({ ctx, input }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+    get: adminProcedure.input(z.object({ id: z.number() })).query(async ({ ctx, input }) => {
       return getContactTracker(input.id);
     }),
-    create: protectedProcedure.input(z.object({
+    create: adminProcedure.input(z.object({
       name: z.string().optional(),
       email: z.string().optional(),
       company: z.string().optional(),
@@ -833,10 +864,9 @@ export const appRouter = router({
       lastContact: z.string().optional(),
       dateEngaged: z.string().optional(),
     })).mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
       return createContactTracker(input as any);
     }),
-    update: protectedProcedure.input(z.object({
+    update: adminProcedure.input(z.object({
       id: z.number(),
       name: z.string().optional(),
       email: z.string().optional(),
@@ -855,27 +885,22 @@ export const appRouter = router({
       lastContact: z.string().optional(),
       dateEngaged: z.string().optional(),
     })).mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
       const { id, ...data } = input;
       return updateContactTracker(id, data as any);
     }),
-    delete: protectedProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+    delete: adminProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
       return deleteContactTracker(input.id);
     }),
-    listNotes: protectedProcedure.input(z.object({ contactId: z.number() })).query(async ({ ctx, input }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+    listNotes: adminProcedure.input(z.object({ contactId: z.number() })).query(async ({ ctx, input }) => {
       return listContactTrackerNotes(input.contactId);
     }),
-    addNote: protectedProcedure.input(z.object({
+    addNote: adminProcedure.input(z.object({
       contactId: z.number(),
       note: z.string().min(1),
     })).mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
       return addContactTrackerNote({ contactId: input.contactId, note: input.note });
     }),
-    deleteNote: protectedProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+    deleteNote: adminProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
       return deleteContactTrackerNote(input.id);
     }),
   }),
@@ -884,7 +909,7 @@ export const appRouter = router({
     list: publicProcedure.query(async () => {
       return listMediaKitAssets();
     }),
-    create: protectedProcedure.input(z.object({
+    create: adminProcedure.input(z.object({
       title: z.string().min(1),
       category: z.enum(["headshot", "logo", "bio", "press-release", "other"]),
       description: z.string().optional(),
@@ -894,16 +919,14 @@ export const appRouter = router({
       thumbnailUrl: z.string().optional(),
       sortOrder: z.number().optional(),
     })).mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
       return createMediaKitAsset(input);
     }),
-    delete: protectedProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+    delete: adminProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
       return deleteMediaKitAsset(input.id);
     }),
   }),
 
-  // ── Business Proposals ──────────────────────────────────────────────────────────────
+  // â”€â”€ Business Proposals â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   businessProposal: router({
     submit: publicProcedure
       .input(z.object({
@@ -922,15 +945,13 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    adminList: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+    adminList: adminProcedure.query(async ({ ctx }) => {
       return listAllBusinessProposals();
     }),
 
-    adminDelete: protectedProcedure
+    adminDelete: adminProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         await deleteBusinessProposal(input.id);
         return { success: true };
       }),
@@ -939,22 +960,20 @@ export const appRouter = router({
     getAll: publicProcedure.query(async () => {
       return getNavSettings();
     }),
-    update: protectedProcedure
+    update: adminProcedure
       .input(z.array(z.object({ navKey: z.string(), label: z.string(), visible: z.boolean() })))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         await bulkUpdateNavSettings(input);
         return { success: true };
       }),
   }),
 
-  // ── Private Contacts (admin + token-gated public) ─────────────────────────
+  // â”€â”€ Private Contacts (admin + token-gated public) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   privateContacts: router({
-    list: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+    list: adminProcedure.query(async ({ ctx }) => {
       return listPrivateContacts();
     }),
-    create: protectedProcedure
+    create: adminProcedure
       .input(z.object({
         name: z.string().optional(),
         email: z.string().optional(),
@@ -972,11 +991,10 @@ export const appRouter = router({
         dateEngaged: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         await createPrivateContact(input);
         return { success: true };
       }),
-    update: protectedProcedure
+    update: adminProcedure
       .input(z.object({
         id: z.number(),
         name: z.string().optional(),
@@ -995,67 +1013,71 @@ export const appRouter = router({
         dateEngaged: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         const { id, ...data } = input;
         await updatePrivateContact(id, data);
         return { success: true };
       }),
-    delete: protectedProcedure
+    delete: adminProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         await deletePrivateContact(input.id);
         return { success: true };
       }),
     listByToken: publicProcedure
-      .input(z.object({ token: z.string() }))
+      .input(z.object({ token: z.string().min(1) }))
       .query(async ({ input }) => {
-        const PRIVATE_TOKEN = process.env.PRIVATE_CONTACTS_TOKEN || 'les-private-xk9m-2026';
-        if (input.token !== PRIVATE_TOKEN) throw new Error('Invalid token');
+        const expectedToken = getPrivateContactsToken();
+        if (!expectedToken) {
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Private contacts token is not configured on this server.",
+          });
+        }
+        if (!timingSafeEqualStrings(input.token.trim(), expectedToken)) {
+          console.warn("[Auth] Failed privateContacts.listByToken attempt");
+          throw new TRPCError({
+            code: "UNAUTHORIZED",
+            message: "Invalid token",
+          });
+        }
         return listPrivateContacts();
       }),
   }),
-  // ── Email Previews (admin only) ────────────────────────────────────────────
+  // â”€â”€ Email Previews (admin only) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   emailPreview: router({
-    getAll: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== 'admin') throw new Error('Forbidden');
+    getAll: adminProcedure.query(async ({ ctx }) => {
       return getAllEmailPreviews();
     }),
-    getOne: protectedProcedure
+    getOne: adminProcedure
       .input(z.object({ key: z.string() }))
       .query(async ({ ctx, input }) => {
-        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         const saved = await getEmailTemplate(input.key);
         return getEmailPreview(input.key as EmailPreviewKey, saved ?? undefined);
       }),
-    sendTest: protectedProcedure
+    sendTest: adminProcedure
       .input(z.object({ key: z.string() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         const saved = await getEmailTemplate(input.key);
         return sendTestEmail(input.key as EmailPreviewKey, saved ?? undefined);
       }),
-    getTemplate: protectedProcedure
+    getTemplate: adminProcedure
       .input(z.object({ key: z.string() }))
       .query(async ({ ctx, input }) => {
-        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         return getEmailTemplate(input.key);
       }),
-    saveTemplate: protectedProcedure
+    saveTemplate: adminProcedure
       .input(z.object({
         key: z.string(),
         subject: z.string().nullable(),
         bodyOverride: z.string().nullable(),
       }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         await upsertEmailTemplate(input.key, input.subject, input.bodyOverride);
         return { success: true };
       }),
-    resetTemplate: protectedProcedure
+    resetTemplate: adminProcedure
       .input(z.object({ key: z.string() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== 'admin') throw new Error('Forbidden');
         await deleteEmailTemplate(input.key);
         return { success: true };
       }),

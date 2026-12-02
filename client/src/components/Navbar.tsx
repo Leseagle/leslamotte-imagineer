@@ -19,8 +19,6 @@ const NAV_LINKS = [
   { label: "Members",     href: "/members",  navKey: "members" },
 ];
 
-const ADMIN_EMAILS = ["les@leslamotte.com", "alamotte1956@gmail.com"];
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -102,14 +100,15 @@ export default function Navbar() {
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const email = emailInput.trim().toLowerCase();
-    if (!ADMIN_EMAILS.includes(email)) {
-      setEmailError("Access denied");
+    const passcode = passcodeInput.trim();
+    if (!email || !passcode) {
+      setEmailError("Email and passcode are required");
       return;
     }
     try {
       await adminLogin.mutateAsync({
         email,
-        passcode: passcodeInput.trim() || undefined,
+        passcode,
       });
       setAdminUnlocked(true);
       sessionStorage.setItem("admin_unlocked", "true");

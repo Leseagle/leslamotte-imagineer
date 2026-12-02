@@ -156,7 +156,7 @@ describe("contact.listSubmissions", () => {
     const ctx = createAdminCtx();
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
-    await expect(caller.contact.listSubmissions()).rejects.toThrow("Unauthorized");
+    await expect(caller.contact.listSubmissions()).rejects.toThrow("You do not have required permission (10002)");
   });
 });
 
@@ -215,7 +215,7 @@ describe("newsletter.listSubscribers", () => {
     const ctx = createAdminCtx();
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
-    await expect(caller.newsletter.listSubscribers()).rejects.toThrow("Unauthorized");
+    await expect(caller.newsletter.listSubscribers()).rejects.toThrow("You do not have required permission (10002)");
   });
 });
 
@@ -237,7 +237,7 @@ describe("newsletter.adminList", () => {
     const ctx = createAdminCtx();
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
-    await expect(caller.newsletter.adminList({ search: undefined })).rejects.toThrow("Unauthorized");
+    await expect(caller.newsletter.adminList({ search: undefined })).rejects.toThrow("You do not have required permission (10002)");
   });
 });
 
@@ -252,7 +252,7 @@ describe("newsletter.adminStats", () => {
     const ctx = createAdminCtx();
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
-    await expect(caller.newsletter.adminStats()).rejects.toThrow("Unauthorized");
+    await expect(caller.newsletter.adminStats()).rejects.toThrow("You do not have required permission (10002)");
   });
 });
 
@@ -267,7 +267,7 @@ describe("newsletter.adminDeactivate", () => {
     const ctx = createAdminCtx();
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
-    await expect(caller.newsletter.adminDeactivate({ id: 1 })).rejects.toThrow("Unauthorized");
+    await expect(caller.newsletter.adminDeactivate({ id: 1 })).rejects.toThrow("You do not have required permission (10002)");
   });
 });
 
@@ -282,7 +282,7 @@ describe("newsletter.adminReactivate", () => {
     const ctx = createAdminCtx();
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
-    await expect(caller.newsletter.adminReactivate({ id: 2 })).rejects.toThrow("Unauthorized");
+    await expect(caller.newsletter.adminReactivate({ id: 2 })).rejects.toThrow("You do not have required permission (10002)");
   });
 });
 
@@ -307,7 +307,7 @@ describe("contact.adminList", () => {
     const ctx = createAdminCtx();
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
-    await expect(caller.contact.adminList({ search: undefined })).rejects.toThrow("Unauthorized");
+    await expect(caller.contact.adminList({ search: undefined })).rejects.toThrow("You do not have required permission (10002)");
   });
 });
 
@@ -322,7 +322,7 @@ describe("contact.adminStats", () => {
     const ctx = createAdminCtx();
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
-    await expect(caller.contact.adminStats()).rejects.toThrow("Unauthorized");
+    await expect(caller.contact.adminStats()).rejects.toThrow("You do not have required permission (10002)");
   });
 });
 
@@ -337,6 +337,6 @@ describe("contact.adminDelete", () => {
     const ctx = createAdminCtx();
     ctx.user!.role = "user";
     const caller = appRouter.createCaller(ctx);
-    await expect(caller.contact.adminDelete({ id: 1 })).rejects.toThrow("Unauthorized");
+    await expect(caller.contact.adminDelete({ id: 1 })).rejects.toThrow("You do not have required permission (10002)");
   });
 });

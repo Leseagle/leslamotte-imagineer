@@ -1,4 +1,5 @@
-import { AXIOS_TIMEOUT_MS, COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
+import crypto from "crypto";
+import { AXIOS_TIMEOUT_MS, COOKIE_NAME, SESSION_TTL_MS } from "@shared/const";
 import { ForbiddenError } from "@shared/_core/errors";
 import axios, { type AxiosInstance } from "axios";
 import { parse as parseCookieHeader } from "cookie";
@@ -6,7 +7,7 @@ import type { Request } from "express";
 import { SignJWT, jwtVerify } from "jose";
 import type { User } from "../../drizzle/schema";
 import * as db from "../db";
-import { ENV } from "./env";
+import { ENV, getAllowedAdminEmails } from "./env";
 import type {
   ExchangeTokenRequest,
   ExchangeTokenResponse,
@@ -154,12 +155,20 @@ class SDKServer {
     return new Map(Object.entries(parsed));
   }
 
+  private ephemeralDevSecret: string | null = null;
+
   private getSessionSecret() {
-    const secret =
-      ENV.cookieSecret ||
-      process.env.ADMIN_PASSWORD ||
-      "leslamotte-imagineer-session-fallback-2026";
-    return new TextEncoder().encode(secret);
+    const configured = (process.env.JWT_SECRET || ENV.cookieSecret || "").trim();
+    if (configured) {
+      return new TextEncoder().encode(configured);
+    }
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("JWT_SECRET environment variable is required in production.");
+    }
+    if (!this.ephemeralDevSecret) {
+      this.ephemeralDevSecret = crypto.randomBytes(32).toString("hex");
+    }
+    return new TextEncoder().encode(this.ephemeralDevSecret);
   }
 
   /**
@@ -186,7 +195,7 @@ class SDKServer {
     options: { expiresInMs?: number } = {}
   ): Promise<string> {
     const issuedAt = Date.now();
-    const expiresInMs = options.expiresInMs ?? ONE_YEAR_MS;
+    const expiresInMs = options.expiresInMs ?? SESSION_TTL_MS;
     const expirationSeconds = Math.floor((issuedAt + expiresInMs) / 1000);
     const secretKey = this.getSessionSecret();
 
@@ -275,6 +284,11 @@ class SDKServer {
     // Standalone local admin session (works on Hostinger without Manus OAuth)
     if (sessionUserId.startsWith("local-admin:")) {
       const adminEmail = sessionUserId.slice("local-admin:".length).toLowerCase();
+      const allowedAdmins = getAllowedAdminEmails();
+      if (!allowedAdmins.includes(adminEmail)) {
+        console.warn(`[Auth] Rejected local-admin session for non-allowed email: ${adminEmail}`);
+        throw ForbiddenError("Admin access revoked or not configured");
+      }
       try {
         await db.upsertUser({
           openId: sessionUserId,

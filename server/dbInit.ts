@@ -28,9 +28,9 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`email\` varchar(320),
         \`loginMethod\` varchar(64),
         \`role\` enum('user','admin') NOT NULL DEFAULT 'user',
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
-        \`updatedAt\` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
-        \`lastSignedIn\` timestamp NOT NULL DEFAULT (now()),
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`updatedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        \`lastSignedIn\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`),
         UNIQUE KEY \`users_openId_unique\` (\`openId\`)
       )`,
@@ -43,9 +43,9 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`category\` varchar(100) NOT NULL DEFAULT 'General',
         \`readMinutes\` int NOT NULL DEFAULT 3,
         \`published\` boolean NOT NULL DEFAULT false,
-        \`publishedAt\` timestamp NOT NULL DEFAULT (now()),
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
-        \`updatedAt\` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+        \`publishedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`updatedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`),
         UNIQUE KEY \`blog_posts_slug_unique\` (\`slug\`)
       )`,
@@ -55,7 +55,7 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`email\` varchar(320) NOT NULL,
         \`subject\` varchar(255),
         \`message\` text NOT NULL,
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`)
       )`,
       `CREATE TABLE IF NOT EXISTS \`newsletter_subscribers\` (
@@ -65,7 +65,7 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`source\` varchar(100) DEFAULT 'footer',
         \`active\` boolean NOT NULL DEFAULT true,
         \`marketingConsent\` boolean NOT NULL DEFAULT false,
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`),
         UNIQUE KEY \`newsletter_subscribers_email_unique\` (\`email\`)
       )`,
@@ -80,7 +80,7 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`priority\` boolean NOT NULL DEFAULT false,
         \`adminNotes\` text,
         \`productionTypes\` varchar(500),
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`)
       )`,
       `CREATE TABLE IF NOT EXISTS \`contact_tracker\` (
@@ -101,15 +101,15 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`respondBy\` date,
         \`lastContact\` date,
         \`dateEngaged\` date,
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
-        \`updatedAt\` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`updatedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`)
       )`,
       `CREATE TABLE IF NOT EXISTS \`contact_tracker_notes\` (
         \`id\` int AUTO_INCREMENT NOT NULL,
         \`contactId\` int NOT NULL,
         \`note\` text NOT NULL,
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`)
       )`,
       `CREATE TABLE IF NOT EXISTS \`media_kit_assets\` (
@@ -122,7 +122,7 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`fileType\` varchar(100),
         \`thumbnailUrl\` varchar(1024),
         \`sortOrder\` int DEFAULT 0,
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`)
       )`,
       `CREATE TABLE IF NOT EXISTS \`nav_settings\` (
@@ -130,7 +130,7 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`navKey\` varchar(100) NOT NULL,
         \`label\` varchar(100) NOT NULL,
         \`visible\` boolean NOT NULL DEFAULT true,
-        \`updatedAt\` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+        \`updatedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`),
         UNIQUE KEY \`nav_settings_navKey_unique\` (\`navKey\`)
       )`,
@@ -140,7 +140,7 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`companyName\` varchar(255) NOT NULL,
         \`email\` varchar(320) NOT NULL,
         \`phone\` varchar(50) NOT NULL,
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`)
       )`,
       `CREATE TABLE IF NOT EXISTS \`private_contacts\` (
@@ -159,8 +159,8 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`lastContact\` varchar(20),
         \`respondBy\` varchar(20),
         \`dateEngaged\` varchar(20),
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
-        \`updatedAt\` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`updatedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`)
       )`,
       `CREATE TABLE IF NOT EXISTS \`email_templates\` (
@@ -168,7 +168,7 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`templateKey\` varchar(64) NOT NULL,
         \`subject\` varchar(500),
         \`bodyOverride\` text,
-        \`updatedAt\` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+        \`updatedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`),
         UNIQUE KEY \`email_templates_templateKey_unique\` (\`templateKey\`)
       )`,
@@ -190,8 +190,8 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`stripePriceId\` varchar(128),
         \`published\` boolean NOT NULL DEFAULT true,
         \`sortOrder\` int NOT NULL DEFAULT 0,
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
-        \`updatedAt\` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`updatedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`),
         UNIQUE KEY \`music_albums_slug_unique\` (\`slug\`)
       )`,
@@ -213,8 +213,8 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`stripePriceId\` varchar(128),
         \`isSingle\` boolean NOT NULL DEFAULT true,
         \`published\` boolean NOT NULL DEFAULT true,
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
-        \`updatedAt\` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`updatedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`),
         UNIQUE KEY \`music_tracks_slug_unique\` (\`slug\`),
         KEY \`music_tracks_albumId_idx\` (\`albumId\`)
@@ -234,16 +234,25 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
         \`currency\` varchar(16) NOT NULL DEFAULT 'usd',
         \`paymentStatus\` varchar(32) NOT NULL DEFAULT 'pending',
         \`downloadCount\` int NOT NULL DEFAULT 0,
-        \`createdAt\` timestamp NOT NULL DEFAULT (now()),
-        \`updatedAt\` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`updatedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (\`id\`),
         UNIQUE KEY \`music_orders_sessionId_unique\` (\`sessionId\`),
         UNIQUE KEY \`music_orders_downloadToken_unique\` (\`downloadToken\`)
       )`,
     ];
 
+    let allTablesOk = true;
     for (const stmt of statements) {
-      await conn.execute(stmt);
+      try {
+        await conn.execute(stmt);
+      } catch (stmtErr) {
+        allTablesOk = false;
+        console.warn(
+          "[DB Init] Statement warning:",
+          stmtErr instanceof Error ? stmtErr.message : String(stmtErr)
+        );
+      }
     }
 
     // Seed Les's initial 3 albums + 20 songs ONLY if music_albums is empty (all with priceInCents = NULL)
@@ -289,9 +298,13 @@ export async function ensureDatabaseTables(): Promise<{ ok: boolean; reason?: st
       "UPDATE `music_tracks` SET `title` = 'Sonrise' WHERE `slug` = 'sunrise-01-sunrise' AND `title` = 'Sunrise'"
     );
 
-    initialized = true;
-    console.log("[DB Init] All MySQL tables verified and ready.");
-    return { ok: true };
+    if (allTablesOk) {
+      initialized = true;
+      console.log("[DB Init] All MySQL tables verified and ready.");
+    } else {
+      console.warn("[DB Init] Some tables reported warnings — will retry on next DB call.");
+    }
+    return { ok: allTablesOk };
   } catch (err) {
     console.warn("[DB Init] Auto-init warning:", err instanceof Error ? err.message : String(err));
     return { ok: false, reason: err instanceof Error ? err.message : String(err) };

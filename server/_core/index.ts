@@ -58,6 +58,32 @@ const MIME_BY_EXT: Record<string, string> = {
 };
 
 async function startServer() {
+  // Production readiness startup check for critical and optional secrets
+  if (process.env.NODE_ENV === "production") {
+    if (!(process.env.JWT_SECRET ?? "").trim()) {
+      throw new Error(
+        "[Startup] Fatal: JWT_SECRET environment variable is required in production."
+      );
+    }
+    const recommendedEnvVars = [
+      "DATABASE_URL",
+      "ADMIN_EMAILS",
+      "ADMIN_PASSWORD",
+      "PRIVATE_CONTACTS_TOKEN",
+      "STRIPE_SECRET_KEY",
+      "STRIPE_WEBHOOK_SECRET",
+      "RESEND_API_KEY",
+    ];
+    const missingRecommended = recommendedEnvVars.filter(
+      (name) => !(process.env[name] ?? "").trim()
+    );
+    if (missingRecommended.length > 0) {
+      console.warn(
+        `[Startup] Optional/admin production environment variables not yet set: ${missingRecommended.join(", ")}`
+      );
+    }
+  }
+
   // Auto-initialize MySQL tables (including music_albums, music_tracks, music_orders) on boot
   ensureDatabaseTables().catch((err) => {
     console.warn("[Startup] Database init deferred:", err);

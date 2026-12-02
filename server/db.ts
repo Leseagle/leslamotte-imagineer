@@ -1,7 +1,7 @@
 import { eq, desc, count, and, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, contactTrackerNotes, mediaKitAssets, navSettings, businessProposals, privateContacts, emailTemplates, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker, InsertContactTrackerNote, InsertMediaKitAsset, InsertBusinessProposal, InsertPrivateContact } from "../drizzle/schema";
-import { ENV } from './_core/env';
+import { ENV, getAllowedAdminEmails } from './_core/env';
 import { ensureDatabaseTables } from './dbInit';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -37,12 +37,11 @@ export async function upsertUser(user: InsertUser): Promise<void> {
     };
     textFields.forEach(assignNullable);
     if (user.lastSignedIn !== undefined) { values.lastSignedIn = user.lastSignedIn; updateSet.lastSignedIn = user.lastSignedIn; }
-    // Admin emails — always promoted to admin on login
-    const ADMIN_EMAILS = [
-      "les@leslamotte.com",
-      "alamotte1956@gmail.com",
-    ];
-    const isAdminEmail = user.email && ADMIN_EMAILS.includes(user.email.toLowerCase());
+    // Admin emails configured via ADMIN_EMAILS env var — promoted to admin on login
+    const allowedAdminEmails = getAllowedAdminEmails();
+    const isAdminEmail = Boolean(
+      user.email && allowedAdminEmails.includes(user.email.toLowerCase())
+    );
     if (user.role !== undefined) { values.role = user.role; updateSet.role = user.role; }
     else if (user.openId === ENV.ownerOpenId || isAdminEmail) { values.role = 'admin'; updateSet.role = 'admin'; }
     if (!values.lastSignedIn) values.lastSignedIn = new Date();

@@ -54,9 +54,42 @@ describe("auth.logout", () => {
     expect(clearedCookies[0]?.options).toMatchObject({
       maxAge: -1,
       secure: true,
-      sameSite: "none",
+      sameSite: "lax",
       httpOnly: true,
       path: "/",
     });
+  });
+});
+
+describe("admin auth & private token hardening", () => {
+  it("rejects adminLogin when ADMIN_PASSWORD or ADMIN_EMAILS is unset (no hardcoded fallback)", async () => {
+    const prevEmails = process.env.ADMIN_EMAILS;
+    const prevPass = process.env.ADMIN_PASSWORD;
+    delete process.env.ADMIN_EMAILS;
+    delete process.env.ADMIN_PASSWORD;
+    try {
+      const { ctx } = createAuthContext();
+      const caller = appRouter.createCaller({ ...ctx, user: null });
+      await expect(
+        caller.auth.adminLogin({ email: "les@leslamotte.com", passcode: "leslamotte2026" })
+      ).rejects.toThrow(/not configured/i);
+    } finally {
+      if (prevEmails !== undefined) process.env.ADMIN_EMAILS = prevEmails;
+      if (prevPass !== undefined) process.env.ADMIN_PASSWORD = prevPass;
+    }
+  });
+
+  it("rejects privateContacts.listByToken with legacy hardcoded token when env var is unset", async () => {
+    const prevToken = process.env.PRIVATE_CONTACTS_TOKEN;
+    delete process.env.PRIVATE_CONTACTS_TOKEN;
+    try {
+      const { ctx } = createAuthContext();
+      const caller = appRouter.createCaller({ ...ctx, user: null });
+      await expect(
+        caller.privateContacts.listByToken({ token: "les-private-xk9m-2026" })
+      ).rejects.toThrow(/not configured/i);
+    } finally {
+      if (prevToken !== undefined) process.env.PRIVATE_CONTACTS_TOKEN = prevToken;
+    }
   });
 });
