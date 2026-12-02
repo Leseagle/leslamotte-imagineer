@@ -157,7 +157,8 @@ export default function Contact() {
                     </label>
                     <textarea
                       rows={5}
-                      placeholder="Tell Les about your project, event, or question…"
+                      minLength={10}
+                      placeholder="Tell Les about your project, event, or question (at least 10 characters)…"
                       required
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -183,7 +184,18 @@ export default function Contact() {
 
                   {submitContact.isError && (
                     <p className="font-sans text-sm text-center" style={{ color: "#d44a3a" }}>
-                      Something went wrong. Please try again or email directly.
+                      {(() => {
+                        const raw = submitContact.error?.message || "";
+                        try {
+                          const parsed = JSON.parse(raw);
+                          if (Array.isArray(parsed) && parsed[0]?.message) return parsed[0].message;
+                        } catch {
+                          // plain error message
+                        }
+                        return raw && raw.length < 180
+                          ? raw
+                          : "Something went wrong. Please try again or email les@leslamotte.com directly.";
+                      })()}
                     </p>
                   )}
                 </form>

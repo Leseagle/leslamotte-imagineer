@@ -222,18 +222,18 @@ export const appRouter = router({
           subject: input.subject ?? null,
           message: input.message,
         });
-        // Send email notification to les@leslamotte.com
+        // Send email notification to les@leslamotte.com (non-fatal if email service not configured)
         await sendContactNotification({
           name: input.name,
           email: input.email,
-          subject: input.subject ?? "General Inquiry",
+          subject: input.subject || "General Inquiry",
           message: input.message,
-        });
-        // Also notify via platform notification
+        }).catch((err) => console.warn("[Contact] Email notification failed:", err));
+        // Also notify via optional platform notification (non-fatal)
         await notifyOwner({
           title: `New Contact: ${input.name}`,
-          content: `From: ${input.email}\nSubject: ${input.subject ?? "No subject"}\n\n${input.message}`,
-        });
+          content: `From: ${input.email}\nSubject: ${input.subject || "No subject"}\n\n${input.message}`,
+        }).catch((err) => console.warn("[Contact] Owner notification skipped:", err));
         return { success: true };
       }),
 

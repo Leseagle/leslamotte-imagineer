@@ -130,6 +130,7 @@ export async function togglePostPublished(id: number, published: boolean) {
 export async function saveContactSubmission(data: InsertContactSubmission) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
+  await ensureDatabaseTables();
   await db.insert(contactSubmissions).values(data);
 }
 
@@ -210,6 +211,7 @@ export async function subscribeToNewsletter(
 ): Promise<{ isNew: boolean }> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
+  await ensureDatabaseTables();
 
   // Check for existing subscriber first
   const existing = await db
@@ -336,6 +338,7 @@ export async function hardDeleteSubscriber(id: number) {
 export async function saveFilmInquiry(data: InsertFilmInquiry) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
+  await ensureDatabaseTables();
   await db.insert(filmInquiries).values(data);
 }
 
@@ -550,6 +553,7 @@ export async function bulkUpdateNavSettings(settings: { navKey: string; label: s
 export async function saveBusinessProposal(data: InsertBusinessProposal) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
+  await ensureDatabaseTables();
   await db.insert(businessProposals).values(data);
 }
 
