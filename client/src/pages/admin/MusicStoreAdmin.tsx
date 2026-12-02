@@ -234,13 +234,13 @@ export default function MusicStoreAdmin() {
             <h1 className="font-display text-3xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
               MUSIC STORE ADMIN
             </h1>
-            <p className="font-sans text-xs mt-1" style={{ color: "var(--color-muted)" }}>
+            <p className="font-sans text-xs mt-1" style={{ color: "var(--color-muted-foreground)" }}>
               Sign in with Les or Al's admin email to manage albums, songs, and Stripe settings
             </p>
           </div>
 
           <div>
-            <label className="block font-sans text-xs uppercase tracking-wider mb-1.5" style={{ color: "var(--color-muted)" }}>
+            <label className="block font-sans text-xs uppercase tracking-wider mb-1.5" style={{ color: "var(--color-muted-foreground)" }}>
               Admin Email
             </label>
             <input
@@ -255,7 +255,7 @@ export default function MusicStoreAdmin() {
           </div>
 
           <div>
-            <label className="block font-sans text-xs uppercase tracking-wider mb-1.5" style={{ color: "var(--color-muted)" }}>
+            <label className="block font-sans text-xs uppercase tracking-wider mb-1.5" style={{ color: "var(--color-muted-foreground)" }}>
               Admin Passcode
             </label>
             <input
@@ -300,7 +300,7 @@ export default function MusicStoreAdmin() {
             <h1 className="font-display text-4xl md:text-5xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
               MUSIC STORE MANAGER
             </h1>
-            <p className="font-sans text-sm mt-1" style={{ color: "var(--color-muted)" }}>
+            <p className="font-sans text-sm mt-1" style={{ color: "var(--color-muted-foreground)" }}>
               Manage whole albums, redo editions, and 40+ individual songs — set prices whenever you're ready
             </p>
           </div>
@@ -321,49 +321,49 @@ export default function MusicStoreAdmin() {
         {/* Status Summary Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="rounded-xl border p-4" style={{ background: "#1e1b17", borderColor: "var(--color-border)" }}>
-            <div className="flex items-center gap-2 text-xs uppercase tracking-wider mb-1" style={{ color: "var(--color-muted)" }}>
+            <div className="flex items-center gap-2 text-xs uppercase tracking-wider mb-1" style={{ color: "var(--color-muted-foreground)" }}>
               <FlaskConical size={14} style={{ color: "#d4a843" }} /> Stripe Mode
             </div>
             <div className="font-display text-xl tracking-wider" style={{ color: stripeMode === "live" ? "#4ade80" : "#d4a843" }}>
               {stripeMode === "live" ? "LIVE MODE" : stripeMode === "test" ? "STRIPE TEST MODE" : "TEMP TEST SANDBOX"}
             </div>
-            <div className="font-sans text-[11px] mt-0.5" style={{ color: "var(--color-muted)" }}>
+            <div className="font-sans text-[11px] mt-0.5" style={{ color: "var(--color-muted-foreground)" }}>
               {stripeMode === "demo" ? "Ready for sk_test_... key" : "Connected via STRIPE_SECRET_KEY"}
             </div>
           </div>
 
           <div className="rounded-xl border p-4" style={{ background: "#1e1b17", borderColor: "var(--color-border)" }}>
-            <div className="flex items-center gap-2 text-xs uppercase tracking-wider mb-1" style={{ color: "var(--color-muted)" }}>
+            <div className="flex items-center gap-2 text-xs uppercase tracking-wider mb-1" style={{ color: "var(--color-muted-foreground)" }}>
               <Database size={14} style={{ color: "#d4a843" }} /> Database
             </div>
             <div className="font-display text-xl tracking-wider" style={{ color: catalog?.dbConnected ? "#4ade80" : "#facc15" }}>
               {catalog?.dbConnected ? "MYSQL READY" : "LOCAL FALLBACK"}
             </div>
-            <div className="font-sans text-[11px] mt-0.5" style={{ color: "var(--color-muted)" }}>
+            <div className="font-sans text-[11px] mt-0.5" style={{ color: "var(--color-muted-foreground)" }}>
               Unlimited albums &amp; 40+ songs
             </div>
           </div>
 
           <div className="rounded-xl border p-4" style={{ background: "#1e1b17", borderColor: "var(--color-border)" }}>
-            <div className="flex items-center gap-2 text-xs uppercase tracking-wider mb-1" style={{ color: "var(--color-muted)" }}>
+            <div className="flex items-center gap-2 text-xs uppercase tracking-wider mb-1" style={{ color: "var(--color-muted-foreground)" }}>
               <Disc3 size={14} style={{ color: "#d4a843" }} /> Albums
             </div>
             <div className="font-display text-2xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
               {catalog?.stats.totalAlbums ?? 0}
             </div>
-            <div className="font-sans text-[11px] mt-0.5" style={{ color: "var(--color-muted)" }}>
+            <div className="font-sans text-[11px] mt-0.5" style={{ color: "var(--color-muted-foreground)" }}>
               {catalog?.stats.pricedAlbums ?? 0} priced · supports Original &amp; Redo
             </div>
           </div>
 
           <div className="rounded-xl border p-4" style={{ background: "#1e1b17", borderColor: "var(--color-border)" }}>
-            <div className="flex items-center gap-2 text-xs uppercase tracking-wider mb-1" style={{ color: "var(--color-muted)" }}>
+            <div className="flex items-center gap-2 text-xs uppercase tracking-wider mb-1" style={{ color: "var(--color-muted-foreground)" }}>
               <Music size={14} style={{ color: "#d4a843" }} /> Individual Songs
             </div>
             <div className="font-display text-2xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
               {catalog?.stats.totalTracks ?? 0}
             </div>
-            <div className="font-sans text-[11px] mt-0.5" style={{ color: "var(--color-muted)" }}>
+            <div className="font-sans text-[11px] mt-0.5" style={{ color: "var(--color-muted-foreground)" }}>
               {catalog?.stats.uploadedAudioTracks ?? 0} audio files uploaded · 40+ ready
             </div>
           </div>
@@ -387,7 +387,7 @@ export default function MusicStoreAdmin() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-sans text-xs font-semibold uppercase tracking-wider transition-all"
                 style={{
                   background: active ? "rgba(212,168,67,0.16)" : "transparent",
-                  color: active ? "#d4a843" : "var(--color-muted)",
+                  color: active ? "#d4a843" : "var(--color-muted-foreground)",
                   border: `1px solid ${active ? "rgba(212,168,67,0.4)" : "transparent"}`,
                 }}
               >
@@ -426,7 +426,7 @@ export default function MusicStoreAdmin() {
                     type="button"
                     onClick={() => setShowNewAlbum(false)}
                     className="font-sans text-xs"
-                    style={{ color: "var(--color-muted)" }}
+                    style={{ color: "var(--color-muted-foreground)" }}
                   >
                     Cancel
                   </button>
@@ -434,7 +434,7 @@ export default function MusicStoreAdmin() {
 
                 <div className="grid md:grid-cols-3 gap-4">
                   <div>
-                    <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted)" }}>
+                    <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted-foreground)" }}>
                       Album Title *
                     </label>
                     <input
@@ -447,7 +447,7 @@ export default function MusicStoreAdmin() {
                     />
                   </div>
                   <div>
-                    <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted)" }}>
+                    <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted-foreground)" }}>
                       Edition Type
                     </label>
                     <select
@@ -463,7 +463,7 @@ export default function MusicStoreAdmin() {
                     </select>
                   </div>
                   <div>
-                    <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted)" }}>
+                    <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted-foreground)" }}>
                       Album Price USD (Leave Blank = Not Set Yet)
                     </label>
                     <input
@@ -478,7 +478,7 @@ export default function MusicStoreAdmin() {
 
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted)" }}>
+                    <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted-foreground)" }}>
                       Year
                     </label>
                     <input
@@ -489,7 +489,7 @@ export default function MusicStoreAdmin() {
                     />
                   </div>
                   <div>
-                    <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted)" }}>
+                    <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted-foreground)" }}>
                       Badge (optional)
                     </label>
                     <input
@@ -503,7 +503,7 @@ export default function MusicStoreAdmin() {
                 </div>
 
                 <div>
-                  <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted)" }}>
+                  <label className="block font-sans text-xs uppercase mb-1" style={{ color: "var(--color-muted-foreground)" }}>
                     Description
                   </label>
                   <textarea
@@ -558,12 +558,12 @@ export default function MusicStoreAdmin() {
                           <span className="px-2 py-0.5 rounded text-[10px] uppercase font-mono" style={{ background: "rgba(212,168,67,0.12)", color: "#d4a843" }}>
                             {album.editionType}
                           </span>
-                          <span className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                          <span className="font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                             ({album.year}) · {album.tracks.length} songs
                           </span>
                         </div>
                         <div className="flex flex-wrap items-center gap-2 mt-2">
-                          <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs cursor-pointer" style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}>
+                          <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs cursor-pointer" style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}>
                             <Upload size={11} />
                             {uploadingId === `cover-${album.id}` ? "Uploading…" : "Cover Art"}
                             <input
@@ -579,7 +579,7 @@ export default function MusicStoreAdmin() {
                           <button
                             onClick={() => updateAlbum.mutate({ id: album.id, published: !album.published })}
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded border text-xs"
-                            style={{ borderColor: "var(--color-border)", color: album.published ? "#4ade80" : "var(--color-muted)" }}
+                            style={{ borderColor: "var(--color-border)", color: album.published ? "#4ade80" : "var(--color-muted-foreground)" }}
                           >
                             {album.published ? <Eye size={11} /> : <EyeOff size={11} />}
                             {album.published ? "Visible" : "Hidden"}
@@ -618,7 +618,7 @@ export default function MusicStoreAdmin() {
                     {/* Album Price Editor (blank = not set yet) */}
                     <div className="flex items-center gap-2">
                       <div>
-                        <div className="font-sans text-[10px] uppercase tracking-wider mb-1" style={{ color: "var(--color-muted)" }}>
+                        <div className="font-sans text-[10px] uppercase tracking-wider mb-1" style={{ color: "var(--color-muted-foreground)" }}>
                           Album Price (Blank = TBD)
                         </div>
                         <div className="flex items-center gap-1.5">
@@ -671,7 +671,7 @@ export default function MusicStoreAdmin() {
                                 <div className="font-sans text-sm font-medium truncate" style={{ color: "var(--color-foreground)" }}>
                                   {track.title}
                                 </div>
-                                <div className="font-sans text-[11px] flex items-center gap-2" style={{ color: "var(--color-muted)" }}>
+                                <div className="font-sans text-[11px] flex items-center gap-2" style={{ color: "var(--color-muted-foreground)" }}>
                                   <span>
                                     {track.hasAudioFile ? (
                                       <span style={{ color: "#4ade80" }}>✓ Master audio: {track.audioFileName || "Uploaded"}</span>
@@ -713,7 +713,7 @@ export default function MusicStoreAdmin() {
                               {/* Upload Public 30s Preview */}
                               <label
                                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border text-xs cursor-pointer"
-                                style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
+                                style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
                               >
                                 <Upload size={11} />
                                 {uploadingId === `preview-${track.id}` ? "Uploading…" : "Preview Clip"}
@@ -819,7 +819,7 @@ export default function MusicStoreAdmin() {
                           setBulkText("");
                         }}
                         className="px-3.5 py-2 rounded border text-xs inline-flex items-center gap-1"
-                        style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
+                        style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
                       >
                         <ListPlus size={13} /> Bulk Add Songs
                       </button>
@@ -836,7 +836,7 @@ export default function MusicStoreAdmin() {
                   <h3 className="font-display text-2xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
                     STANDALONE SINGLES ({singles.length})
                   </h3>
-                  <p className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                  <p className="font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                     Individual songs not tied to an album (easily add up to 40+ songs)
                   </p>
                 </div>
@@ -866,7 +866,7 @@ export default function MusicStoreAdmin() {
                           <div className="font-sans text-sm font-medium" style={{ color: "var(--color-foreground)" }}>
                             {track.title}
                           </div>
-                          <div className="font-sans text-[11px]" style={{ color: track.hasAudioFile ? "#4ade80" : "var(--color-muted)" }}>
+                          <div className="font-sans text-[11px]" style={{ color: track.hasAudioFile ? "#4ade80" : "var(--color-muted-foreground)" }}>
                             {track.hasAudioFile ? `✓ ${track.audioFileName}` : "No audio file uploaded yet"}
                           </div>
                         </div>
@@ -942,7 +942,7 @@ export default function MusicStoreAdmin() {
                   <h3 className="font-display text-2xl tracking-wider" style={{ color: "#d4a843" }}>
                     BULK ADD SONGS (ONE PER LINE)
                   </h3>
-                  <p className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                  <p className="font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                     Paste up to 40+ song titles below (one per line). All prices stay blank (TBD) until Les sets them.
                   </p>
                   <textarea
@@ -957,7 +957,7 @@ export default function MusicStoreAdmin() {
                     <button
                       onClick={() => setBulkAlbumId(null)}
                       className="px-4 py-2 rounded border text-xs"
-                      style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
+                      style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
                     >
                       Cancel
                     </button>
@@ -998,7 +998,7 @@ export default function MusicStoreAdmin() {
               </h2>
             </div>
             {orders.length === 0 ? (
-              <div className="p-10 text-center font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+              <div className="p-10 text-center font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
                 No orders yet. Click <strong>Test Album Checkout</strong> on any album to test the full payment + download flow.
               </div>
             ) : (
@@ -1014,7 +1014,7 @@ export default function MusicStoreAdmin() {
                           {ord.customerName || "Pending Buyer"} ({ord.customerEmail || "No email"})
                         </span>
                       </div>
-                      <div className="font-mono text-[11px] mt-1" style={{ color: "var(--color-muted)" }}>
+                      <div className="font-mono text-[11px] mt-1" style={{ color: "var(--color-muted-foreground)" }}>
                         {ord.sessionId} · Status: {ord.paymentStatus} · Downloads: {ord.downloadCount}
                       </div>
                     </div>
@@ -1043,7 +1043,7 @@ export default function MusicStoreAdmin() {
                 <h2 className="font-display text-3xl tracking-wider mb-1" style={{ color: "var(--color-foreground)" }}>
                   STRIPE ACCOUNT SETUP FOR LES LAMOTTE
                 </h2>
-                <p className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+                <p className="font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
                   Configured for <strong style={{ color: "#d4a843" }}>les@leslamotte.com</strong> · Zero monthly fee ($0/mo)
                 </p>
               </div>
@@ -1063,7 +1063,7 @@ export default function MusicStoreAdmin() {
                 <div className="font-display text-lg tracking-wider mb-2" style={{ color: "#d4a843" }}>
                   1. SIGN UP WITH LES'S EMAIL
                 </div>
-                <p className="font-sans text-xs leading-relaxed" style={{ color: "var(--color-muted)" }}>
+                <p className="font-sans text-xs leading-relaxed" style={{ color: "var(--color-muted-foreground)" }}>
                   Create Les's free Stripe account at <code>dashboard.stripe.com/register</code> using{" "}
                   <strong style={{ color: "var(--color-foreground)" }}>les@leslamotte.com</strong> and link his bank account for direct deposits.
                 </p>
@@ -1073,7 +1073,7 @@ export default function MusicStoreAdmin() {
                 <div className="font-display text-lg tracking-wider mb-2" style={{ color: "#d4a843" }}>
                   2. START IN TEST MODE
                 </div>
-                <p className="font-sans text-xs leading-relaxed" style={{ color: "var(--color-muted)" }}>
+                <p className="font-sans text-xs leading-relaxed" style={{ color: "var(--color-muted-foreground)" }}>
                   Toggle <strong>Test mode ON</strong> in Stripe → Developers → API keys → copy the Secret key (
                   <code>sk_test_...</code>) and paste it into Hostinger → Environment Variables as{" "}
                   <code>STRIPE_SECRET_KEY</code>.
@@ -1084,7 +1084,7 @@ export default function MusicStoreAdmin() {
                 <div className="font-display text-lg tracking-wider mb-2" style={{ color: "#d4a843" }}>
                   3. SET PRICES &amp; GO LIVE
                 </div>
-                <p className="font-sans text-xs leading-relaxed" style={{ color: "var(--color-muted)" }}>
+                <p className="font-sans text-xs leading-relaxed" style={{ color: "var(--color-muted-foreground)" }}>
                   Whenever Les is ready, enter album &amp; song prices in the <strong>Albums &amp; Songs</strong> tab and swap{" "}
                   <code>STRIPE_SECRET_KEY</code> to <code>sk_live_...</code>. No code changes needed!
                 </p>

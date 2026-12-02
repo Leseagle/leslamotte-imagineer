@@ -344,7 +344,7 @@ export default function Music() {
             <div className="flex flex-col gap-4">
               {[
                 { icon: Radio, label: "Worldwide Radio Play", desc: "Music broadcast across multiple countries and continents." },
-                { icon: Music, label: "MARQUIX Global Network", desc: "Featured interview and performance, Los Angeles." },
+                { icon: MusicIcon, label: "MARQUIX Global Network", desc: "Featured interview and performance, Los Angeles." },
                 { icon: ExternalLink, label: "Innovations and More (UK)", desc: "International interview featuring the Imagineer Your Future book." },
               ].map((item) => {
                 const Icon = item.icon;

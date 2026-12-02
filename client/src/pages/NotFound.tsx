@@ -55,7 +55,7 @@ export default function NotFound() {
 
           <p
             className="font-serif italic text-lg mb-10"
-            style={{ color: "var(--color-muted)" }}
+            style={{ color: "var(--color-muted-foreground)" }}
           >
             "Every great journey has a wrong turn or two. Let's get you back on track."
           </p>
@@ -80,7 +80,7 @@ export default function NotFound() {
           <div className="mt-12 pt-8 border-t" style={{ borderColor: "var(--color-border)" }}>
             <p
               className="font-sans text-xs tracking-widest uppercase mb-5"
-              style={{ color: "var(--color-muted)" }}
+              style={{ color: "var(--color-muted-foreground)" }}
             >
               Popular Pages
             </p>
@@ -98,7 +98,7 @@ export default function NotFound() {
                     className="font-sans text-xs px-3 py-1.5 rounded-full border transition-colors duration-200 cursor-pointer hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
                     style={{
                       borderColor: "var(--color-border)",
-                      color: "var(--color-muted)",
+                      color: "var(--color-muted-foreground)",
                     }}
                   >
                     {link.label}

@@ -125,7 +125,7 @@ export default function Shop() {
           <p className="font-serif italic text-xl md:text-2xl max-w-2xl mx-auto mb-6" style={{ color: "var(--color-gold)" }}>
             "Specialty DIY products and Imagineer lifestyle goods"
           </p>
-          <p className="font-sans text-base max-w-xl mx-auto" style={{ color: "var(--color-muted)" }}>
+          <p className="font-sans text-base max-w-xl mx-auto" style={{ color: "var(--color-muted-foreground)" }}>
             Handcrafted kits, limited-edition prints, and unique products designed by Les LaMotte.
           </p>
         </div>
@@ -206,7 +206,7 @@ export default function Shop() {
                     <p className="font-serif italic text-base mb-4" style={{ color: "var(--color-gold)" }}>
                       {product.tagline}
                     </p>
-                    <p className="font-sans text-sm leading-relaxed mb-6" style={{ color: "var(--color-muted)" }}>
+                    <p className="font-sans text-sm leading-relaxed mb-6" style={{ color: "var(--color-muted-foreground)" }}>
                       {product.description}
                     </p>
 
@@ -217,7 +217,7 @@ export default function Shop() {
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {product.features.map((feature) => (
-                          <div key={feature} className="flex items-start gap-2 font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+                          <div key={feature} className="flex items-start gap-2 font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
                             <span style={{ color: "var(--color-gold)" }} className="mt-0.5 shrink-0">✦</span>
                             {feature}
                           </div>
@@ -228,7 +228,7 @@ export default function Shop() {
                     {/* CTA */}
                     {product.status === "notify" ? (
                       <div>
-                        <p className="font-sans text-sm mb-4" style={{ color: "var(--color-muted)" }}>
+                        <p className="font-sans text-sm mb-4" style={{ color: "var(--color-muted-foreground)" }}>
                           This product is currently out of stock. Sign up to be notified when it's back in stock.
                         </p>
                         <div className="flex flex-wrap gap-3">
@@ -254,7 +254,7 @@ export default function Shop() {
                           <span className="font-display text-3xl tracking-wider" style={{ color: "var(--color-gold)" }}>
                             {product.price}
                           </span>
-                          <span className="font-sans text-xs tracking-wide uppercase" style={{ color: "var(--color-muted)" }}>USD</span>
+                          <span className="font-sans text-xs tracking-wide uppercase" style={{ color: "var(--color-muted-foreground)" }}>USD</span>
                         </div>
                         <div className="flex flex-wrap gap-3">
                           <BuyDirectButton productId={product.stripeProductId} label="Buy Direct — Secure Checkout" />
@@ -266,7 +266,7 @@ export default function Shop() {
                             <Mail size={14} /> Ask a Question
                           </NavLink>
                         </div>
-                        <p className="font-sans text-xs mt-3" style={{ color: "var(--color-muted)" }}>
+                        <p className="font-sans text-xs mt-3" style={{ color: "var(--color-muted-foreground)" }}>
                           Secure checkout powered by Stripe. Test card: 4242 4242 4242 4242
                         </p>
                       </div>
@@ -304,12 +304,12 @@ export default function Shop() {
                   <h3 className="font-display text-xl tracking-wider mb-2" style={{ color: "var(--color-foreground)" }}>
                     {item.name}
                   </h3>
-                  <p className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+                  <p className="font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
                     {item.description}
                   </p>
                   <div
                     className="mt-4 inline-block px-3 py-1 rounded-full text-xs font-sans"
-                    style={{ background: "rgba(70,67,64,0.5)", color: "var(--color-muted)", border: "1px solid var(--color-border)" }}
+                    style={{ background: "rgba(70,67,64,0.5)", color: "var(--color-muted-foreground)", border: "1px solid var(--color-border)" }}
                   >
                     Coming Soon
                   </div>
@@ -327,7 +327,7 @@ export default function Shop() {
             <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-4" style={{ color: "var(--color-foreground)" }}>
               STAY IN THE LOOP
             </h2>
-            <p className="font-sans text-base mb-6 max-w-lg mx-auto" style={{ color: "var(--color-muted)" }}>
+            <p className="font-sans text-base mb-6 max-w-lg mx-auto" style={{ color: "var(--color-muted-foreground)" }}>
               Subscribe to the Imagineer newsletter to be the first to know when new products launch, go back in stock, or when exclusive deals are available.
             </p>
             <button

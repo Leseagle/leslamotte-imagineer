@@ -38,7 +38,7 @@ export default function OrderSuccess() {
       <div className="min-h-screen flex items-center justify-center" style={{ background: "var(--color-background)" }}>
         <div className="text-center">
           <Loader2 size={40} className="animate-spin mx-auto mb-4" style={{ color: "var(--color-gold)" }} />
-          <p className="font-sans text-sm tracking-widest uppercase" style={{ color: "var(--color-muted)" }}>
+          <p className="font-sans text-sm tracking-widest uppercase" style={{ color: "var(--color-muted-foreground)" }}>
             Loading your order…
           </p>
         </div>
@@ -55,7 +55,7 @@ export default function OrderSuccess() {
           <h1 className="font-display text-3xl tracking-wider mb-3" style={{ color: "var(--color-foreground)" }}>
             ORDER NOT FOUND
           </h1>
-          <p className="font-sans text-sm mb-8" style={{ color: "var(--color-muted)" }}>
+          <p className="font-sans text-sm mb-8" style={{ color: "var(--color-muted-foreground)" }}>
             {!sessionId
               ? "No order session was found. If you completed a purchase, check your email for a confirmation."
               : "We couldn't load your order details. Your payment may still have been processed — check your email for a receipt from Stripe."}
@@ -70,7 +70,7 @@ export default function OrderSuccess() {
             <NavLink
               href="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all"
-              style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
+              style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
             >
               Contact Us
             </NavLink>
@@ -123,7 +123,7 @@ export default function OrderSuccess() {
           <h1 className="font-display text-4xl md:text-5xl tracking-wider mb-3" style={{ color: "var(--color-foreground)" }}>
             THANK YOU{data.customerName ? `, ${data.customerName.split(" ")[0].toUpperCase()}` : ""}!
           </h1>
-          <p className="font-sans text-base" style={{ color: "var(--color-muted)" }}>
+          <p className="font-sans text-base" style={{ color: "var(--color-muted-foreground)" }}>
             {downloads.length > 0
               ? "Your digital music purchase is complete. Download your tracks directly below."
               : isMusic
@@ -152,7 +152,7 @@ export default function OrderSuccess() {
                   Your Music Downloads ({downloads.length})
                 </span>
               </div>
-              <span className="font-sans text-[11px]" style={{ color: "var(--color-muted)" }}>
+              <span className="font-sans text-[11px]" style={{ color: "var(--color-muted-foreground)" }}>
                 Verified purchase links
               </span>
             </div>
@@ -164,7 +164,7 @@ export default function OrderSuccess() {
                       {String(track.trackNumber).padStart(2, "0")}. {track.title}
                     </p>
                     {track.albumTitle && (
-                      <p className="font-sans text-xs truncate" style={{ color: "var(--color-muted)" }}>
+                      <p className="font-sans text-xs truncate" style={{ color: "var(--color-muted-foreground)" }}>
                         {track.albumTitle}
                         {track.duration ? ` · ${track.duration}` : ""}
                       </p>
@@ -180,7 +180,7 @@ export default function OrderSuccess() {
                   ) : (
                     <span
                       className="font-sans text-xs px-3 py-1.5 rounded border shrink-0"
-                      style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
+                      style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
                     >
                       Audio Upload Pending
                     </span>
@@ -223,7 +223,7 @@ export default function OrderSuccess() {
                     <p className="font-sans text-sm font-medium truncate" style={{ color: "var(--color-foreground)" }}>
                       {item.name}
                     </p>
-                    <p className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                    <p className="font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                       Qty: {item.quantity}
                     </p>
                   </div>
@@ -258,7 +258,7 @@ export default function OrderSuccess() {
             >
               <Mail size={16} className="mt-0.5 flex-shrink-0" style={{ color: "#d4a843" }} />
               <div>
-                <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted)" }}>
+                <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted-foreground)" }}>
                   Confirmation Sent To
                 </p>
                 <p className="font-sans text-sm font-medium break-all" style={{ color: "var(--color-foreground)" }}>
@@ -276,7 +276,7 @@ export default function OrderSuccess() {
             >
               <CreditCard size={16} className="mt-0.5 flex-shrink-0" style={{ color: "#d4a843" }} />
               <div>
-                <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted)" }}>
+                <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted-foreground)" }}>
                   Payment Method
                 </p>
                 <p className="font-sans text-sm font-medium" style={{ color: "var(--color-foreground)" }}>
@@ -293,7 +293,7 @@ export default function OrderSuccess() {
           >
             <Calendar size={16} className="mt-0.5 flex-shrink-0" style={{ color: "#d4a843" }} />
             <div>
-              <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted)" }}>
+              <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted-foreground)" }}>
                 Order Date
               </p>
               <p className="font-sans text-sm font-medium" style={{ color: "var(--color-foreground)" }}>
@@ -313,7 +313,7 @@ export default function OrderSuccess() {
           >
             <Package size={16} className="mt-0.5 flex-shrink-0" style={{ color: "#d4a843" }} />
             <div>
-              <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted)" }}>
+              <p className="font-sans text-xs tracking-widest uppercase mb-1" style={{ color: "var(--color-muted-foreground)" }}>
                 Order Reference
               </p>
               <p className="font-sans text-xs font-mono break-all" style={{ color: "var(--color-foreground)" }}>
@@ -346,14 +346,14 @@ export default function OrderSuccess() {
           <Link
             href="/"
             className="inline-flex items-center gap-2 px-8 py-3 rounded border font-sans text-sm font-semibold tracking-widest uppercase transition-all"
-            style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
+            style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
           >
             Return Home
           </Link>
         </div>
 
         {/* Support note */}
-        <p className="text-center font-sans text-xs mt-8" style={{ color: "var(--color-muted)" }}>
+        <p className="text-center font-sans text-xs mt-8" style={{ color: "var(--color-muted-foreground)" }}>
           Questions about your order?{" "}
           <NavLink href="/contact" className="underline" style={{ color: "#d4a843" }}>
             Contact us

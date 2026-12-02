@@ -67,7 +67,7 @@ export default function TestCheckout() {
           <h1 className="font-display text-3xl tracking-wider mb-3" style={{ color: "var(--color-foreground)" }}>
             TEST SESSION NOT FOUND
           </h1>
-          <p className="font-sans text-sm mb-6" style={{ color: "var(--color-muted)" }}>
+          <p className="font-sans text-sm mb-6" style={{ color: "var(--color-muted-foreground)" }}>
             This temporary test checkout session has expired or is invalid.
           </p>
           <Link href="/music-store" className="btn-outline-gold px-6 py-3">
@@ -84,7 +84,7 @@ export default function TestCheckout() {
         <Link
           href="/music-store"
           className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-widest mb-6"
-          style={{ color: "var(--color-muted)" }}
+          style={{ color: "var(--color-muted-foreground)" }}
         >
           <ArrowLeft size={14} /> Back to Music Store
         </Link>
@@ -102,7 +102,7 @@ export default function TestCheckout() {
             <div className="font-sans text-sm font-semibold" style={{ color: "#d4a843" }}>
               Temporary Stripe Test Mode Sandbox
             </div>
-            <p className="font-sans text-xs mt-1" style={{ color: "var(--color-muted)" }}>
+            <p className="font-sans text-xs mt-1" style={{ color: "var(--color-muted-foreground)" }}>
               No real credit card is charged. Once Les creates his Stripe account ({data.stripeAccountEmail}) and adds{" "}
               <code className="text-[#d4a843]">STRIPE_SECRET_KEY</code> (<code className="text-[#d4a843]">sk_test_...</code> or{" "}
               <code className="text-[#d4a843]">sk_live_...</code>) in Hostinger, this automatically switches to hosted Stripe Checkout.
@@ -116,7 +116,7 @@ export default function TestCheckout() {
             <h2 className="font-display text-2xl tracking-wider mb-1" style={{ color: "var(--color-foreground)" }}>
               ORDER SUMMARY
             </h2>
-            <p className="font-sans text-xs mb-5" style={{ color: "var(--color-muted)" }}>
+            <p className="font-sans text-xs mb-5" style={{ color: "var(--color-muted-foreground)" }}>
               Les LaMotte Music Store
             </p>
 
@@ -131,7 +131,7 @@ export default function TestCheckout() {
                     <div className="font-sans text-sm font-medium" style={{ color: "var(--color-foreground)" }}>
                       {item.name}
                     </div>
-                    <div className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                    <div className="font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                       Qty {item.quantity}
                     </div>
                   </div>
@@ -171,7 +171,7 @@ export default function TestCheckout() {
             </div>
 
             <div>
-              <label className="block font-sans text-xs uppercase tracking-wider mb-1.5" style={{ color: "var(--color-muted)" }}>
+              <label className="block font-sans text-xs uppercase tracking-wider mb-1.5" style={{ color: "var(--color-muted-foreground)" }}>
                 Full Name
               </label>
               <input
@@ -185,7 +185,7 @@ export default function TestCheckout() {
             </div>
 
             <div>
-              <label className="block font-sans text-xs uppercase tracking-wider mb-1.5" style={{ color: "var(--color-muted)" }}>
+              <label className="block font-sans text-xs uppercase tracking-wider mb-1.5" style={{ color: "var(--color-muted-foreground)" }}>
                 Email (for receipt &amp; downloads)
               </label>
               <input
@@ -199,7 +199,7 @@ export default function TestCheckout() {
             </div>
 
             <div>
-              <label className="block font-sans text-xs uppercase tracking-wider mb-1.5" style={{ color: "var(--color-muted)" }}>
+              <label className="block font-sans text-xs uppercase tracking-wider mb-1.5" style={{ color: "var(--color-muted-foreground)" }}>
                 Stripe Test Card (Pre-filled)
               </label>
               <div
@@ -210,7 +210,7 @@ export default function TestCheckout() {
                   <CreditCard size={15} style={{ color: "#d4a843" }} />
                   4242 •••• •••• 4242
                 </span>
-                <span className="text-xs" style={{ color: "var(--color-muted)" }}>
+                <span className="text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                   12/30 · 424
                 </span>
               </div>
@@ -226,7 +226,7 @@ export default function TestCheckout() {
               {submitting ? "Approving Test Payment…" : `Complete Test Payment (${formatUsd(data.amountTotal)})`}
             </button>
 
-            <p className="font-sans text-[11px] flex items-center justify-center gap-1.5" style={{ color: "var(--color-muted)" }}>
+            <p className="font-sans text-[11px] flex items-center justify-center gap-1.5" style={{ color: "var(--color-muted-foreground)" }}>
               <Lock size={11} /> Simulated checkout — unlocks instant downloads &amp; PDF receipt
             </p>
           </form>

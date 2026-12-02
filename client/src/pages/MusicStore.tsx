@@ -173,7 +173,7 @@ export default function MusicStore() {
           <p className="font-serif italic text-xl md:text-2xl max-w-2xl mx-auto mb-6" style={{ color: "var(--color-gold)" }}>
             "Award-winning gospel and country-inspirational music from the heart"
           </p>
-          <p className="font-sans text-base max-w-xl mx-auto" style={{ color: "var(--color-muted)" }}>
+          <p className="font-sans text-base max-w-xl mx-auto" style={{ color: "var(--color-muted-foreground)" }}>
             Purchase complete digital albums or individual songs directly from Les LaMotte, or listen on your favorite streaming platform.
           </p>
 
@@ -207,7 +207,7 @@ export default function MusicStore() {
             <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-2" style={{ color: "var(--color-foreground)" }}>
               STREAM EVERYWHERE
             </h2>
-            <p className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+            <p className="font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
               Available on all major streaming platforms
             </p>
           </div>
@@ -229,11 +229,11 @@ export default function MusicStore() {
                   <div className="font-sans text-sm font-semibold" style={{ color: "var(--color-foreground)" }}>
                     {platform.name}
                   </div>
-                  <div className="font-sans text-xs mt-0.5" style={{ color: "var(--color-muted)" }}>
+                  <div className="font-sans text-xs mt-0.5" style={{ color: "var(--color-muted-foreground)" }}>
                     {platform.description}
                   </div>
                 </div>
-                <ExternalLink size={12} style={{ color: "var(--color-muted)" }} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ExternalLink size={12} style={{ color: "var(--color-muted-foreground)" }} className="opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             ))}
           </div>
@@ -252,7 +252,7 @@ export default function MusicStore() {
             <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-3" style={{ color: "var(--color-foreground)" }}>
               ALBUMS &amp; INDIVIDUAL SONGS
             </h2>
-            <p className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+            <p className="font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
               Buy a complete digital album or pick individual songs à la carte
             </p>
           </div>
@@ -305,7 +305,7 @@ export default function MusicStore() {
                                 {album.title.split(":")[1].trim()}
                               </div>
                             )}
-                            <div className="font-sans text-xs mt-3 tracking-widest uppercase" style={{ color: "var(--color-muted)" }}>
+                            <div className="font-sans text-xs mt-3 tracking-widest uppercase" style={{ color: "var(--color-muted-foreground)" }}>
                               {album.year || "Album"} · {album.tracks.length} {album.tracks.length === 1 ? "Song" : "Songs"}
                             </div>
                             <div className="flex flex-wrap gap-2 justify-center mt-4">
@@ -392,7 +392,7 @@ export default function MusicStore() {
                                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded border font-sans text-xs transition-all"
                                     style={{
                                       borderColor: inCart ? "#d4a843" : "var(--color-border)",
-                                      color: inCart ? "#d4a843" : "var(--color-muted)",
+                                      color: inCart ? "#d4a843" : "var(--color-muted-foreground)",
                                       background: inCart ? "rgba(212,168,67,0.1)" : "transparent",
                                     }}
                                   >
@@ -405,7 +405,7 @@ export default function MusicStore() {
                                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border font-sans text-xs"
                                   style={{
                                     borderColor: "var(--color-border)",
-                                    color: "var(--color-muted)",
+                                    color: "var(--color-muted-foreground)",
                                     background: "rgba(255,255,255,0.03)",
                                   }}
                                 >
@@ -416,7 +416,7 @@ export default function MusicStore() {
                           </div>
 
                           {album.description && (
-                            <p className="font-sans text-sm mb-6 leading-relaxed" style={{ color: "var(--color-muted)" }}>
+                            <p className="font-sans text-sm mb-6 leading-relaxed" style={{ color: "var(--color-muted-foreground)" }}>
                               {album.description}
                             </p>
                           )}
@@ -427,13 +427,13 @@ export default function MusicStore() {
                               <span className="font-sans text-xs tracking-widest uppercase" style={{ color: "var(--color-gold)" }}>
                                 Track Listing ({album.tracks.length})
                               </span>
-                              <span className="font-sans text-[11px]" style={{ color: "var(--color-muted)" }}>
+                              <span className="font-sans text-[11px]" style={{ color: "var(--color-muted-foreground)" }}>
                                 Buy whole album or individual songs
                               </span>
                             </div>
 
                             {album.tracks.length === 0 ? (
-                              <p className="font-sans text-xs italic py-3" style={{ color: "var(--color-muted)" }}>
+                              <p className="font-sans text-xs italic py-3" style={{ color: "var(--color-muted-foreground)" }}>
                                 Tracks will appear here once added in Admin → Music Store.
                               </p>
                             ) : (
@@ -477,7 +477,7 @@ export default function MusicStore() {
                                             {track.title}
                                           </div>
                                           {track.duration && (
-                                            <div className="font-sans text-[11px]" style={{ color: "var(--color-muted)" }}>
+                                            <div className="font-sans text-[11px]" style={{ color: "var(--color-muted-foreground)" }}>
                                               {track.duration}
                                             </div>
                                           )}
@@ -515,7 +515,7 @@ export default function MusicStore() {
                                               className="w-7 h-7 rounded border flex items-center justify-center transition-all"
                                               style={{
                                                 borderColor: trackInCart ? "#d4a843" : "var(--color-border)",
-                                                color: trackInCart ? "#d4a843" : "var(--color-muted)",
+                                                color: trackInCart ? "#d4a843" : "var(--color-muted-foreground)",
                                               }}
                                               title={trackInCart ? "In Cart" : "Add song to cart"}
                                             >
@@ -523,7 +523,7 @@ export default function MusicStore() {
                                             </button>
                                           </>
                                         ) : (
-                                          <span className="font-sans text-[11px]" style={{ color: "var(--color-muted)", opacity: 0.7 }}>
+                                          <span className="font-sans text-[11px]" style={{ color: "var(--color-muted-foreground)", opacity: 0.7 }}>
                                             Price TBD
                                           </span>
                                         )}
@@ -552,7 +552,7 @@ export default function MusicStore() {
                       <h3 className="font-display text-2xl md:text-3xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
                         SINGLES &amp; INDIVIDUAL RELEASES
                       </h3>
-                      <p className="font-sans text-xs mt-1" style={{ color: "var(--color-muted)" }}>
+                      <p className="font-sans text-xs mt-1" style={{ color: "var(--color-muted-foreground)" }}>
                         Standalone songs available for direct download
                       </p>
                     </div>
@@ -585,7 +585,7 @@ export default function MusicStore() {
                                 {track.title}
                               </div>
                               {track.duration && (
-                                <div className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                                <div className="font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                                   {track.duration}
                                 </div>
                               )}
@@ -615,14 +615,14 @@ export default function MusicStore() {
                                   className="w-8 h-8 rounded border flex items-center justify-center"
                                   style={{
                                     borderColor: trackInCart ? "#d4a843" : "var(--color-border)",
-                                    color: trackInCart ? "#d4a843" : "var(--color-muted)",
+                                    color: trackInCart ? "#d4a843" : "var(--color-muted-foreground)",
                                   }}
                                 >
                                   {trackInCart ? <Check size={13} /> : <Plus size={13} />}
                                 </button>
                               </>
                             ) : (
-                              <span className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                              <span className="font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                                 Price Coming Soon
                               </span>
                             )}
@@ -671,7 +671,7 @@ export default function MusicStore() {
                   YOUR MUSIC CART
                 </h3>
               </div>
-              <button onClick={() => setCartOpen(false)} style={{ color: "var(--color-muted)" }}>
+              <button onClick={() => setCartOpen(false)} style={{ color: "var(--color-muted-foreground)" }}>
                 <X size={20} />
               </button>
             </div>
@@ -688,7 +688,7 @@ export default function MusicStore() {
                       {item.title}
                     </div>
                     {item.subtitle && (
-                      <div className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                      <div className="font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                         {item.subtitle}
                       </div>
                     )}
@@ -700,7 +700,7 @@ export default function MusicStore() {
                     <button
                       onClick={() => removeFromCart(item.key)}
                       className="p-1 rounded hover:bg-white/5"
-                      style={{ color: "var(--color-muted)" }}
+                      style={{ color: "var(--color-muted-foreground)" }}
                       title="Remove"
                     >
                       <Trash2 size={14} />
@@ -712,7 +712,7 @@ export default function MusicStore() {
 
             <div className="pt-4 border-t space-y-4" style={{ borderColor: "var(--color-border)" }}>
               <div className="flex items-center justify-between">
-                <span className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+                <span className="font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
                   Total ({cart.length} {cart.length === 1 ? "item" : "items"})
                 </span>
                 <span className="font-display text-2xl tracking-wider" style={{ color: "#d4a843" }}>
@@ -739,7 +739,7 @@ export default function MusicStore() {
           <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-4" style={{ color: "var(--color-foreground)" }}>
             HEAR LES LIVE
           </h2>
-          <p className="font-sans text-base mb-8 max-w-xl mx-auto" style={{ color: "var(--color-muted)" }}>
+          <p className="font-sans text-base mb-8 max-w-xl mx-auto" style={{ color: "var(--color-muted-foreground)" }}>
             Book Les for your next event — church services, corporate events, conferences, and more.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">

@@ -178,7 +178,7 @@ function EpisodeCard({ ep }: { ep: typeof EPISODES[0] }) {
           <div className="font-display text-lg tracking-wider" style={{ color: "var(--color-gold)" }}>
             {ep.number}
           </div>
-          <div className="flex items-center gap-1 font-sans text-xs mt-1" style={{ color: "var(--color-muted)" }}>
+          <div className="flex items-center gap-1 font-sans text-xs mt-1" style={{ color: "var(--color-muted-foreground)" }}>
             <Calendar size={10} /> {ep.date}
           </div>
         </div>
@@ -198,12 +198,12 @@ function EpisodeCard({ ep }: { ep: typeof EPISODES[0] }) {
               {ep.category}
             </span>
           </div>
-          <p className="font-sans text-sm" style={{ color: "var(--color-muted)" }}>
+          <p className="font-sans text-sm" style={{ color: "var(--color-muted-foreground)" }}>
             {ep.description}
           </p>
         </div>
         <div className="flex items-center gap-4 shrink-0">
-          <div className="flex items-center gap-1 font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+          <div className="flex items-center gap-1 font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
             <Clock size={11} /> {ep.duration}
           </div>
           <a
@@ -211,7 +211,7 @@ function EpisodeCard({ ep }: { ep: typeof EPISODES[0] }) {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded border font-sans text-xs font-medium transition-all duration-200"
-            style={{ borderColor: "var(--color-border)", color: "var(--color-muted)" }}
+            style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
             onMouseEnter={(e) => {
               const el = e.currentTarget as HTMLAnchorElement;
               el.style.borderColor = "var(--color-gold)";
@@ -220,7 +220,7 @@ function EpisodeCard({ ep }: { ep: typeof EPISODES[0] }) {
             onMouseLeave={(e) => {
               const el = e.currentTarget as HTMLAnchorElement;
               el.style.borderColor = "var(--color-border)";
-              el.style.color = "var(--color-muted)";
+              el.style.color = "var(--color-muted-foreground)";
             }}
           >
             <Play size={11} /> Listen
@@ -290,7 +290,7 @@ export default function RadioPage() {
           <p className="font-serif italic text-xl md:text-2xl max-w-2xl mx-auto mb-8" style={{ color: "var(--color-gold)" }}>
             "Real conversations about faith, creativity, and imagineering your future"
           </p>
-          <p className="font-sans text-base max-w-xl mx-auto mb-10" style={{ color: "var(--color-muted)" }}>
+          <p className="font-sans text-base max-w-xl mx-auto mb-10" style={{ color: "var(--color-muted-foreground)" }}>
             Join Les LaMotte for in-depth conversations, listener Q&A sessions, and inspiring stories from the front lines of the Imagineer life.
           </p>
           {/* Subscribe Platforms */}
@@ -346,7 +346,7 @@ export default function RadioPage() {
                     <div className="font-display text-2xl tracking-wider" style={{ color: "var(--color-foreground)" }}>
                       {EPISODES[0].number}
                     </div>
-                    <div className="font-sans text-xs mt-1" style={{ color: "var(--color-muted)" }}>
+                    <div className="font-sans text-xs mt-1" style={{ color: "var(--color-muted-foreground)" }}>
                       {EPISODES[0].date}
                     </div>
                   </div>
@@ -361,11 +361,11 @@ export default function RadioPage() {
                   <h2 className="font-display text-2xl md:text-3xl tracking-wider mb-4" style={{ color: "var(--color-foreground)" }}>
                     {EPISODES[0].title}
                   </h2>
-                  <p className="font-sans text-sm leading-relaxed mb-6" style={{ color: "var(--color-muted)" }}>
+                  <p className="font-sans text-sm leading-relaxed mb-6" style={{ color: "var(--color-muted-foreground)" }}>
                     {EPISODES[0].description}
                   </p>
                   <div className="flex items-center gap-6">
-                    <div className="flex items-center gap-2 font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+                    <div className="flex items-center gap-2 font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                       <Clock size={12} /> {EPISODES[0].duration}
                     </div>
                     <a
@@ -410,7 +410,7 @@ export default function RadioPage() {
                 Oldest First
               </button>
             </div>
-            <p className="text-center font-sans text-xs mb-10" style={{ color: "var(--color-muted)" }}>
+            <p className="text-center font-sans text-xs mb-10" style={{ color: "var(--color-muted-foreground)" }}>
               Showing {visibleEpisodes.length} of {archiveEpisodes.length} episodes
             </p>
           </RevealSection>
@@ -460,7 +460,7 @@ export default function RadioPage() {
                   </>
                 )}
               </button>
-              <span className="font-sans text-xs" style={{ color: "var(--color-muted)" }}>
+              <span className="font-sans text-xs" style={{ color: "var(--color-muted-foreground)" }}>
                 {remaining} more episode{remaining !== 1 ? "s" : ""} in the archive
               </span>
             </div>
@@ -471,7 +471,7 @@ export default function RadioPage() {
             <div className="mt-10 text-center">
               <span
                 className="inline-flex items-center gap-2 font-sans text-xs tracking-widest uppercase"
-                style={{ color: "var(--color-muted)" }}
+                style={{ color: "var(--color-muted-foreground)" }}
               >
                 <div className="h-px w-8" style={{ background: "var(--color-border)" }} />
                 All {archiveEpisodes.length} episodes loaded
@@ -497,7 +497,7 @@ export default function RadioPage() {
               <h2 className="font-display text-3xl md:text-4xl tracking-wider mb-4" style={{ color: "var(--color-foreground)" }}>
                 WANT TO BE A GUEST?
               </h2>
-              <p className="font-sans text-base mb-8 max-w-xl mx-auto" style={{ color: "var(--color-muted)" }}>
+              <p className="font-sans text-base mb-8 max-w-xl mx-auto" style={{ color: "var(--color-muted-foreground)" }}>
                 Les is always looking for inspiring guests — authors, musicians, entrepreneurs, and faith leaders who are imagineering their futures. Reach out to be considered for an upcoming episode.
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
