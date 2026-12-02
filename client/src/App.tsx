@@ -22,6 +22,7 @@ import AdminSubscribers from "./pages/AdminSubscribers";
 import AdminBlog from "./pages/AdminBlog";
 import AdminBlogEditor from "./pages/AdminBlogEditor";
 import Film from "./pages/Film";
+import FilmInquiry from "./pages/FilmInquiry";
 import ContactTrackerPage from "./pages/admin/ContactTracker";
 import MediaKitPage from "./pages/MediaKit";
 import AdminMediaKit from "./pages/admin/MediaKit";
@@ -64,6 +65,7 @@ function Router() {
         <Route path="/radio"        component={RadioPage} />
         <Route path="/shop"         component={Shop} />
         <Route path="/film"         component={Film} />
+        <Route path="/film-inquiry" component={FilmInquiry} />
         <Route path="/admin/contact-tracker" component={ContactTrackerPage} />
         <Route path="/media-kit" component={MediaKitPage} />
         <Route path="/admin/media-kit" component={AdminMediaKit} />

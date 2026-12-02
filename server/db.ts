@@ -2,6 +2,7 @@ import { eq, desc, count, and, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, users, blogPosts, contactSubmissions, newsletterSubscribers, filmInquiries, contactTracker, contactTrackerNotes, mediaKitAssets, navSettings, businessProposals, privateContacts, emailTemplates, InsertBlogPost, InsertContactSubmission, InsertNewsletterSubscriber, InsertFilmInquiry, InsertContactTracker, InsertContactTrackerNote, InsertMediaKitAsset, InsertBusinessProposal, InsertPrivateContact } from "../drizzle/schema";
 import { ENV } from './_core/env';
+import { ensureDatabaseTables } from './dbInit';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -65,18 +66,30 @@ export async function getUserByOpenId(openId: string) {
 export async function listPublishedPosts() {
   const db = await getDb();
   if (!db) return [];
-  return db
-    .select()
-    .from(blogPosts)
-    .where(eq(blogPosts.published, true))
-    .orderBy(desc(blogPosts.publishedAt));
+  try {
+    await ensureDatabaseTables();
+    return await db
+      .select()
+      .from(blogPosts)
+      .where(eq(blogPosts.published, true))
+      .orderBy(desc(blogPosts.publishedAt));
+  } catch (err) {
+    console.warn("[Database] listPublishedPosts fallback:", err instanceof Error ? err.message : String(err));
+    return [];
+  }
 }
 
 export async function getPostById(id: number) {
   const db = await getDb();
   if (!db) return undefined;
-  const result = await db.select().from(blogPosts).where(eq(blogPosts.id, id)).limit(1);
-  return result[0];
+  try {
+    await ensureDatabaseTables();
+    const result = await db.select().from(blogPosts).where(eq(blogPosts.id, id)).limit(1);
+    return result[0];
+  } catch (err) {
+    console.warn("[Database] getPostById fallback:", err instanceof Error ? err.message : String(err));
+    return undefined;
+  }
 }
 
 export async function createPost(data: InsertBlogPost) {
@@ -450,7 +463,13 @@ export async function deleteContactTrackerNote(id: number) {
 export async function listMediaKitAssets() {
   const db = await getDb();
   if (!db) return [];
-  return db.select().from(mediaKitAssets).orderBy(mediaKitAssets.sortOrder, mediaKitAssets.createdAt);
+  try {
+    await ensureDatabaseTables();
+    return await db.select().from(mediaKitAssets).orderBy(mediaKitAssets.sortOrder, mediaKitAssets.createdAt);
+  } catch (err) {
+    console.warn("[Database] listMediaKitAssets fallback:", err instanceof Error ? err.message : String(err));
+    return [];
+  }
 }
 
 export async function createMediaKitAsset(data: InsertMediaKitAsset) {
@@ -482,21 +501,36 @@ const DEFAULT_NAV_SETTINGS = [
 ];
 
 export async function getNavSettings() {
+  const fallbackDefaults = () =>
+    DEFAULT_NAV_SETTINGS.map((s, idx) => ({
+      id: idx + 1,
+      navKey: s.navKey,
+      label: s.label,
+      visible: true,
+      updatedAt: new Date(),
+    }));
+
   const db = await getDb();
-  if (!db) return [];
-  const existing = await db.select().from(navSettings).orderBy(navSettings.id);
-  // Auto-seed missing keys (runs on first load or when new keys are added)
-  const existingKeys = new Set(existing.map((e) => e.navKey));
-  const missing = DEFAULT_NAV_SETTINGS.filter((s) => !existingKeys.has(s.navKey));
-  if (missing.length > 0) {
-    for (const s of missing) {
-      await db.insert(navSettings)
-        .values({ navKey: s.navKey, label: s.label, visible: true })
-        .onDuplicateKeyUpdate({ set: { label: s.label } });
+  if (!db) return fallbackDefaults();
+  try {
+    await ensureDatabaseTables();
+    const existing = await db.select().from(navSettings).orderBy(navSettings.id);
+    // Auto-seed missing keys (runs on first load or when new keys are added)
+    const existingKeys = new Set(existing.map((e) => e.navKey));
+    const missing = DEFAULT_NAV_SETTINGS.filter((s) => !existingKeys.has(s.navKey));
+    if (missing.length > 0) {
+      for (const s of missing) {
+        await db.insert(navSettings)
+          .values({ navKey: s.navKey, label: s.label, visible: true })
+          .onDuplicateKeyUpdate({ set: { label: s.label } });
+      }
+      return await db.select().from(navSettings).orderBy(navSettings.id);
     }
-    return db.select().from(navSettings).orderBy(navSettings.id);
+    return existing;
+  } catch (err) {
+    console.warn("[Database] getNavSettings fallback:", err instanceof Error ? err.message : String(err));
+    return fallbackDefaults();
   }
-  return existing;
 }
 export async function upsertNavSetting(navKey: string, label: string, visible: boolean) {
   const db = await getDb();

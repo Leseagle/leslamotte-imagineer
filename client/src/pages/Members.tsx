@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { toast } from "sonner";
-import { getLoginUrl } from "@/const";
+import { getLoginUrl, hasOAuthPortal } from "@/const";
 
 // ── Member Perks ───────────────────────────────────────────────────────────
 const PERKS = [
@@ -173,6 +173,15 @@ const UPCOMING_EVENTS = [
 
 // ── Login Gate ─────────────────────────────────────────────────────────────
 function LoginGate() {
+  const oauthEnabled = hasOAuthPortal();
+
+  const scrollToNewsletter = () => {
+    const footer = document.querySelector("footer");
+    if (footer) {
+      footer.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <div className="min-h-screen pt-20" style={{ background: "var(--color-background)" }}>
       {/* Hero */}
@@ -213,20 +222,46 @@ function LoginGate() {
             community for those committed to building the life they were
             designed to live."
           </p>
-          <a href={getLoginUrl()} className="btn-outline-gold inline-flex">
-            Sign In to Access <ArrowRight size={18} />
-          </a>
-          <p className="font-sans text-xs mt-4" style={{ color: "var(--color-muted-foreground)" }}>
-            New here?{" "}
-            <a
-              href={getLoginUrl()}
-              className="transition-colors"
-              style={{ color: "var(--color-gold-dim)" }}
-            >
-              Create a free account
-            </a>{" "}
-            to join the Imagineer community.
-          </p>
+          {oauthEnabled ? (
+            <>
+              <a href={getLoginUrl()} className="btn-outline-gold inline-flex">
+                Sign In to Access <ArrowRight size={18} />
+              </a>
+              <p className="font-sans text-xs mt-4" style={{ color: "var(--color-muted-foreground)" }}>
+                New here?{" "}
+                <a
+                  href={getLoginUrl()}
+                  className="transition-colors"
+                  style={{ color: "var(--color-gold-dim)" }}
+                >
+                  Create a free account
+                </a>{" "}
+                to join the Imagineer community.
+              </p>
+            </>
+          ) : (
+            <>
+              <div className="flex flex-wrap gap-3 justify-center">
+                <button onClick={scrollToNewsletter} className="btn-outline-gold inline-flex">
+                  Join the Imagineer Community <ArrowRight size={18} />
+                </button>
+                <NavLink href="/contact" className="btn-outline-gold inline-flex">
+                  Request Member Access
+                </NavLink>
+              </div>
+              <p className="font-sans text-xs mt-4" style={{ color: "var(--color-muted-foreground)" }}>
+                Subscribe to the newsletter below or{" "}
+                <NavLink
+                  href="/contact"
+                  className="underline transition-colors"
+                  style={{ color: "var(--color-gold-dim)" }}
+                >
+                  contact Les
+                </NavLink>{" "}
+                for member access updates.
+              </p>
+            </>
+          )}
         </div>
       </section>
 
@@ -271,9 +306,15 @@ function LoginGate() {
             ))}
           </div>
           <div className="text-center mt-10">
-            <a href={getLoginUrl()} className="btn-outline-gold inline-flex">
-              Join the Imagineer Community <ArrowRight size={18} />
-            </a>
+            {oauthEnabled ? (
+              <a href={getLoginUrl()} className="btn-outline-gold inline-flex">
+                Join the Imagineer Community <ArrowRight size={18} />
+              </a>
+            ) : (
+              <button onClick={scrollToNewsletter} className="btn-outline-gold inline-flex">
+                Join the Imagineer Community <ArrowRight size={18} />
+              </button>
+            )}
           </div>
         </div>
       </section>
@@ -555,7 +596,7 @@ function MemberDashboard({ userName }: { userName: string }) {
                 { label: "SolarTrek", href: "/solartrek", icon: Zap },
                 { label: "Book Les", href: "/speaking", icon: Users },
               ].map(({ label, href, icon: Icon }) => (
-                <Link
+                <NavLink
                   key={href}
                   href={href}
                   className="flex flex-col items-center gap-2 p-4 rounded-lg transition-all"
@@ -567,7 +608,7 @@ function MemberDashboard({ userName }: { userName: string }) {
                 >
                   <Icon size={20} style={{ color: "var(--color-gold)" }} />
                   <span className="font-sans text-xs font-medium">{label}</span>
-                </Link>
+                </NavLink>
               ))}
             </div>
           </div>

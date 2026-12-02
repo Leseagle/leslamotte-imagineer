@@ -13,7 +13,7 @@ const EPISODES = [
     duration: "42 min",
     date: "Jan 2024",
     category: "Motivation",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
   {
     number: "EP 011",
@@ -22,7 +22,7 @@ const EPISODES = [
     duration: "38 min",
     date: "Nov 2023",
     category: "Faith & Creativity",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
   {
     number: "EP 010",
@@ -31,7 +31,7 @@ const EPISODES = [
     duration: "55 min",
     date: "Sep 2023",
     category: "SolarTrek",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
   {
     number: "EP 009",
@@ -40,7 +40,7 @@ const EPISODES = [
     duration: "47 min",
     date: "Jul 2023",
     category: "Publishing",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
   {
     number: "EP 008",
@@ -49,7 +49,7 @@ const EPISODES = [
     duration: "33 min",
     date: "May 2023",
     category: "Entrepreneurship",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
   {
     number: "EP 007",
@@ -58,7 +58,7 @@ const EPISODES = [
     duration: "50 min",
     date: "Mar 2023",
     category: "Q&A",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
   {
     number: "EP 006",
@@ -67,7 +67,7 @@ const EPISODES = [
     duration: "44 min",
     date: "Jan 2023",
     category: "Motivation",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
   {
     number: "EP 005",
@@ -76,7 +76,7 @@ const EPISODES = [
     duration: "41 min",
     date: "Nov 2022",
     category: "Faith & Creativity",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
   {
     number: "EP 004",
@@ -85,7 +85,7 @@ const EPISODES = [
     duration: "36 min",
     date: "Sep 2022",
     category: "SolarTrek",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
   {
     number: "EP 003",
@@ -94,7 +94,7 @@ const EPISODES = [
     duration: "52 min",
     date: "Jul 2022",
     category: "Entrepreneurship",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
   {
     number: "EP 002",
@@ -103,7 +103,7 @@ const EPISODES = [
     duration: "39 min",
     date: "May 2022",
     category: "Publishing",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
   {
     number: "EP 001",
@@ -112,7 +112,7 @@ const EPISODES = [
     duration: "28 min",
     date: "Mar 2022",
     category: "Motivation",
-    listenUrl: "https://www.leslamotte.com",
+    listenUrl: "https://www.youtube.com/@LesLaMotte",
   },
 ];
 

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Film, ChevronRight, CheckCircle, AlertCircle, Clapperboard } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import NavLink from "@/components/NavLink";
 
 // ── Scroll-reveal hook ─────────────────────────────────────────────────────
 function useReveal() {
@@ -205,13 +206,13 @@ export default function FilmInquiry() {
                 Thank you for reaching out about a film adaptation. Les will personally review your inquiry and be in
                 touch soon.
               </p>
-              <a
+              <NavLink
                 href="/film"
                 className="btn-outline-gold px-8 py-3"
               >
                 <Film size={14} />
                 Back to Film
-              </a>
+              </NavLink>
             </div>
           ) : (
             /* ── Form ──────────────────────────────────────────────────── */
@@ -404,13 +405,13 @@ export default function FilmInquiry() {
       {/* ── Back to Film CTA ───────────────────────────────────────────────── */}
       {!submitted && (
         <section className="py-12 px-6 border-t border-[#c9a84c]/10 text-center">
-          <a
+          <NavLink
             href="/film"
             className="inline-flex items-center gap-2 text-[#c9a84c]/60 text-sm tracking-widest uppercase hover:text-[#c9a84c] transition-colors"
           >
             <Film size={13} />
             Back to Film Page
-          </a>
+          </NavLink>
         </section>
       )}
     </div>

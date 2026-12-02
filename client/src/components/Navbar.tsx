@@ -408,9 +408,36 @@ export default function Navbar() {
                     background: location.startsWith("/admin") ? "rgba(212,168,67,0.08)" : "transparent",
                   }}
                 >
-                  X (Admin)
+                  X (Admin{adminUnlocked && isAdmin ? " — Music Store" : ""})
                 </Link>
               </li>
+              {adminUnlocked && isAdmin && (
+                <>
+                  {[
+                    { label: "Newsletter Subscribers", href: "/admin/subscribers" },
+                    { label: "Blog Posts", href: "/admin/blog" },
+                    { label: "Contact Tracker", href: "/admin/contact-tracker" },
+                    { label: "Media Kit Assets", href: "/admin/media-kit" },
+                    { label: "Private Contacts", href: "/admin/private-contacts" },
+                    { label: "Forms Guide", href: "/admin/forms-guide" },
+                    { label: "Nav Settings", href: "/admin/nav-settings" },
+                  ].map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={handleNavClick}
+                        className="block pl-7 pr-3 py-2 font-sans text-xs tracking-wide rounded transition-colors"
+                        style={{
+                          color: location === item.href ? "#d4a843" : "#9c9890",
+                          background: location === item.href ? "rgba(212,168,67,0.08)" : "transparent",
+                        }}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </>
+              )}
             {NAV_LINKS.filter(link => isVisible(link.navKey)).map((link) => {
               const isActive = location === link.href;
               return (

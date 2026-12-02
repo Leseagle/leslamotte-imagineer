@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import {
@@ -122,7 +123,7 @@ const FORMS = [
       "Consider this the highest-priority form — these are warm leads from people who sought out the Media Kit specifically.",
       "Share the secret intake URL with prospects: leslamotte.com/proposals/pzpks2zcujnkljytrf9zl4hm",
     ],
-    adminLink: "/admin/media-kit",
+    adminLink: "/proposals/pzpks2zcujnkljytrf9zl4hm",
     adminLinkLabel: "View Proposals",
   },
   {
@@ -588,18 +589,14 @@ export default function FormsGuidePage() {
                     <div className="flex flex-wrap items-center gap-2 mt-1">
                       <Tag color={form.color}>{form.path}</Tag>
                       {form.adminLink && (
-                        <a
+                        <Link
                           href={form.adminLink}
+                          onClick={() => window.scrollTo({ top: 0 })}
                           className="inline-flex items-center gap-1 text-xs transition-colors"
                           style={{ color: form.color }}
-                          onClick={e => {
-                            e.preventDefault();
-                            window.history.pushState({}, "", form.adminLink!);
-                            window.dispatchEvent(new PopStateEvent("popstate"));
-                          }}
                         >
                           {form.adminLinkLabel} <ArrowRight size={11} />
-                        </a>
+                        </Link>
                       )}
                     </div>
                   </div>

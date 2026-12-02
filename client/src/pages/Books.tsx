@@ -13,6 +13,7 @@ const BOOKS = [
       "A hybrid memoir, mentor guide, and spiritual roadmap that helps readers discover their core passions before making educational or business decisions. Les reveals insight from both his successes and failures — a compelling story that became a roadmap for modern dreamers.",
     featured: true,
     amazonUrl: "https://a.co/d/08TUaSdw",
+    flipBookUrl: "https://heyzine.com/flip-book/df778f6532.html#page/1",
     coverImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663211654017/BEF25Ss4r8FxWcMNMrcGxy/IYF-3DBookConstruct-new_49786801.webp",
     formats: ["Hardcover", "Paperback", "Kindle"],
     quote:
@@ -485,14 +486,16 @@ export default function Books() {
                     ))}
                   </div>
                   <div className="flex flex-wrap gap-2 mt-2">
-                    <a
-                      href="https://heyzine.com/flip-book/df778f6532.html#page/1"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-outline-gold inline-flex text-xs px-3 py-1.5"
-                    >
-                      <BookOpen size={13} /> Read Flip Book
-                    </a>
+                    {"flipBookUrl" in book && book.flipBookUrl && (
+                      <a
+                        href={book.flipBookUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-outline-gold inline-flex text-xs px-3 py-1.5"
+                      >
+                        <BookOpen size={13} /> Read Flip Book
+                      </a>
+                    )}
                     <a
                       href={book.amazonUrl}
                       target="_blank"
@@ -652,9 +655,9 @@ export default function Books() {
             </div>
 
             {/* CTA */}
-            <Link href="/solartrek" className="btn-outline-gold inline-flex flex-shrink-0">
+            <NavLink href="/solartrek" className="btn-outline-gold inline-flex flex-shrink-0">
               Discover SolarTrek <ArrowRight size={16} />
-            </Link>
+            </NavLink>
           </div>
         </div>
       </section>

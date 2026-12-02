@@ -49,7 +49,13 @@ export default function NavLink({ href, children, className, style, "aria-label"
   }
 
   return (
-    <Link href={href} className={className} style={style} aria-label={ariaLabel}>
+    <Link
+      href={href}
+      onClick={() => window.scrollTo({ top: 0 })}
+      className={className}
+      style={style}
+      aria-label={ariaLabel}
+    >
       {children}
     </Link>
   );

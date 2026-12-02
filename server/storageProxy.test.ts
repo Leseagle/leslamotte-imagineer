@@ -72,4 +72,28 @@ describe("storage proxy", () => {
       );
     }
   });
+
+  it("redirects cleanly to /film instead of returning 500 when Forge is not configured and local file is absent", async () => {
+    ENV.forgeApiUrl = "";
+    ENV.forgeApiKey = "";
+
+    const app = express();
+    registerStorageProxy(app);
+    const server = app.listen(0);
+
+    try {
+      const { port } = server.address() as AddressInfo;
+      const result = await originalFetch(
+        `http://127.0.0.1:${port}/manus-storage/nonexistent_video_file.mp4`,
+        { redirect: "manual" },
+      );
+
+      expect(result.status).toBe(302);
+      expect(result.headers.get("location")).toBe("/film#grandpas-shoulders-video");
+    } finally {
+      await new Promise<void>((resolve, reject) =>
+        server.close((error) => (error ? reject(error) : resolve())),
+      );
+    }
+  });
 });
