@@ -128,28 +128,13 @@ export default function Navbar() {
       <div className="container flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
         <Link href="/" onClick={handleNavClick} className="flex items-center gap-3 group shrink-0">
-          <div
-            className="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300"
-            style={{ borderColor: "var(--color-gold)", boxShadow: "none" }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 16px rgba(212,168,67,0.5)"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.boxShadow = "none"; }}
-          >
-            {/* Vitruvian Man SVG logo */}
-            <svg
-              viewBox="0 0 40 40"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-7 h-7"
-            >
-              <circle cx="20" cy="8" r="3" stroke="#d4a843" strokeWidth="1.2" fill="none"/>
-              <line x1="20" y1="11" x2="20" y2="26" stroke="#d4a843" strokeWidth="1.2"/>
-              <line x1="11" y1="16" x2="29" y2="16" stroke="#d4a843" strokeWidth="1.2"/>
-              <line x1="20" y1="26" x2="13" y2="36" stroke="#d4a843" strokeWidth="1.2"/>
-              <line x1="20" y1="26" x2="27" y2="36" stroke="#d4a843" strokeWidth="1.2"/>
-              <line x1="11" y1="14" x2="20" y2="18" stroke="#d4a843" strokeWidth="0.8" opacity="0.5"/>
-              <line x1="29" y1="14" x2="20" y2="18" stroke="#d4a843" strokeWidth="0.8" opacity="0.5"/>
-            </svg>
-          </div>
+          <img
+            src="/imagineer-logo-white-tm.webp"
+            alt="Imagineer™"
+            width={698}
+            height={626}
+            className="h-10 w-10 shrink-0 object-contain md:h-12 md:w-12"
+          />
           <div className="hidden sm:block">
             <div
               className="font-display text-lg md:text-xl leading-none tracking-widest"
