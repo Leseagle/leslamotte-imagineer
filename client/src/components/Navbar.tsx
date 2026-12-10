@@ -135,15 +135,15 @@ export default function Navbar() {
             height={626}
             className="h-10 w-10 shrink-0 object-contain md:h-12 md:w-12"
           />
-          <div className="hidden sm:block">
+          <div className="hidden sm:block" style={{ fontFamily: "Helvetica, Arial, sans-serif" }}>
             <div
-              className="font-display text-lg md:text-xl leading-none tracking-widest"
+              className="font-medium text-lg md:text-xl leading-none tracking-widest"
               style={{ color: "var(--color-foreground)" }}
             >
               LES LAMOTTE
             </div>
             <div
-              className="font-serif italic text-xs md:text-sm leading-none mt-0.5"
+              className="font-normal italic text-xs md:text-sm leading-none mt-0.5"
               style={{ color: "var(--color-gold)" }}
             >
               Imagineer
