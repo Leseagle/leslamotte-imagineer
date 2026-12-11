@@ -140,7 +140,7 @@ export default function Navbar() {
               className="font-medium text-lg md:text-xl leading-none tracking-widest"
               style={{ color: "var(--color-foreground)" }}
             >
-              LES LAMOTTE
+              Les LaMotte
             </div>
             <div
               className="font-normal italic text-xs md:text-sm leading-none mt-0.5"
